@@ -28,7 +28,7 @@
 | Dokument / Document | Zweck / Purpose |
 |---|---|
 | [Richtlinie_Sichere-Entwicklung.md](Richtlinie_Sichere-Entwicklung.md) | Richtlinienaehnliche Grundlage fuer sichere Entwicklung / Policy-like secure-development baseline |
-| [Checklisten / Checklists](checklisten/README.md) | Zwoelf Einzelchecklisten fuer fokussierte Pruefungen / Twelve individual checklists for focused reviews |
+| [Checklisten / Checklists](../guides/secure-development-checklists.md) | Zwoelf Einzelchecklisten fuer fokussierte Pruefungen / Twelve individual checklists for focused reviews |
 | [Checklistensammelband_Sichere-Entwicklung.md](Checklistensammelband_Sichere-Entwicklung.md) | Zusammengefuehrter Sammelband fuer vollstaendige Reviews / Combined compendium for full reviews |
 | [baseline-manifest.json](baseline-manifest.json) | Kanonische Dateiliste, Versionen, Statusmodell und erwartete 157 CL-IDs / Canonical file list, versions, status model, and expected 157 CL IDs |
 | [Lernpfad_Sichere-Entwicklung_Lehrjahr-1-bis-3.md](Lernpfad_Sichere-Entwicklung_Lehrjahr-1-bis-3.md) | Sicherheit ab dem ersten Lehrjahr mit wachsender Selbstständigkeit / Security from training year one with increasing independence |
