@@ -20,8 +20,8 @@ dependency, state, or decision information. `Programmierung #include<everyone>`
 and WCAG 2.2 Level AA are the review baseline wherever applicable.*
 <!-- learner-a11y-baseline:end -->
 
-TuiVision is an example project that ports Turbo Vision concepts to C#/.NET 10
-(`net10.0`, .NET Core).
+TuiVision is an example project that ports Turbo Vision concepts to C# 15 on .NET 11
+(`net11.0`).
 
 The project is intended as a learning and modernization showcase using
 Agentic-AI workflows. It is not an official Turbo Vision continuation.
@@ -29,8 +29,8 @@ Agentic-AI workflows. It is not an official Turbo Vision continuation.
 ## Scope
 
 - Build: .NET SDK 11 (siehe `global.json` / see `global.json`)
-- Target framework: .NET 10 (`net10.0`)
-- Runtime model: managed .NET Core code
+- Target framework: .NET 11 (`net11.0`)
+- Language version: C# 15 (`LangVersion=15.0`)
 - Goal: example port and reference implementation
 
 ## Development Guides
