@@ -14,7 +14,7 @@ class WorkflowSecurityBoundaryTests(unittest.TestCase):
         docfx = manifest["tools"]["docfx"]
         # DE: Freigegebener Manifest-Pin; Restore- und RollForward-Grenzen bleiben Pflicht.
         # EN: Reviewed manifest pin; restore and rollForward boundaries remain mandatory.
-        self.assertEqual("2.81.0", docfx["version"])
+        self.assertEqual("2.82.0", docfx["version"])
         self.assertEqual(["docfx"], docfx["commands"])
         self.assertIs(False, docfx["rollForward"])
 

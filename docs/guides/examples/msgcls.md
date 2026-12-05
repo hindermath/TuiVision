@@ -20,8 +20,8 @@ the contained texts.
 
 ## Voraussetzungen / Prerequisites
 
-- **.NET 10 SDK** installiert — lade es von [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/10.0) herunter und installiere es, bevor du weitermachst. /
-  **.NET 10 SDK** installed — download and install it from [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/10.0) before proceeding.
+- **.NET 11 SDK** installiert — lade es von [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/11.0) herunter und installiere es, bevor du weitermachst. /
+  **.NET 11 SDK** installed — download and install it from [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/11.0) before proceeding.
 
 - **TuiVision-Repository** geklont — führe folgenden Befehl aus, um das Repository lokal verfügbar zu machen:
   `git clone https://github.com/hindermath/TuiVision.git` /

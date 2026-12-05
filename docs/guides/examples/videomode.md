@@ -20,11 +20,11 @@ Otherwise, a visible fallback is displayed instead of failing silently.
 
 ## Voraussetzungen / Prerequisites
 
-- **[.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)** — Lade das SDK von
-  [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/10.0) herunter und
+- **[.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0)** — Lade das SDK von
+  [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/11.0) herunter und
   installiere es auf deinem System. /
   Download and install the SDK from
-  [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/10.0).
+  [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/11.0).
 
 - **Kloniertes TuiVision-Repository** — Klone das Repository mit: /
   Cloned TuiVision repository — clone it with:
