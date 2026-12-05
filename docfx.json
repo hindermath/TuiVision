@@ -32,6 +32,7 @@
           "constitution.md",
           "toc.yml",
           "README.md",
+          "AGENTS.md",
           "docs/**/*.md",
           "docs/toc.yml",
           "examples/README.md"
@@ -45,7 +46,6 @@
           "docs/secure-development/**/*.json",
           "docs/secure-development/**/*.pdf",
           "docs/secure-development/**/*.sha256",
-          "AGENTS.md",
           "docs/documentation-impact/npm-cache-boundary-2026-11-13.json",
           "docs/maintenance/intake-lifecycle-fleet-rollout.json",
           "docs/maintenance/intake-lifecycle-preset-rollout.json",
@@ -66,16 +66,6 @@
           "docs/security/secure-development/2026-09-12-rl-se-checklist-self-review-v044/rl-se-self-review.json",
           "LICENSE",
           ".github/workflows/ci.yml"
-        ]
-      },
-      {
-        "src": ".specify/presets",
-        "dest": "repository/presets",
-        "files": [
-          "model-routing-governance/docs/automatic-discovery.EN.md",
-          "model-routing-governance/docs/automatic-discovery.md",
-          "secure-development-assurance-governance/README.md",
-          "secure-development-assurance-governance/templates/secure-development-evidence-contract.md"
         ]
       }
     ],
