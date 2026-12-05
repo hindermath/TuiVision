@@ -14,7 +14,7 @@
       ],
       "dest": "api",
       "properties": {
-        "TargetFramework": "net10.0"
+        "TargetFramework": "net11.0"
       }
     }
   ],
@@ -32,6 +32,7 @@
           "constitution.md",
           "toc.yml",
           "README.md",
+          "AGENTS.md",
           "docs/**/*.md",
           "docs/toc.yml",
           "examples/README.md"
@@ -45,6 +46,24 @@
           "docs/secure-development/**/*.json",
           "docs/secure-development/**/*.pdf",
           "docs/secure-development/**/*.sha256",
+          "docs/documentation-impact/npm-cache-boundary-2026-11-13.json",
+          "docs/maintenance/intake-lifecycle-fleet-rollout.json",
+          "docs/maintenance/intake-lifecycle-preset-rollout.json",
+          "docs/maintenance/preset-installed-lock.json",
+          "docs/maintenance/preset-source-lock.json",
+          "docs/maintenance/project-statistics-installation-v010.json",
+          "docs/project-statistics/config.json",
+          "docs/project-statistics/snapshot.json",
+          "docs/security/rl-se-inputs-20261113/manifest.json",
+          "docs/security/secure-development/2026-08-30-gsdb-spec-kit-intensive-review/control-projection.json",
+          "docs/security/secure-development/2026-08-30-gsdb-spec-kit-intensive-review/evidence-family-projection.json",
+          "docs/security/secure-development/2026-08-30-gsdb-spec-kit-intensive-review/gsdb-spec-kit-intensive-review.json",
+          "docs/security/secure-development/2026-08-30-gsdb-spec-kit-intensive-review/preset-governance-projection.json",
+          "docs/security/secure-development/2026-08-30-gsdb-spec-kit-intensive-review/source-projection.json",
+          "docs/security/secure-development/2026-08-30-gsdb-spec-kit-intensive-review/summary-projection.json",
+          "docs/security/secure-development/2026-08-30-rl-se-checklist-self-review/archive/2026-09-07-assurance-migration/assurance-source-inspection.json",
+          "docs/security/secure-development/2026-08-30-rl-se-checklist-self-review/rl-se-self-review.json",
+          "docs/security/secure-development/2026-09-12-rl-se-checklist-self-review-v044/rl-se-self-review.json",
           "LICENSE",
           ".github/workflows/ci.yml"
         ]

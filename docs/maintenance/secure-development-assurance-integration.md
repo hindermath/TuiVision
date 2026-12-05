@@ -59,8 +59,8 @@ Agenten-Befehle / agent commands:
   nur nach ausdrücklichem Review-Auftrag für den Kontext. / Requires explicit
   review authority for the named context.
 
-[Vollständige Paketdokumentation](../../.specify/presets/secure-development-assurance-governance/README.md)
-und [Vertrag](../../.specify/presets/secure-development-assurance-governance/templates/secure-development-evidence-contract.md)
+[Vollständige Paketdokumentation](https://github.com/hindermath/TuiVision/blob/756eedb00bfc99cc9907bf55cd0a74c7bca60ffb/.specify/presets/secure-development-assurance-governance/README.md)
+und [Vertrag](https://github.com/hindermath/TuiVision/blob/756eedb00bfc99cc9907bf55cd0a74c7bca60ffb/.specify/presets/secure-development-assurance-governance/templates/secure-development-evidence-contract.md)
 beschreiben alle Statuswerte, Voraussetzungen, Wiederholungen und Grenzen.
 Andere Agentenflächen verwenden die Punktnotation `speckit.secure-development-status`.
 

@@ -20,9 +20,9 @@ Each step builds on the previous one and demonstrates an independent learning ob
 
 ## Voraussetzungen / Prerequisites
 
-- **.NET 10 SDK installiert** — lade das SDK von [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/10.0)
+- **.NET 11 SDK installiert** — lade das SDK von [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/11.0)
   herunter und installiere es auf deinem Rechner. /
-  **.NET 10 SDK installed** — download the SDK from [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/10.0)
+  **.NET 11 SDK installed** — download the SDK from [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/11.0)
   and install it on your machine.
 
 - **TuiVision-Repository geklont** — klone das Repository mit:

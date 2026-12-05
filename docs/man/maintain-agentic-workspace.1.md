@@ -45,7 +45,7 @@ Bei `SandboxPreflightBlocked` zuerst den Bericht prüfen und das geprüfte
 Quellpaket ausdrücklich veröffentlichen sowie im Sandbox-Image pinnen.
 Das Wartungsskript baut oder ersetzt kein Image automatisch.
 Arbeits- und Freigabestand:
-[Container-Delegation](../maintenance/container-delegation-2026-09-20.md).
+[Container-Delegation](https://github.com/hindermath/home-baseline/blob/c75229de7194e33110387c6f6bfe21e5961d6a4b/docs/maintenance/container-delegation-2026-09-20.md).
 
 *Secure Trader targets use the approved Podman sandbox declared in
 `scripts/config/maintenance-execution-contexts.json`. Podman is the container

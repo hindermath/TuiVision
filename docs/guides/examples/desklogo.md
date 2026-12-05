@@ -21,10 +21,10 @@ TuiVision application: starting `TApplication`, customising the desktop, and exi
 
 ## Voraussetzungen / Prerequisites
 
-- **.NET 10 SDK** installiert — lade es von [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/10.0)
+- **.NET 11 SDK** installiert — lade es von [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/11.0)
   herunter und installiere es, bevor du das Projekt baust oder ausführst. /
-  **.NET 10 SDK** installed — download and install it from
-  [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/10.0) before building or running the project.
+  **.NET 11 SDK** installed — download and install it from
+  [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/11.0) before building or running the project.
 
 - **TuiVision-Repository geklont** — klone das Repository mit
   `git clone https://github.com/hindermath/TuiVision.git` und öffne das Verzeichnis in deiner IDE oder im Terminal. /
