@@ -53,7 +53,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          dotnet tool run docfx -- docfx.json
+          dotnet tool run docfx -- docfx.json --warningsAsErrors
 
       - name: Install web accessibility dependencies
         working-directory: tests/web-a11y
