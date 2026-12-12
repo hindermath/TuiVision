@@ -1,5 +1,26 @@
 # Changelog
 
+## [0.6.1](https://github.com/hindermath/TuiVision/compare/v0.6.0...v0.6.1) (2026-12-12)
+
+
+### Documentation / Dokumentation
+
+* refresh dependency update statistics evidence ([1135ae5](https://github.com/hindermath/TuiVision/commit/1135ae5d24ad96f41305e212cbab119a50021357))
+* refresh dependency update statistics evidence ([0a1ac0a](https://github.com/hindermath/TuiVision/commit/0a1ac0a7b7f449043408fc71924827d2e0c5cb79))
+* refresh dependency update statistics evidence ([7003c74](https://github.com/hindermath/TuiVision/commit/7003c74d4d17947f9c57705a9a389c8a002ab1a7))
+* refresh reproducible statistics evidence ([dfcdf60](https://github.com/hindermath/TuiVision/commit/dfcdf608896296519ea3768d363607feea6f717c))
+* refresh reproducible statistics evidence ([80b4408](https://github.com/hindermath/TuiVision/commit/80b44088229d6155f829f324bc87a59bd035a078))
+* refresh statistics for dependency update ([5366a88](https://github.com/hindermath/TuiVision/commit/5366a88112855bf7431b21b9b218cca741cb8fb3))
+* refresh statistics for test dependency update ([b2295d1](https://github.com/hindermath/TuiVision/commit/b2295d1dcfae7cdc1d3db8d7138cd7e7ade19c7d))
+* refresh statistics for workflow dependency update ([722ee7c](https://github.com/hindermath/TuiVision/commit/722ee7c49e561b20ac5e531c052a59bb8cd2079c))
+* regenerate Profile 2 after evidence refresh ([cb272b7](https://github.com/hindermath/TuiVision/commit/cb272b7807d44e0e1754382235113c218c317bfe))
+* regenerate Profile 2 after evidence refresh ([6e17b8f](https://github.com/hindermath/TuiVision/commit/6e17b8f165716d4c86db99eb44bb1f9abe41c793))
+
+
+### Maintenance / Wartung
+
+* align dependency update with current main ([7c8d2c3](https://github.com/hindermath/TuiVision/commit/7c8d2c300fbdcebaa7271fd5d397aaa6f1e69b8d))
+
 ## [0.6.0](https://github.com/hindermath/TuiVision/compare/v0.5.0...v0.6.0) (2026-11-20)
 
 
