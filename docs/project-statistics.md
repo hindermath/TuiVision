@@ -1612,6 +1612,6 @@ DE: Das Fenster beginnt am 2025-12-21 und endet am 2026-12-16. Es enthaelt 114 a
 | 2026-09 | 53155 |
 | 2026-10 | 468 |
 | 2026-11 | 90395 |
-| 2026-12 | 245 |
+| 2026-12 | 269 |
 
 <!-- project-statistics-v2:end -->
