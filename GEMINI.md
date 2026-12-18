@@ -261,3 +261,15 @@ constitution commands on Levels 1/2. Installation does not change a
 constitution or start measurement or rollout. Existing statistics stay
 authoritative. Never use statistics to rate learners.
 <!-- project-statistics-pilot:end -->
+
+<!-- fleet-security-2026-12 -->
+## Gemeinsame Sicherheitsprüfung / Shared security review
+
+DE: Vor der Planung `constitution.md` und die passende Projektzeile lesen.
+Auf Level 2 NIST SSDF und CWE Top 25 anwenden. Nach XVI–XIX Lieferkette,
+Bedrohungen, Vertrauensgrenzen und Pflichten mit Begründung und Belegen prüfen.
+
+EN: Read `constitution.md` and the relevant project row before planning.
+Apply NIST SSDF and CWE Top 25 at Level 2. Under XVI–XIX assess supply
+chains, threats, trust boundaries and obligations. Record reasons and evidence.
+<!-- /fleet-security-2026-12 -->

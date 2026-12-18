@@ -14,6 +14,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+import time
 import uuid
 from contextlib import contextmanager
 
@@ -29,6 +30,8 @@ def transport_workspace():
     os.chmod(workspace, 0o700)
     try:
         yield workspace
+    except BundleError as exc:
+        raise BundleError(f"Bundle transport blocked: {exc}; private diagnostic artifacts retained at {workspace}") from exc
     except Exception as exc:
         raise BundleError("Bundle transport blocked; private diagnostic artifacts retained at " + str(workspace)) from exc
     else:
@@ -67,6 +70,19 @@ def isolated_env():
     return env
 
 
+def retryable_network_failure(stderr):
+    detail = stderr.decode("utf-8", errors="replace") if isinstance(stderr, bytes) else (stderr or "")
+    if re.search(r"authenticat|authoriz|permission|forbidden|not found|certificate|returned error: 40[134]", detail, re.I):
+        return False
+    return bool(re.search(
+        r"timed?\s*out|timeout|connection (?:was )?(?:reset|closed|aborted|refused)|"
+        r"could not resolve host|temporary failure in name resolution|failed to connect|"
+        r"unexpected disconnect|early eof|recv failure|http/2 stream.*not closed cleanly|"
+        r"(?:http(?:/\d(?:\.\d)?)?\s+|returned error:\s*)50[234]\b",
+        detail, re.I,
+    ))
+
+
 def git_command(repository, arguments, *, network=False, input=None):
     git = shutil.which("git")
     if not git:
@@ -87,13 +103,27 @@ def git_command(repository, arguments, *, network=False, input=None):
         command += ["-c", "safe.directory=", "-c", "safe.directory=" + str(repository), "-C", str(repository)]
     # Git's transaction protocol is LF-delimited on Windows too. Text pipes
     # would translate LF to CRLF and corrupt commands/OIDs before update-ref.
-    result = subprocess.run([*command, *arguments], input=input.encode("utf-8") if input is not None else None, text=False,
-                            capture_output=True, env=isolated_env(), timeout=300,
-                            cwd=str(repository) if repository is not None else tempfile.gettempdir())
-    if result.returncode:
-        # Do not echo raw provider stderr, URLs, helper output or credentials.
-        raise BundleError("Isolated Git operation failed: " + arguments[0])
-    return result.stdout.decode("utf-8") if isinstance(result.stdout, bytes) else result.stdout
+    options = dict(input=input.encode("utf-8") if input is not None else None, text=False,
+                   capture_output=True, env=isolated_env(), timeout=300,
+                   cwd=str(repository) if repository is not None else tempfile.gettempdir())
+    # Retry only host reads against the private bare staging repo, never imports.
+    retry = network and arguments[0] in ("fetch", "ls-remote")
+    for attempt in range(1, (3 if retry else 1) + 1):
+        try:
+            result = subprocess.run([*command, *arguments], **options)
+        except subprocess.TimeoutExpired:
+            if not retry:
+                raise
+            transient = True
+        else:
+            if not result.returncode:
+                return result.stdout.decode("utf-8") if isinstance(result.stdout, bytes) else result.stdout
+            transient = retry and retryable_network_failure(result.stderr)
+        if not transient or attempt == 3:
+            # Do not echo raw provider stderr, URLs, helper output or credentials.
+            outcome = "temporary network failure" if transient else "command failed"
+            raise BundleError(f"Isolated Git {arguments[0]}: {outcome} ({attempt} attempt(s))") from None
+        time.sleep(2 ** (attempt - 1))
 
 
 def parse_refs(text):
@@ -137,7 +167,13 @@ def validate_snapshot(snapshot, target, run_id):
 def download(target, run_id, workspace):
     """Host only: brand-new bare repo, explicit remote, never a target path."""
     url = canonical_url(target)
-    workspace = Path(workspace)
+    try:
+        return download_snapshot(target, run_id, Path(workspace), url)
+    except BundleError as exc:
+        raise BundleError(f"{target['id']}: {exc}") from exc
+
+
+def download_snapshot(target, run_id, workspace, url):
     bare = workspace / "objects.git"
     if bare.exists() or bare.is_symlink():
         raise BundleError("Transport workspace is not fresh")
@@ -146,12 +182,13 @@ def download(target, run_id, workspace):
                        "+refs/heads/*:refs/heads/*"], network=True)
     refs = parse_refs(git_command(bare, ["for-each-ref", "--format=%(objectname) %(refname)", "refs/heads/"]))
     # Detect a moving remote before exporting the artifact; do not mix snapshots.
-    current = parse_refs(git_command(bare, ["ls-remote", "--heads", url], network=True))
+    lines = git_command(bare, ["ls-remote", "--symref", url, "HEAD", "refs/heads/*"], network=True).splitlines()
+    head = [line for line in lines if line.endswith("\tHEAD")]
+    current = parse_refs("\n".join(line for line in lines if not line.endswith("\tHEAD")))
     if refs != current:
         raise BundleError("Remote changed while downloading snapshot")
-    head = git_command(bare, ["ls-remote", "--symref", url, "HEAD"], network=True).splitlines()
     expected_ref = "refs/heads/" + target["defaultBranch"]
-    if set(head) != {f"ref: {expected_ref}\tHEAD", f"{refs.get(expected_ref)}\tHEAD"}:
+    if len(head) != 2 or set(head) != {f"ref: {expected_ref}\tHEAD", f"{refs.get(expected_ref)}\tHEAD"}:
         raise BundleError("Remote default branch changed or is ambiguous")
     bundle = workspace / "snapshot.bundle"
     git_command(bare, ["bundle", "create", str(bundle), *sorted(refs)])

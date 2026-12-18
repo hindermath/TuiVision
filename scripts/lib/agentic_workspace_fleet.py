@@ -205,7 +205,7 @@ def normalize_remote(remote: str) -> str:
     value = remote.strip().replace("\\", "/")
     parsed = urlsplit(value)
     if parsed.scheme in {"http", "https"}:
-        if parsed.username or parsed.password:
+        if parsed.username is not None or parsed.password is not None:
             raise ContractError("remote URLs with embedded credentials are forbidden")
         value = f"{parsed.scheme.lower()}://{parsed.netloc.lower()}{parsed.path}"
     return value.rstrip("/").removesuffix(".git").lower()
@@ -4888,13 +4888,11 @@ def authoritative_ci_repositories(
         raise ContractError("fleet manifest targets must be an array")
     active_git: list[dict] = []
     seen: set[str] = set()
-    excluded_collections: list[str] = []
     for target in targets:
         if not isinstance(target, dict) or not target.get("active"):
             continue
         repository_id = validate_ci_input_component(target.get("id"))
         if target.get("kind") == "collection":
-            excluded_collections.append(repository_id)
             continue
         if target.get("kind") != "git-repository":
             continue
@@ -4932,8 +4930,6 @@ def authoritative_ci_repositories(
             raise CIGateBlocked(f"required public canary assignment is missing: {canary}")
     for record in records:
         record["assignmentProfileId"] = assignments[record["repositoryId"]]
-    if "spec-kit-preset-projects" not in excluded_collections:
-        raise CIGateBlocked("the authoritative collection exclusion is missing")
     return records
 
 
@@ -5251,6 +5247,7 @@ def build_ci_inventory_rollout_plan(
     source: str,
     source_revision: str,
     generated_at: str,
+    excluded_collection_ids: tuple[str, ...] = (),
 ) -> dict:
     if source not in {"Fixture", "GitHubReadOnly"}:
         raise ContractError("inventory source is invalid")
@@ -5292,7 +5289,7 @@ def build_ci_inventory_rollout_plan(
             "level0RemoteResolution": "executing-level0-configured-origin",
             "fleetManifestPath": "scripts/config/agentic-workspace-fleet.json",
             "includedRepositoryCount": len(repositories),
-            "excludedCollectionIds": ["spec-kit-preset-projects"],
+            "excludedCollectionIds": sorted(excluded_collection_ids),
         },
         "inventorySnapshotHash": inventory_hash,
         "profileRegistryHash": contracts["profileRegistryHash"],
@@ -5341,6 +5338,10 @@ def execute_ci_budget_plan(args: argparse.Namespace) -> int:
             source=source,
             source_revision=source_revision,
             generated_at=os.environ.get("HB_CI_FIXTURE_CLOCK", observed_at or utc_now()),
+            excluded_collection_ids=tuple(
+                item["id"] for item in manifest["targets"]
+                if item.get("active") and item.get("kind") == "collection"
+            ),
         )
         print(json.dumps(plan, ensure_ascii=False, separators=(",", ":")))
         return 0

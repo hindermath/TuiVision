@@ -18,13 +18,13 @@ pwsh -NoProfile -File scripts/install-spec-kit-governance-presets.ps1 -Repo PATH
 
 ## Beschreibung / Description
 
-Das Werkzeug liest `scripts/config/spec-kit-governance-presets.json` und
+Das Werkzeug liest `scripts/config/spec-kit-constitution-governance-presets.json` und
 installiert oder prueft die dort genannten acht Governance-Presets in
 Level-0-, Level-1- und Level-2-Spec-Kit-Repositories.
 Die Skriptlogik enthaelt keine fest eingebauten Preset-Versionen. Neue
 Versionen werden durch Aktualisieren der zentralen Matrix wirksam.
 
-*The tool reads `scripts/config/spec-kit-governance-presets.json` and installs
+*The tool reads `scripts/config/spec-kit-constitution-governance-presets.json` and installs
 the eight listed governance presets in level-0, level-1, and level-2 Spec Kit
 repositories. The script logic
 does not hard-code preset versions. New versions become effective by updating

@@ -11,6 +11,7 @@ REGISTRY=""
 PRESET_PROFILE_CATALOG="${SOURCE_ROOT}/scripts/config/spec-kit-preset-profiles.json"
 FLEET_ENGINE="${SOURCE_ROOT}/scripts/lib/agentic_workspace_fleet.py"
 FLEET_MANIFEST="${SOURCE_ROOT}/scripts/config/agentic-workspace-fleet.json"
+LOCAL_APPROVAL_CONTRACT=""
 STORAGE_MAINTAINER="${SOURCE_ROOT}/scripts/maintain-workspace-storage.sh"
 STORAGE_POLICY="${SOURCE_ROOT}/scripts/config/workspace-storage-maintenance.json"
 
@@ -104,6 +105,9 @@ Freshness Barrier completes every fetch attempt before any mutation.
                      Allow administrator prompts for this run only
   --manifest PFAD    Alternatives Desired-State-Manifest
                      Alternative desired-state manifest
+  --local-approval-contract PATH
+                     Lokale Sandbox-Freigabe unter .home-baseline/evidence
+                     Local sandbox approval under .home-baseline/evidence
   --home-dir PFAD    Alternatives Home-Verzeichnis (Tests/zweites Profil)
                      Alternative home directory (tests/second profile)
   -h, --help         Diese Hilfe anzeigen / Show this help
@@ -290,23 +294,28 @@ PY
 }
 
 run_enhanced_ui() {
-  local project platform fingerprint cache_parent cache_dir entry metadata temporary=""
+  local project platform fingerprint cache_parent cache_dir entry metadata sdk_version runtimes temporary=""
   local build_lock acquired=0 attempt=0
   if [ ! -t 0 ] || [ ! -t 1 ] || [ "${TERM:-}" = "dumb" ]; then
     warn "Erweiterte TUI nicht verfügbar; lineare Ausgabe wird verwendet / enhanced TUI unavailable; using plain output"
     run_plain_ui
     return $?
   fi
-  command -v dotnet >/dev/null 2>&1 || {
-    warn ".NET 10 fehlt; lineare Ausgabe wird verwendet / .NET 10 is missing; using plain output"
+  sdk_version=''
+  if command -v dotnet >/dev/null 2>&1; then
+    sdk_version="$(dotnet --version 2>/dev/null)" || sdk_version=''
+  fi
+  if [[ "$sdk_version" != 11.* && "$sdk_version" != 10.* ]]; then
+    warn ".NET SDK 11 oder 10 fehlt; lineare Ausgabe wird verwendet / .NET SDK 11 or 10 is missing; using plain output"
     run_plain_ui
     return $?
-  }
-  [[ "$(dotnet --version 2>/dev/null || true)" = 10.* ]] || {
-    warn ".NET-10-SDK fehlt; lineare Ausgabe wird verwendet / .NET 10 SDK is missing; using plain output"
+  fi
+  runtimes="$(dotnet --list-runtimes 2>/dev/null)" || runtimes=''
+  if [[ ! "$runtimes" =~ (^|[[:space:]])Microsoft\.NETCore\.App[[:space:]]10\.0\. ]]; then
+    warn ".NET-10-Laufzeit fehlt; lineare Ausgabe wird verwendet / .NET 10 runtime is missing; using plain output"
     run_plain_ui
     return $?
-  }
+  fi
   project="${SOURCE_ROOT}/scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/HomeBaseline.MaintenanceTui.csproj"
   platform="$(tui_platform_id)" || {
     warn "Plattform wird nicht unterstützt / platform is unsupported"
@@ -604,6 +613,12 @@ while [ $# -gt 0 ]; do
       MAINTENANCE_OPTION_SEEN=1
       shift
       ;;
+    --local-approval-contract)
+      [ $# -ge 2 ] && [ -n "$2" ] && [ "${2#-}" = "$2" ] || die "--local-approval-contract benoetigt einen Pfad / requires a path"
+      LOCAL_APPROVAL_CONTRACT="$2"
+      MAINTENANCE_OPTION_SEEN=1
+      shift
+      ;;
     --home-dir)
       [ $# -ge 2 ] || die "--home-dir benoetigt einen Pfad / requires a path"
       HOME_DIR="$2"
@@ -627,6 +642,9 @@ while [ $# -gt 0 ]; do
   shift
 done
 
+if [ -n "$LOCAL_APPROVAL_CONTRACT" ] && { [ -n "$STAGE_B_ACTION" ] || [ "$CI_GATE" -eq 1 ]; }; then
+  die "Lokale Sandbox-Freigabe ist nur fuer Flottenwartung zulaessig / local sandbox approval is only for fleet maintenance"
+fi
 if [ -n "$STAGE_B_ACTION" ]; then
   # Keep this adapter below the trust boundary: use one argument-array process;
   # never reconstruct a shell command, and preview cannot open the write gate.
@@ -774,7 +792,9 @@ fi
 # Delegation muessen ohne lokale Level-0-Manifeste funktionieren.
 # Only engine execution needs the fleet contract; UI cancellation and Home
 # delegation must work without a local copy of Level-0 manifests.
-CONTAINER_EXECUTION="$(python3 "$FLEET_ENGINE" execution-required --manifest "$FLEET_MANIFEST" --contract "$EXECUTION_CONTRACT")"
+if [ -z "$LOCAL_APPROVAL_CONTRACT" ]; then
+  CONTAINER_EXECUTION="$(python3 "$FLEET_ENGINE" execution-required --manifest "$FLEET_MANIFEST" --contract "$EXECUTION_CONTRACT")"
+fi
 
 [ -f "$STORAGE_MAINTAINER" ] || die "Storage-Wartung fehlt / storage maintainer missing: $STORAGE_MAINTAINER"
 [ -f "$STORAGE_POLICY" ] || die "Storage-Policy fehlt / storage policy missing: $STORAGE_POLICY"
@@ -823,6 +843,16 @@ TOOLCHAIN_RESULT_FILE="${REPORT_DIR}/agentic-toolchain-${RUN_ID}.json"
 STORAGE_RESULT_FILE="${REPORT_DIR}/workspace-storage-${RUN_ID}.json"
 STORAGE_PREVIEW_RESULT_FILE="${REPORT_DIR}/workspace-storage-preview-${RUN_ID}.json"
 exec > >(tee -a "$LOG_FILE") 2>&1
+
+if [ -n "$LOCAL_APPROVAL_CONTRACT" ]; then
+  verified_contract="${REPORT_DIR}/sandbox-approval-${RUN_ID}.json"
+  verified_approval="$(python3 "${SOURCE_ROOT}/scripts/lib/maintenance_execution_context.py" prepare-local-approval \
+    --canonical "$EXECUTION_CONTRACT" --candidate "$LOCAL_APPROVAL_CONTRACT" \
+    --home-dir "$HOME_DIR")"
+  (set -o noclobber; printf '%s\n' "$verified_approval" > "$verified_contract")
+  EXECUTION_CONTRACT="$verified_contract"
+  CONTAINER_EXECUTION="$(python3 "$FLEET_ENGINE" execution-required --manifest "$FLEET_MANIFEST" --contract "$EXECUTION_CONTRACT")"
+fi
 
 mode="update"
 [ "$CHECK_ONLY" -eq 1 ] && mode="check-only"
