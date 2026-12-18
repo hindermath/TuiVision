@@ -134,7 +134,7 @@ For GitLab repositories, use the authenticated `glab` CLI first for equivalent a
 ## Freigegebenes Assurance-Profil / Approved Assurance Profile
 
 Die erhaltene Assurance-Basis ist das ausdruecklich freigegebene 13er-Profil mit
-`secure-development-assurance-governance` v0.1.10, aktiviert mit Priorität 15.
+`secure-development-assurance-governance` v0.1.11, aktiviert mit Priorität 15.
 Die bisherigen zwölf Presets und älteren Profile bleiben unverändert.
 `status` ist strikt lesend; `review` benötigt einen ausdrücklich benannten
 Kontext und Auftrag. Keine automatische GSDB-/C5-Prüfung oder Freigabe.
@@ -143,7 +143,7 @@ Bedienung, Paketbindung, Evidence-Lücken und Grenzen:
 `docs/maintenance/secure-development-assurance-integration.md`.
 
 *The preserved assurance base is the explicitly approved thirteen-preset profile with
-Assurance v0.1.3, enabled at priority 15. Preserve the existing twelve presets
+Assurance v0.1.11, enabled at priority 15. Preserve the existing twelve presets
 and older profiles. Status is read-only; review requires an explicit context
 and authority. No automatic GSDB/C5 assessment or approval. The published
 standalone GitHub repository is the only product source. See the integration
@@ -265,7 +265,7 @@ across Spec Kit updates.*
 ## Statistik-Preset und Pflege / Statistics preset and maintenance
 
 Das aktuelle Projektprofil ist `project-statistics-fourteen-governance-presets`:
-bestehende 13er-Basis plus Statistik v0.1.0 bei Prioritaet 90. Globale Defaults
+bestehende 13er-Basis plus Statistik v0.1.5 bei Prioritaet 90. Globale Defaults
 bleiben erhalten; die operative lokale Zuordnung folgt erst nach Lieferung.
 `docs/project-statistics/config.json` steuert den getrennten UTC-/52-Wochen-Kontext.
 Profil 2 bleibt kanonisch; Referenzmodelle im neuen Kontext bleiben aus.
@@ -277,7 +277,7 @@ Bedienung: `docs/project-statistics/README.md`; Quellen und Abnahme:
 `docs/maintenance/project-statistics-rollout-v010.md`. Kein automatischer
 Spec-Kit-Lauf und keine Commit-/Push-/Merge- oder menschliche Freigabe durch das Preset.
 
-The current profile adds statistics v0.1.0 at priority 90 to the unchanged
+The current profile adds statistics v0.1.5 at priority 90 to the unchanged
 thirteen-preset base. Preserve global defaults and defer operational assignment
 until delivery. Keep legacy Profile 2 authoritative; use the separate UTC context
 with reference models disabled. After feature/implementation completion, commit

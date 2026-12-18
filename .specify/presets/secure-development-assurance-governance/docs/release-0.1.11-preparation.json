@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "presetId": "secure-development-assurance-governance",
+  "packageVersion": "0.1.11",
+  "historicalPublicationVersion": "0.1.7",
+  "candidate_status": "Prepared",
+  "release_status": "NotEstablishedAtPreparation",
+  "sourceCommit": "de61ab1af0b65fa794de3d253e05a05b54c8f1d1",
+  "previousReleaseVersion": "0.1.10",
+  "externalPublicationEvidence": "https://github.com/hindermath/spec-kit-preset-secure-development-assurance-governance/releases/tag/v0.1.11",
+  "runtimeChanged": false,
+  "generatorSchemaChanged": false,
+  "changeKind": "DocumentationVersionAlignment",
+  "authorizationReference": "Thorsten Hindermann authorized a source PR to prepare the README version correction.",
+  "preparedAt": "2026-12-03T07:10:45.902358+00:00"
+}

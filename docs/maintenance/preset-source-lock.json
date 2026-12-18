@@ -12,11 +12,11 @@
     },
     {
       "id": "secure-development-assurance-governance",
-      "tag": "v0.1.10",
-      "commit": "de61ab1af0b65fa794de3d253e05a05b54c8f1d1",
+      "tag": "v0.1.11",
+      "commit": "9c9ca2ebf054120afd6cdd1b38caf4e1e1a43513",
       "repository": "https://github.com/hindermath/spec-kit-preset-secure-development-assurance-governance",
-      "archiveUrl": "https://github.com/hindermath/spec-kit-preset-secure-development-assurance-governance/archive/refs/tags/v0.1.10.zip",
-      "archiveSha256": "f7ac51cb654b1a092cb910277020ca2b299ad02a8a7300939b080ebabd918ff8"
+      "archiveUrl": "https://github.com/hindermath/spec-kit-preset-secure-development-assurance-governance/archive/refs/tags/v0.1.11.zip",
+      "archiveSha256": "63a96da44f3095267e662b7ef37c9d407089c4b28242506c2308959f26837142"
     },
     {
       "id": "architecture-governance",
@@ -108,11 +108,11 @@
     },
     {
       "id": "project-statistics-governance",
-      "tag": "v0.1.4",
-      "commit": "c528b6a336ace53dbdb1721040f0f6423f112dd6",
+      "tag": "v0.1.5",
+      "commit": "ebde54b383bd0c7f6fd25a63ccd67ce1bb8b81b8",
       "repository": "https://github.com/hindermath/spec-kit-preset-project-statistics-governance",
-      "archiveUrl": "https://github.com/hindermath/spec-kit-preset-project-statistics-governance/archive/refs/tags/v0.1.4.zip",
-      "archiveSha256": "18abd7ec4a6b410e8e99c8783c401634b4b50684c07302bb7590b4a9830401db"
+      "archiveUrl": "https://github.com/hindermath/spec-kit-preset-project-statistics-governance/archive/refs/tags/v0.1.5.zip",
+      "archiveSha256": "ef7a30c5aec0fe2bccc9f41d6e835de92eaf47db3898e96ad8d60c56f796edc5"
     }
   ]
 }
