@@ -1,5 +1,70 @@
 # Changelog
 
+## [0.7.0](https://github.com/hindermath/TuiVision/compare/v0.6.0...v0.7.0) (2026-12-18)
+
+
+### Features / Neue Funktionen
+
+* adopt the canonical fifteen-preset governance profile ([9326068](https://github.com/hindermath/TuiVision/commit/93260689dfc320f1157d5e628735c0ed08120dd2))
+
+
+### Bug Fixes / Fehlerbehebungen
+
+* keep fleet guidance outside the GSDB inventory and assert priority five in the review fixture ([243d36a](https://github.com/hindermath/TuiVision/commit/243d36a2fa3be16fd00a60153d4ac7bcf0f5870f))
+* keep installed matrix hashes stable across checkouts and synchronize evidence ([da9c272](https://github.com/hindermath/TuiVision/commit/da9c272a30ae152ab9e46439e2732921f8e2eb84))
+* resolve shared documentation links in the isolated DocFX export ([f0e7c17](https://github.com/hindermath/TuiVision/commit/f0e7c173dcf99884696ba55956c5b9207951ff69))
+* verify frozen audit inputs at their original commit and align test dependencies ([d270e66](https://github.com/hindermath/TuiVision/commit/d270e6641cbada68f80db6ae9636247aa7cbab44))
+
+
+### Documentation / Dokumentation
+
+* link the published profile guide to the repository matrix ([0009530](https://github.com/hindermath/TuiVision/commit/00095304c6af2c8ee017a79d31eb33d3f9eb7a0e))
+* refresh dependency update statistics evidence ([1135ae5](https://github.com/hindermath/TuiVision/commit/1135ae5d24ad96f41305e212cbab119a50021357))
+* refresh dependency update statistics evidence ([0a1ac0a](https://github.com/hindermath/TuiVision/commit/0a1ac0a7b7f449043408fc71924827d2e0c5cb79))
+* refresh dependency update statistics evidence ([7003c74](https://github.com/hindermath/TuiVision/commit/7003c74d4d17947f9c57705a9a389c8a002ab1a7))
+* refresh governed project statistics for fleet alignment ([a118f76](https://github.com/hindermath/TuiVision/commit/a118f7630f1d08df4e3ec14b84dea7f04d5fd87a))
+* refresh governed project statistics for fleet alignment ([c1d7683](https://github.com/hindermath/TuiVision/commit/c1d7683ff9ed9c93e6c9a0d3fb2412d1d09ae35e))
+* refresh governed project statistics for fleet alignment ([ebce2cc](https://github.com/hindermath/TuiVision/commit/ebce2cc937ab4edb17496a35d1d7bb64472ea45c))
+* refresh installed project statistics for the dependency update ([e515ece](https://github.com/hindermath/TuiVision/commit/e515ece3111e6b77992c4a4eec99bc855623968f))
+* refresh installed project statistics for the dependency update ([5cb8349](https://github.com/hindermath/TuiVision/commit/5cb83495234f22494bbd27ac40d518624dd8e6f0))
+* refresh installed project statistics for the dependency update ([8d059d6](https://github.com/hindermath/TuiVision/commit/8d059d6e59f04f400c170eb2ad525b14a154c21e))
+* refresh installed project statistics for the updated presets ([3d3a3a9](https://github.com/hindermath/TuiVision/commit/3d3a3a9c0243b8be5df7d23a2886aa8c70549f1a))
+* refresh installed project statistics for the updated presets ([d170da7](https://github.com/hindermath/TuiVision/commit/d170da70c8d2b155d3155539ef49b9bb4c2f3f63))
+* refresh installed project statistics for the updated presets ([86306cd](https://github.com/hindermath/TuiVision/commit/86306cd9ee3a972ce0b54757d825137cf56d86de))
+* refresh installed project statistics for the updated presets ([c17677b](https://github.com/hindermath/TuiVision/commit/c17677ba0a1202e9a32a54651461a75eee098594))
+* refresh installed project statistics for the updated presets ([836dc54](https://github.com/hindermath/TuiVision/commit/836dc549e8d2775956ebed7521a39477edfba39b))
+* refresh installed project statistics proof for SDK 11 ([35e0abe](https://github.com/hindermath/TuiVision/commit/35e0abeffa10a7fe99a66764c6bb550a941ca376))
+* refresh Profile 2 after .NET SDK 11 selection ([41b7d10](https://github.com/hindermath/TuiVision/commit/41b7d10441754ef5bfdd4b1d3425db586c3f2eea))
+* refresh Profile 2 for Dependabot PR [#236](https://github.com/hindermath/TuiVision/issues/236) ([9eebd89](https://github.com/hindermath/TuiVision/commit/9eebd896ddf957a69b7c79c1ca644d6fdd0445b1))
+* refresh Profile 2 for the dependency update ([333574d](https://github.com/hindermath/TuiVision/commit/333574dccf315cd345ee63751452563c4cc0fa17))
+* refresh Profile 2 for the dependency update ([6863304](https://github.com/hindermath/TuiVision/commit/68633042b6ddb3773699a621cbbc872d77b3684b))
+* refresh Profile 2 for the dependency update ([6305d60](https://github.com/hindermath/TuiVision/commit/6305d60f21ed3d5a4d91bfa16ece95728711cb28))
+* refresh project statistics after preset updates ([f633b39](https://github.com/hindermath/TuiVision/commit/f633b39c0360896c06e00d218efef29c7fa252be))
+* refresh project statistics after preset updates ([3b37862](https://github.com/hindermath/TuiVision/commit/3b37862cd553acc9aaadeb768d510ffb47278071))
+* refresh project statistics after preset updates ([895b70e](https://github.com/hindermath/TuiVision/commit/895b70e46e31cd33209d2c6c49c05e3b96b874e3))
+* refresh project statistics after preset updates ([60d0556](https://github.com/hindermath/TuiVision/commit/60d0556fd5d08810abc7f65406f74708afd282c9))
+* refresh project statistics after preset updates ([9dd5120](https://github.com/hindermath/TuiVision/commit/9dd5120c70ba67a5f50fa60bc04111e4cc20e593))
+* refresh project statistics after preset updates ([a36e0fa](https://github.com/hindermath/TuiVision/commit/a36e0fadc3d97130d6b8ce245dc8d04b11a4ef1f))
+* refresh project statistics for fleet alignment ([b0854eb](https://github.com/hindermath/TuiVision/commit/b0854ebb9669ab580491db4192ba48b6dbdd8002))
+* refresh project statistics for fleet alignment ([03cc17b](https://github.com/hindermath/TuiVision/commit/03cc17bbd501c9091b59ba778a83cab32ce0d582))
+* refresh project statistics for fleet alignment ([2297188](https://github.com/hindermath/TuiVision/commit/2297188145d06a3570022e0ad2ed2f77cd4a5e65))
+* refresh reproducible statistics evidence ([dfcdf60](https://github.com/hindermath/TuiVision/commit/dfcdf608896296519ea3768d363607feea6f717c))
+* refresh reproducible statistics evidence ([80b4408](https://github.com/hindermath/TuiVision/commit/80b44088229d6155f829f324bc87a59bd035a078))
+* refresh statistics for dependency update ([5366a88](https://github.com/hindermath/TuiVision/commit/5366a88112855bf7431b21b9b218cca741cb8fb3))
+* refresh statistics for test dependency update ([b2295d1](https://github.com/hindermath/TuiVision/commit/b2295d1dcfae7cdc1d3db8d7138cd7e7ade19c7d))
+* refresh statistics for workflow dependency update ([722ee7c](https://github.com/hindermath/TuiVision/commit/722ee7c49e561b20ac5e531c052a59bb8cd2079c))
+* regenerate Profile 2 after evidence refresh ([cb272b7](https://github.com/hindermath/TuiVision/commit/cb272b7807d44e0e1754382235113c218c317bfe))
+* regenerate Profile 2 after evidence refresh ([6e17b8f](https://github.com/hindermath/TuiVision/commit/6e17b8f165716d4c86db99eb44bb1f9abe41c793))
+
+
+### Maintenance / Wartung
+
+* align dependency update with current main ([7c8d2c3](https://github.com/hindermath/TuiVision/commit/7c8d2c300fbdcebaa7271fd5d397aaa6f1e69b8d))
+* align fleet maintenance, governance and security guidance ([fe081fa](https://github.com/hindermath/TuiVision/commit/fe081fa9157f7a357a4c7f8ffcc903d325a9df4a))
+* align fleet maintenance, governance and security guidance ([8ab3428](https://github.com/hindermath/TuiVision/commit/8ab34283e6c541ad5b3634ea886a857b1e8b950e))
+* update Assurance to v0.1.11 and Project Statistics to v0.1.5 ([97e62b0](https://github.com/hindermath/TuiVision/commit/97e62b08117763db0bfd2041539f1cf18e71dc84))
+* update Assurance to v0.1.11 and Project Statistics to v0.1.5 ([0ba3c7f](https://github.com/hindermath/TuiVision/commit/0ba3c7f51baeda0cb45707bd89b3d684fabcc048))
+
 ## [0.6.0](https://github.com/hindermath/TuiVision/compare/v0.5.0...v0.6.0) (2026-11-20)
 
 
