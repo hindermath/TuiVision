@@ -26,26 +26,28 @@ Alle Spec-Artefakte werden im Branch-Verzeichnis `specs/{branch}/` gespeichert u
 
 Registrierte Level-0-, Level-1- und Level-2-Repositories installieren
 Spec-Kit-Governance-Presets aus der zentralen Matrix
-`scripts/config/spec-kit-governance-presets.json`. Das Standard-Set dieser
+`scripts/config/spec-kit-constitution-governance-presets.json`. Das Standard-Set dieser
 Workspace-Familie ist:
 
 | Preset-ID | Name | Version | Priorität |
 |---|---|---:|---:|
+| `constitution-governance` | Constitution Governance | `v0.1.5` | `5` |
 | `security-governance` | Security Governance | `v0.7.5` | `10` |
+| `secure-development-assurance-governance` | Secure Development Assurance Governance | `v0.1.11` | `15` |
 | `architecture-governance` | Architecture Governance | `v0.6.6` | `20` |
 | `isaqb-architecture-governance` | iSAQB Architecture Governance | `v0.2.6` | `30` |
 | `a11y-governance` | A11Y Governance | `v0.4.7` | `40` |
 | `cross-platform-governance` | Cross-Platform Governance | `v0.2.6` | `50` |
 | `agent-parity-governance` | Agent Parity Governance | `v0.4.6` | `60` |
+| `model-routing-governance` | Model Routing Governance | `v0.2.9` | `61` |
+| `intake-authoring-governance` | Intake Authoring Governance | `v0.3.14` | `64` |
+| `intake-review-governance` | Intake Review Governance | `v0.2.9` | `65` |
+| `intake-sequencing-governance` | Intake Sequencing Governance | `v0.2.14` | `66` |
 | `autonomous-run-governance` | Autonomous Run Governance | `v0.4.12` | `70` |
 | `parallel-autonomous-run-governance` | Parallel Autonomous Run Governance | `v0.2.13` | `80` |
+| `project-statistics-governance` | Project Statistics Governance | `v0.1.5` | `90` |
 
-Optional koennen `model-routing-governance` v0.2.9 mit Prioritaet `61`,
-`intake-authoring-governance` v0.3.14 mit Prioritaet `64`,
-`intake-review-governance` v0.2.9 mit Prioritaet `65` und
-`intake-sequencing-governance` v0.2.14 mit Prioritaet `66` zwischen Agent Parity
-und Preset 7 installiert werden. Alle vier bleiben ausserhalb der
-Standard-Achtermatrix.
+
 Authoring erzeugt aus ausdruecklich benannten geordneten UTF-8-Quellen genau
 einen Intake und ein Receipt, startet aber keine Folgeaktion. Review prueft den
 gespeicherten Intake unabhaengig. Sequencing verwaltet Reihenfolge, bindende
@@ -103,7 +105,7 @@ oder nicht menschlich akzeptierte Risiken blockieren ein aktiviertes Gate.
 Kein Receipt, Review-Ergebnis oder Prioritätswert erteilt Delivery- oder
 Admin-Rechte.
 
-`autonomous-run-governance` ist Teil der Standard-Achtermatrix. Vollständige
+`autonomous-run-governance` ist Teil der 15er-Matrix. Vollständige
 autonome Läufe bleiben ausdrücklich delegationspflichtig. `LocalImplementation` ist der
 sichere Default; Installation erteilt keine Remote-, Merge- oder Bypass-Rechte.
 `speckit.autonomous-status` prueft einen Lauf read-only,
@@ -131,7 +133,7 @@ isolierte interne Fixtures zulaessig und kein Produktionsmodus.
 Die ursprünglichen sechs Presets sind seit 2026-05-04 und
 `autonomous-run-governance` v0.2.2 ist seit 2026-07-17 im `github/spec-kit`
 Community-Katalog enthalten. Registrierte Level-0-, Level-1- und
-Level-2-Repositories verwenden standardmäßig alle acht Presets, sofern keine
+Level-2-Repositories verwenden standardmäßig alle 15 Presets, sofern keine
 begründete Ausnahme dokumentiert ist. Nach Installation oder Update prüfen:
 `install-spec-kit-governance-presets.* --check-only` / `-CheckOnly`,
 `specify preset list`,
@@ -143,6 +145,18 @@ v0.2.2 wurde mit `github/spec-kit#3591` fuer den Community-Katalog eingereicht.
 Bei jeder Preset-Version oder Prioritätsänderung zuerst die zentrale Matrix
 aktualisieren und danach README-Tabellen, Constitution, Agenten-Dateien und
 Templates gemeinsam prüfen.
+
+Community-Einreichungen werden nur aus Level 0 vorbereitet. Praktischer Einsatz,
+commitgebundene E2E-Feldevidence und Aussagegrenze bleiben getrennt. Evidence
+nennt Version, Plattform, Szenario, `ExactVersion` / `Historical` /
+`LaterVersion` sowie `Positive` / `Partial` / `NotCovered`; nur `Positive` ist
+ein begrenzter Funktionsnachweis. Die zentrale Vorlage steht unter
+`docs/runbooks/preset-e2e/README.md`.
+
+*Community submissions are prepared only from Level 0. Separate practical use,
+commit-bound E2E field evidence, and the claim boundary. State version,
+platform, scenario, version relation, and evidence status; only `Positive` is a
+bounded functional result. Use the central preset E2E runbook template.*
 
 Plattformnachweise laufen agentenneutral macOS-first: zuerst lokal im passenden
 Safe Mode, bei fehlendem Linux-Host in einem isolierten nativen Container oder
@@ -174,7 +188,7 @@ All spec artefacts are stored and versioned in the branch directory `specs/{bran
 
 Registered level-0, level-1, and level-2 repositories install Spec Kit
 governance presets from the central matrix
-`scripts/config/spec-kit-governance-presets.json`. The standard set for this
+`scripts/config/spec-kit-constitution-governance-presets.json`. The standard set for this
 workspace family is:
 
 Platform evidence follows an agent-neutral macOS-first path: matching local
@@ -186,20 +200,23 @@ zero-write values. A partial proof is not a full regression pass.
 
 | Preset ID | Name | Version | Priority |
 |---|---|---:|---:|
+| `constitution-governance` | Constitution Governance | `v0.1.5` | `5` |
 | `security-governance` | Security Governance | `v0.7.5` | `10` |
+| `secure-development-assurance-governance` | Secure Development Assurance Governance | `v0.1.11` | `15` |
 | `architecture-governance` | Architecture Governance | `v0.6.6` | `20` |
 | `isaqb-architecture-governance` | iSAQB Architecture Governance | `v0.2.6` | `30` |
 | `a11y-governance` | A11Y Governance | `v0.4.7` | `40` |
 | `cross-platform-governance` | Cross-Platform Governance | `v0.2.6` | `50` |
 | `agent-parity-governance` | Agent Parity Governance | `v0.4.6` | `60` |
+| `model-routing-governance` | Model Routing Governance | `v0.2.9` | `61` |
+| `intake-authoring-governance` | Intake Authoring Governance | `v0.3.14` | `64` |
+| `intake-review-governance` | Intake Review Governance | `v0.2.9` | `65` |
+| `intake-sequencing-governance` | Intake Sequencing Governance | `v0.2.14` | `66` |
 | `autonomous-run-governance` | Autonomous Run Governance | `v0.4.12` | `70` |
 | `parallel-autonomous-run-governance` | Parallel Autonomous Run Governance | `v0.2.13` | `80` |
+| `project-statistics-governance` | Project Statistics Governance | `v0.1.5` | `90` |
 
-Optionally install `model-routing-governance` v0.2.9 at priority `61`,
-`intake-authoring-governance` v0.3.14 at priority `64`,
-`intake-review-governance` v0.2.9 at priority `65`, and
-`intake-sequencing-governance` v0.2.14 at priority `66` between Agent Parity and
-Preset 7. All four remain outside the standard eight. Authoring creates one intake
+Authoring creates one intake
 and receipt from explicit ordered UTF-8 sources without starting a downstream
 command. Review evaluates that intake independently. Sequencing manages order,
 binding dependencies, and next candidates without starting work. Registry
@@ -251,7 +268,7 @@ Missing evidence, hash drift, unanswered material questions, Critical/High
 findings, or risks without human acceptance block an enabled gate. No receipt,
 review result, or priority value grants delivery or administrative authority.
 
-`autonomous-run-governance` is part of the standard eight-preset matrix.
+`autonomous-run-governance` is part of the standard fifteen-preset matrix.
 Complete autonomous runs still require explicit delegation. `LocalImplementation` is the safe default;
 installation grants no remote, merge, or bypass authority.
 `speckit.autonomous-status` inspects a run read-only,
@@ -278,7 +295,7 @@ only for isolated internal fixtures and is not a production mode.
 The original six presets have been in the `github/spec-kit` community catalog
 since 2026-05-04, and `autonomous-run-governance` v0.2.2 was verified there on
 2026-07-17. Registered level-0, level-1, and level-2 repositories default to
-all eight presets unless a justified exception is documented. After install or
+all 15 presets unless a justified exception is documented. After install or
 update, verify with `install-spec-kit-governance-presets.* --check-only` /
 `-CheckOnly`, `specify preset list`, `specify preset info <id>`, and for template questions
 `specify preset resolve <template>`. Commit `.specify/presets/`, but not

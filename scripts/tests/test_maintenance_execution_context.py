@@ -41,6 +41,47 @@ def contract():
 
 
 class ExecutionContextTests(unittest.TestCase):
+    def test_local_approval_snapshots_only_the_authorized_image_and_evidence(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            folder = root / ".home-baseline/evidence"
+            folder.mkdir(parents=True)
+            evidence = folder / "owner.md"
+            evidence.write_text("Explicit local owner decision", encoding="utf-8")
+            base = {**contract(), "approvalTrustState": "OwnerApproved"}
+            base["approvalBindingSha256"] = context.approval_binding_sha256(base)
+            local = {**base, "approvedImage": "sha256:" + "d" * 64,
+                     "approvalPath": evidence.relative_to(root).as_posix(),
+                     "approvalSha256": context.hashlib.sha256(evidence.read_bytes()).hexdigest()}
+            canonical, candidate = root / "base.json", folder / "local.json"
+            canonical.write_text(json.dumps(base))
+
+            def candidate_with(**overrides):
+                value = {**local, **overrides}
+                value["approvalBindingSha256"] = context.approval_binding_sha256(value)
+                candidate.write_text(json.dumps(value))
+                return value
+
+            verified = candidate_with()
+            checked = context.prepare_local_approval(canonical, candidate, root)
+            command = [sys.executable, str(MODULE), "prepare-local-approval", "--canonical",
+                       str(canonical), "--candidate", str(candidate), "--home-dir", str(root)]
+            accepted = subprocess.run(command, capture_output=True, text=True, check=True)
+            self.assertEqual(json.loads(accepted.stdout), verified)
+            rejected = subprocess.run([*command, "--output", str(root / "not-created")],
+                                      capture_output=True, text=True, check=False)
+            self.assertEqual(rejected.returncode, 2)
+            self.assertFalse((root / "not-created").exists())
+            for field, value in {"user": "other", "expiresOn": "2099-12-30",
+                                 "approvedSourceSha256": "e" * 64, "approvedImage": "wrong",
+                                 "mounts": [{"host": "Other", "container": "/projects"}],
+                                 "approvalTrustState": "PendingOwnerApproval"}.items():
+                with self.subTest(field=field):
+                    candidate_with(**{field: value})
+                    with self.assertRaises(context.ExecutionContextError):
+                        context.prepare_local_approval(canonical, candidate, root)
+            self.assertEqual(checked, verified)
+
     @central_only
     def test_bundle_transport_finishes_all_downloads_before_import_and_closes_on_failure(self):
         targets = json.loads((MODULE.parents[2] / "scripts/config/agentic-workspace-fleet.json").read_text())["targets"]
@@ -61,8 +102,10 @@ class ExecutionContextTests(unittest.TestCase):
                 self.assertNotIn(b"fixture-secret", kwargs["input"])
                 return subprocess.CompletedProcess([], 0, b'{"status":"Verified"}', b"")
             transport = SimpleNamespace(download=download, transport_workspace=tempfile.TemporaryDirectory)
-            evidence = {"sourceSha256": context.source_binding_sha256(context.source_bindings(MODULE.parents[2]))}
-            with patch.dict(sys.modules, {"maintenance_git_bundle": transport}), \
+            bindings = router.package_bindings(MODULE.parents[2])
+            evidence = {"sourceSha256": context.source_binding_sha256(bindings)}
+            with patch.object(router, "package_bindings", return_value=bindings), \
+                    patch.dict(sys.modules, {"maintenance_git_bundle": transport}), \
                     patch.dict(os.environ, {"GH_TOKEN": "fixture-secret"}), \
                     patch.object(router, "preflight", return_value=evidence), \
                     patch.object(router, "inspect", return_value={}), \
@@ -156,7 +199,9 @@ class ExecutionContextTests(unittest.TestCase):
         with patch.object(Path, "read_bytes", changed):
             self.assertEqual(baseline, context.source_binding_sha256(context.source_bindings(source)))
         for relative in ("scripts/config/agentic-toolchain-maintenance-files.json",
-                         "scripts/lib/maintenance_container_worker.py", "scripts/lib/maintenance_execution_context.py"):
+                         "scripts/lib/maintenance_container_worker.py", "scripts/lib/maintenance_execution_context.py",
+                         "scripts/propagate-agentic-toolchain-maintenance.ps1",
+                         "scripts/variants/secure-casetracker-csharp/.github/workflows/maintenance-tui.yml"):
             altered = {**bindings, relative: "d" * 64}
             self.assertNotEqual(baseline, context.source_binding_sha256(altered))
 

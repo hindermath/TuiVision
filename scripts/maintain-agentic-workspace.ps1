@@ -110,6 +110,10 @@
 .PARAMETER ManifestPath
     Alternative desired-state fleet manifest, primarily for isolated tests.
 
+.PARAMETER LocalApprovalContract
+    Lokale Sandbox-Freigabe unter .home-baseline/evidence, ohne Änderung der kanonischen Grenzen.
+    Local sandbox approval under .home-baseline/evidence, without changing canonical bounds.
+
 .PARAMETER HomeDir
     Alternative home directory, primarily for isolated tests or a second profile.
 
@@ -246,6 +250,7 @@ param(
     [ValidateSet('Safe', 'Deep', 'None')][string] $CleanupProfile = 'Safe',
     [switch] $ConfirmDeepCleanup,
     [string] $ManifestPath,
+    [ValidateNotNullOrEmpty()][string] $LocalApprovalContract,
     [string] $HomeDir = [Environment]::GetFolderPath('UserProfile'),
     [string] $EventStream,
     [string] $RunId,
@@ -366,6 +371,9 @@ if ($MyInvocation.InvocationName -eq '.') {
     return
 }
 
+if ($LocalApprovalContract -and ($StageBAction -or $CiGate)) {
+    throw 'Lokale Sandbox-Freigabe ist nur für Flottenwartung zulässig / local sandbox approval is only for fleet maintenance.'
+}
 if ($StageBAction) {
     # Keep this adapter below the trust boundary: native argument arrays preserve
     # metacharacters as data, and WhatIf cannot open the external write gate.
@@ -482,6 +490,7 @@ $maintenanceParameterNames = @(
     'CleanupProfile',
     'ConfirmDeepCleanup',
     'ManifestPath',
+    'LocalApprovalContract',
     'GitRetryAttempts',
     'GitTimeoutSeconds',
     'WinGetTimeoutSeconds',
@@ -558,6 +567,7 @@ if ((Test-Path -LiteralPath $homeScriptsDir -PathType Container) -and
     if ($EventStream) { $forward.EventStream = $EventStream }
     if ($requestedRunId) { $forward.RunId = $requestedRunId }
     if ($ManifestPath) { $forward.ManifestPath = $ManifestPath }
+    if ($LocalApprovalContract) { $forward.LocalApprovalContract = $LocalApprovalContract }
     if ($WhatIfPreference) { $forward.WhatIf = $true }
     $forward.HomeDir = $HomeDir
     $forward.GitRetryAttempts = $GitRetryAttempts
@@ -697,8 +707,13 @@ function Invoke-HBEnhancedMaintenanceUi {
     }
     $dotnet = Get-Command dotnet -ErrorAction SilentlyContinue
     $dotnetVersion = if ($dotnet) { (& dotnet --version 2>$null) } else { '' }
-    if (-not $dotnet -or -not $dotnetVersion.StartsWith('10.', [StringComparison]::Ordinal)) {
-        Write-Warning '.NET-10-SDK fehlt; lineare Ausgabe wird verwendet / .NET 10 SDK is missing; using plain output.'
+    if (-not $dotnet -or $dotnetVersion -notmatch '^(10|11)\.') {
+        Write-Warning '.NET SDK 11 oder 10 fehlt; lineare Ausgabe wird verwendet / .NET SDK 11 or 10 is missing; using plain output.'
+        Invoke-HBPlainMaintenanceUi
+    }
+    $runtimes = & dotnet --list-runtimes 2>$null
+    if ($LASTEXITCODE -ne 0 -or -not ($runtimes -match '^Microsoft\.NETCore\.App 10\.0\.')) {
+        Write-Warning '.NET-10-Laufzeit fehlt; lineare Ausgabe wird verwendet / .NET 10 runtime is missing; using plain output.'
         Invoke-HBPlainMaintenanceUi
     }
     $project = Join-Path $sourceRoot 'scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/HomeBaseline.MaintenanceTui.csproj'
@@ -1774,6 +1789,20 @@ try {
         -DetailsJson (@{ mode = $maintenanceMode.FleetMode } | ConvertTo-Json -Compress)
 
     try {
+        if ($LocalApprovalContract) {
+            $contextHelper = Join-Path $sourceRoot 'scripts/lib/maintenance_execution_context.py'
+            $verifiedContract = Join-Path $reportDir "sandbox-approval-${runId}.json"
+            $verifiedApproval = Invoke-HBPythonCommand -Arguments @($contextHelper, 'prepare-local-approval',
+                '--canonical', $executionContract, '--candidate', $LocalApprovalContract,
+                '--home-dir', $HomeDir)
+            if ($LASTEXITCODE -ne 0) { throw 'Lokale Sandbox-Freigabe ungültig / invalid local sandbox approval.' }
+            $approvalStream = [IO.File]::Open($verifiedContract, [IO.FileMode]::CreateNew, [IO.FileAccess]::Write)
+            try {
+                $approvalBytes = [Text.UTF8Encoding]::new($false).GetBytes(($verifiedApproval -join "`n") + "`n")
+                $approvalStream.Write($approvalBytes, 0, $approvalBytes.Length)
+            } finally { $approvalStream.Dispose() }
+            $executionContract = $verifiedContract
+        }
         $required = @(Invoke-HBPythonCommand -Arguments @($fleetEngine, 'execution-required', '--manifest', $ManifestPath, '--contract', $executionContract))
         if ($LASTEXITCODE -ne 0) { throw 'Invalid container execution contract.' }
         $containerExecution = ($required -join '').Trim() -eq '1'

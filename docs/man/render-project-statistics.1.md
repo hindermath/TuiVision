@@ -58,13 +58,14 @@ alternative.*
 
 ## REPRODUCIBLE TESTING
 
-Wenn `SOURCE_DATE_EPOCH` gesetzt ist, verwendet der Renderer diesen Zeitpunkt
-als reproduzierbares Auswertungsdatum. Der normale Betrieb laesst die Variable
-unbelegt und verwendet das aktuelle Datum in der konfigurierten Zeitzone.
+Der Stichtag ist das Commit-Datum der letzten gezählten Änderung in der
+konfigurierten Zeitzone. Reine Ledger-Commits verschieben den Stichtag nicht.
+Für eine bewusst historische Auswertung kann `SOURCE_DATE_EPOCH` den
+Stichtag überschreiben.
 
-*When `SOURCE_DATE_EPOCH` is set, the renderer uses that instant as its
-reproducible evaluation date. Normal operation leaves the variable unset and
-uses the current date in the configured time zone.*
+*The cutoff is the commit date of the latest counted change in the configured
+time zone. Ledger-only commits do not move the cutoff. Set
+`SOURCE_DATE_EPOCH` to override it for an explicit historical calculation.*
 
 ## SEE ALSO
 

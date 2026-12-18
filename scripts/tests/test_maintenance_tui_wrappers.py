@@ -660,6 +660,8 @@ PY
         )
         for token in (
             "command -v dotnet",
+            '"$sdk_version" != 11.*',
+            "dotnet --list-runtimes",
             "--locked-mode",
             "dotnet publish",
             ".build.",
@@ -673,6 +675,8 @@ PY
             self.assertIn(token, bash_source)
         for token in (
             "Get-Command dotnet",
+            r"-notmatch '^(10|11)\.'",
+            "dotnet --list-runtimes",
             "--locked-mode",
             "dotnet publish",
             ".build.",

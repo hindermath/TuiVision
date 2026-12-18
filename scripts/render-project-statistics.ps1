@@ -7,6 +7,11 @@ Renders the generated ASCII Statistics Profile 2 block.
 Reads docs/project-statistics.config.json, derives repository statistics from
 Git, and updates only the marked generated block in docs/project-statistics.md.
 The renderer excludes its own ledger and STATS.md from volume calculations.
+The reporting window ends on the commit date of the latest counted change.
+SOURCE_DATE_EPOCH can override that date for an explicit historical render.
+
+Das Berichtsfenster endet am Commit-Datum der letzten gezaehlten Aenderung.
+SOURCE_DATE_EPOCH kann fuer eine historische Ausgabe den Stichtag setzen.
 
 .PARAMETER Repo
 Repository to inspect. Defaults to the current directory.
@@ -407,6 +412,7 @@ function Get-HistoryEntry {
     $entries = [Collections.Generic.List[object]]::new()
     $currentHash = $null
     $currentDate = $null
+    $timestamp = $null
     $currentLines = 0L
 
     $flush = {
@@ -414,6 +420,7 @@ function Get-HistoryEntry {
             $entries.Add([pscustomobject]@{
                     Hash = $currentHash
                     Date = $currentDate
+                    Timestamp = $timestamp
                     Lines = $currentLines
                 })
         }
@@ -452,7 +459,10 @@ function Get-WeekStart {
 }
 
 function Get-AsOfDate {
-    param([Parameter(Mandatory)][TimeZoneInfo]$TimeZone)
+    param(
+        [Parameter(Mandatory)][TimeZoneInfo]$TimeZone,
+        [Parameter(Mandatory)][datetimeoffset]$CommitTimestamp
+    )
 
     if ($env:SOURCE_DATE_EPOCH) {
         if ($env:SOURCE_DATE_EPOCH -notmatch '^\d+$') {
@@ -461,7 +471,7 @@ function Get-AsOfDate {
         $instant = [DateTimeOffset]::FromUnixTimeSeconds([long]$env:SOURCE_DATE_EPOCH)
         return [TimeZoneInfo]::ConvertTime($instant, $TimeZone).Date
     }
-    [TimeZoneInfo]::ConvertTime([DateTimeOffset]::UtcNow, $TimeZone).Date
+    [TimeZoneInfo]::ConvertTime($CommitTimestamp, $TimeZone).Date
 }
 
 function Get-NiceMaximum {
@@ -617,11 +627,9 @@ function ConvertTo-GeneratedBlock {
         [Parameter(Mandatory)]$Configuration,
         [Parameter(Mandatory)]$Snapshot,
         [Parameter(Mandatory)][AllowEmptyCollection()][object[]]$History,
-        [Parameter(Mandatory)][string]$SourceRevision
+        [Parameter(Mandatory)][string]$SourceRevision,
+        [Parameter(Mandatory)][datetime]$AsOf
     )
-
-    $timeZone = [TimeZoneInfo]::FindSystemTimeZoneById([string]$Configuration.timeZone)
-    $asOf = Get-AsOfDate -TimeZone $timeZone
     $daily = @{}
     foreach ($entry in $History) {
         $key = $entry.Date.ToString('yyyy-MM-dd', $script:Invariant)
@@ -1193,22 +1201,28 @@ try {
     $configuration = Get-Configuration -ConfigFile $configFile
     $snapshot = Get-ArtifactSnapshot -Repository $repository -Configuration $configuration
     $history = @(Get-HistoryEntry -Repository $repository -Configuration $configuration)
-    $sourceRevision = $(if ($history.Count -gt 0) {
-            ([string]$history[0].Hash).Substring(0, 12)
-        } else {
-            (Invoke-GitCapture -Repository $repository -Arguments @(
-                    'rev-parse', '--short=12', 'HEAD'
-                )).StdOut.Trim()
-        })
+    # Ledger-only and excluded changes cannot advance the snapshot date.
+    $source = if ($history.Count -gt 0) {
+        $history | Sort-Object -Property Timestamp, Hash -Descending | Select-Object -First 1
+    } else {
+        $root = (Invoke-GitCapture -Repository $repository -Arguments @(
+                'log', '-1', '--first-parent', '--max-parents=0', '--format=%H%x09%cI', 'HEAD'
+            )).StdOut.Trim().Split("`t", 2)
+        [pscustomobject]@{
+            Hash = $root[0]
+            Timestamp = [DateTimeOffset]::Parse($root[1], $script:Invariant)
+        }
+    }
+    $sourceRevision = $source.Hash.Substring(0, 12)
+    $timeZone = [TimeZoneInfo]::FindSystemTimeZoneById([string]$configuration.timeZone)
+    $asOf = Get-AsOfDate -TimeZone $timeZone -CommitTimestamp $source.Timestamp
     $generated = ConvertTo-GeneratedBlock -Configuration $configuration -Snapshot $snapshot `
-        -History $history -SourceRevision $sourceRevision
+        -History $history -SourceRevision $sourceRevision -AsOf $asOf
     Assert-GeneratedBlock -Block $generated
     $existing = Read-HBManagedText -Root $repository -RelativePath $ledgerRelative
     $updated = Get-UpdatedLedger -Existing $existing -Generated $generated
     Assert-LedgerContract -LedgerText $updated
     $changed = (ConvertTo-NormalizedText $existing) -cne $updated
-    $timeZone = [TimeZoneInfo]::FindSystemTimeZoneById([string]$configuration.timeZone)
-    $asOf = Get-AsOfDate -TimeZone $timeZone
     $windowStart = (Get-WeekStart -Date $asOf).AddDays(
         -7 * ([int]$configuration.activityWindowWeeks - 1)
     )

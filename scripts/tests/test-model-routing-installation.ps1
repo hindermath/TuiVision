@@ -20,6 +20,7 @@ $ErrorActionPreference='Stop'
 $root=Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $package=Join-Path $root '.specify/presets/model-routing-governance'
 $temporary=Join-Path ([IO.Path]::GetTempPath()) "model-routing-install-$([guid]::NewGuid())"
+if ($IsMacOS -and $temporary.StartsWith('/var/')) { $temporary = '/private' + $temporary }
 $script:checks=0
 function Assert-Installation {
     param([bool]$Condition,[string]$Message)
@@ -75,6 +76,43 @@ try {
         $data=$status -join "`n"|ConvertFrom-Json -AsHashtable
         Assert-Installation ($data.roles.Count -eq 4) "$family did not expose four roles."
     }
+    # Scenario A: bind every generated role to a trusted external gate.
+    $catalog = Join-Path $temporary 'catalog'
+    $worker = Join-Path $temporary 'worker'
+    $null = New-Item -ItemType Directory $worker
+    $installed = Join-Path $root '.specify/presets'
+    foreach ($source in Get-ChildItem -LiteralPath $installed -Filter model-routing.json -Recurse -File) {
+        $dir = New-Item -ItemType Directory (Join-Path $catalog $source.Directory.Name) -Force
+        Copy-Item -LiteralPath $source.FullName -Destination $dir
+    }
+    $path = Join-Path $catalog 'constitution-governance/model-routing.json'
+    $entry = Get-Content -LiteralPath $path -Raw | ConvertFrom-Json -AsHashtable
+    $gate = Join-Path $temporary 'external.ps1'
+    Set-Content -LiteralPath $gate -Value 'throw "binding must never execute the gate"'
+    $sourceConfig = Join-Path $temporary 'fresh.json'
+    $fixture = Join-Path $package 'tests/fixtures/codex-models.json'
+    $null = & (Join-Path $root 'scripts/resolve-model-routing.ps1') -Action Refresh -Harness Codex -DiscoveryFixture $fixture -ConfigPath $sourceConfig -RoutingRoot $catalog
+    Assert-Installation ($LASTEXITCODE -eq 0) 'Fixture discovery failed.'
+    $hashBefore = (Get-FileHash $sourceConfig).Hash
+    $binder = Join-Path $root 'scripts/resolve-model-routing-runner.ps1'
+    $bind = @{ConfigPath=$sourceConfig; Worktree=$worker; RoutingRoot=$catalog; PostflightPath=$gate; PostflightSha256=(Get-FileHash $gate).Hash}
+    $bound = & $binder @bind | ConvertFrom-Json -AsHashtable
+    foreach ($role in $bound.profiles.Values) {
+        Assert-Installation ($role.postflight.arguments -ccontains $gate -and $role.postflight.arguments -ccontains '{attemptId}') 'Postflight binding missing.'
+    }
+    foreach ($fault in 'hash','worker','catalog','missing') {
+        $bad = $bind.Clone()
+        switch ($fault) {
+            hash { $bad.PostflightSha256 = '0' * 64 }
+            worker { $bad.Worktree = $temporary }
+            catalog { Add-Content -LiteralPath $path -Value ' ' }
+            missing { $entry.Remove('presetId'); $entry | ConvertTo-Json | Set-Content -LiteralPath $path }
+        }
+        $blocked = $false
+        try { $null = & $binder @bad } catch { $blocked = $true }
+        Assert-Installation $blocked "Unsafe runner binding accepted: $fault"
+    }
+    Assert-Installation ((Get-FileHash $sourceConfig).Hash -ceq $hashBefore) 'Source profile changed.'
     Write-Output "PASS: $script:checks installed runtime-closure/root-preset parity assertions; synthetic and profile-local only."
 } finally {
     Remove-Item $temporary -Recurse -Force -ErrorAction SilentlyContinue

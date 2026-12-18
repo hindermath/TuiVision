@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
@@ -430,10 +431,70 @@ public sealed class RlSeSelfReviewEvidenceTests
 
     private static string ReadRepositoryFile(string relativePath) => File.ReadAllText(Path.Combine(RepositoryRoot(), relativePath));
 
-    // DE: Dieser Audit ist historisch. Nur explizit gebundene alte Eingaben werden
-    // aus bytegleichen Kopien gelesen; aktuelle Produktpruefungen bleiben separat.
-    // EN: This audit is historical. Only explicitly bound old inputs use byte-identical
-    // copies; current product validation remains separate.
+    // DE: 16 GSDB-Quellen stammen aus dem damaligen Git-Stand. Die aktuelle
+    // GSDB und die beiden Praxisleitfäden werden unabhängig in Feature 046 geprüft.
+    // EN: Read 16 GSDB inputs from the original commit. Feature 046 checks
+    // the current GSDB and both practice guides independently.
+    private const string HistoricalCommit = "a0217188166fb5eba61875891f0119bd340dda9f";
+    private const string HistoricalAuditHash = "c0a076e8d8d58b727ec0e0a3e5c59c83bfc59097863d7384257683bc4d14bfb5";
+    private static readonly HashSet<string> HistoricalGsdbPaths = new(StringComparer.Ordinal)
+    {
+        "docs/secure-development/Checklistensammelband_Sichere-Entwicklung.md",
+        "docs/secure-development/Richtlinie_Sichere-Entwicklung.md",
+        "docs/secure-development/baseline-manifest.json",
+        "docs/secure-development/checklisten/CL_01_Standards-Anwendbarkeit.md",
+        "docs/secure-development/checklisten/CL_02_Sichere-Softwarearchitektur.md",
+        "docs/secure-development/checklisten/CL_03_Krypto-Mindestvorgaben.md",
+        "docs/secure-development/checklisten/CL_04_Bedrohungsmodellierung.md",
+        "docs/secure-development/checklisten/CL_05_Lieferkette-Build-Integritaet.md",
+        "docs/secure-development/checklisten/CL_06_Schwachstellenoffenlegung.md",
+        "docs/secure-development/checklisten/CL_07_CRA-Anwendbarkeit.md",
+        "docs/secure-development/checklisten/CL_08_Sicherheits-Code-Review.md",
+        "docs/secure-development/checklisten/CL_09_KI-Codeerzeugung.md",
+        "docs/secure-development/checklisten/CL_10_Sichere-Entwicklungsumgebung.md",
+        "docs/secure-development/checklisten/CL_11_Datenschutz-Folgenabschaetzung.md",
+        "docs/secure-development/checklisten/CL_12_Agentische-KI-Sandbox.md",
+        "docs/secure-development/mitgeltende-dokumente/Verzahnung_Richtlinie_Checklisten_Spec-Kit-Presets.md",
+    };
+
+    private static string HistoricalGsdbSha256(string revision, string path)
+    {
+        Require(revision == HistoricalCommit && HistoricalGsdbPaths.Contains(path),
+            "RLSE007", "Unbekannte historische Quelle / unknown historical source");
+        var start = new ProcessStartInfo("git")
+        {
+            WorkingDirectory = RepositoryRoot(),
+            UseShellExecute = false,
+            RedirectStandardOutput = true,
+            ArgumentList = { "--no-replace-objects", "-c", "protocol.allow=never", "cat-file", "blob", revision + ":" + path }
+        };
+        start.Environment["GIT_NO_LAZY_FETCH"] = "1";
+        start.Environment["GIT_TERMINAL_PROMPT"] = "0";
+        using Process process = Process.Start(start) ??
+            throw new RlSeValidationException("RLSE007: Git konnte nicht starten / Git could not start");
+        byte[] digest = SHA256.HashData(process.StandardOutput.BaseStream);
+        process.WaitForExit();
+        Require(process.ExitCode == 0, "RLSE007",
+            "Historischer Git-Stand fehlt / historical Git revision missing: " + revision);
+        return Convert.ToHexString(digest).ToLowerInvariant();
+    }
+
+    /// <summary>
+    /// DE: Fremde Pfade und Revisionen dürfen keine historischen Prüfdaten liefern.
+    /// EN: Reject paths and revisions outside the historical audit.
+    /// </summary>
+    [TestMethod]
+    public void Test_HistoricalGsdbSourceIsRestricted()
+    {
+        Assert.AreEqual(16, HistoricalGsdbPaths.Count);
+        Assert.ThrowsExactly<RlSeValidationException>(() =>
+            HistoricalGsdbSha256("HEAD", "docs/secure-development/baseline-manifest.json"));
+        Assert.ThrowsExactly<RlSeValidationException>(() =>
+            HistoricalGsdbSha256(HistoricalCommit, "docs/secure-development/../README.md"));
+        Assert.ThrowsExactly<RlSeValidationException>(() =>
+            HistoricalGsdbSha256(HistoricalCommit, "docs/secure-development/README.md"));
+    }
+
     private static string HistoricalEvidenceSha256(string relativePath, string expectedSha)
     {
         const string snapshot = "docs/security/rl-se-inputs-20261113";
@@ -441,6 +502,12 @@ public sealed class RlSeSelfReviewEvidenceTests
         Require(manifest.RootElement.GetProperty("auditNormalizedSha256").GetString() ==
             RepositoryTextSha256(Path.Combine(RepositoryRoot(), AuditRelativePath)),
             "RLSE007", "historischer Audit driftet / historical audit drift");
+        if (relativePath.StartsWith("docs/secure-development/", StringComparison.Ordinal))
+        {
+            Require(manifest.RootElement.GetProperty("auditNormalizedSha256").GetString() == HistoricalAuditHash,
+                "RLSE007", "Historische Prüfsumme abweichend / historical audit hash mismatch");
+            return HistoricalGsdbSha256(RequiredString(manifest.RootElement, "sourceCommit", "RLSE007"), relativePath);
+        }
         foreach (JsonElement binding in manifest.RootElement.GetProperty("bindings").EnumerateArray())
         {
             if (binding.GetProperty("path").GetString() != relativePath) continue;

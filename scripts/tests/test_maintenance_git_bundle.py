@@ -36,10 +36,33 @@ class BundleTests(unittest.TestCase):
                 bundle.import_bundle(target, artifact, snapshot, info, run)
             self.assertEqual(before, self.git(target, "show-ref"))
         with patch.object(bundle.shutil, "which", side_effect=lambda name: "/trusted/" + name), \
-                patch.object(bundle.subprocess, "run", return_value=subprocess.CompletedProcess([], 1, "secret-token", "secret-token")):
+                patch.object(bundle.subprocess, "run", return_value=subprocess.CompletedProcess([], 1, b"", b"Authentication failed; timeout; secret-token")) as run:
             with self.assertRaises(bundle.BundleError) as failure:
                 bundle.git_command(Path("/fresh/bare.git"), ["fetch", "https://github.com/hindermath/fixture.git"], network=True)
+            self.assertEqual(run.call_count, 1)
             self.assertNotIn("secret-token", str(failure.exception))
+
+    def test_temporary_network_errors_retry_host_reads_only(self):
+        reset = subprocess.CompletedProcess([], 128, b"", b"fatal: HTTP/2 stream 1 was not closed cleanly")
+        success = subprocess.CompletedProcess([], 0, b"snapshot\n", b"")
+        with patch.object(bundle.shutil, "which", side_effect=lambda name: "/trusted/" + name), \
+                patch.object(bundle.time, "sleep") as sleep, \
+                patch.object(bundle.subprocess, "run", side_effect=[reset, subprocess.TimeoutExpired([], 300), success]) as run:
+            self.assertEqual(bundle.git_command(Path("/fresh/bare.git"), ["ls-remote", "canonical"], network=True), "snapshot\n")
+            self.assertEqual(run.call_count, 3)
+            self.assertEqual([call.args for call in sleep.call_args_list], [(1,), (2,)])
+        with patch.object(bundle.shutil, "which", return_value="/trusted/git"), \
+                patch.object(bundle.time, "sleep") as sleep, \
+                patch.object(bundle.subprocess, "run", return_value=reset) as run:
+            with self.assertRaisesRegex(bundle.BundleError, r"temporary network failure \(3 attempt\(s\)\)"):
+                bundle.git_command(Path("/fresh/bare.git"), ["fetch", "canonical"], network=True)
+            self.assertEqual(run.call_count, 3)
+            sleep.reset_mock()
+            run.reset_mock()
+            with self.assertRaisesRegex(bundle.BundleError, "command failed"):
+                bundle.git_command(Path("/target"), ["update-ref", "--stdin"])
+            self.assertEqual(run.call_count, 1)
+            sleep.assert_not_called()
 
     def test_delegated_classifier_preserves_dirty_feature_and_diverged_targets(self):
         fleet_spec = importlib.util.spec_from_file_location("bundle_test_fleet", MODULE.with_name("agentic_workspace_fleet.py"))
@@ -100,17 +123,25 @@ class BundleTests(unittest.TestCase):
                 artifact, snapshot = bundle.download(info, run_id, workspace)
             self.assertTrue(artifact.is_file())
             self.assertTrue(all(repo == workspace / "objects.git" for repo, _ in network_calls))
+            self.assertEqual([args[0] for _, args in network_calls], ["fetch", "ls-remote"])
             self.assertEqual(snapshot["url"], info["remote"])
             self.assertEqual(set(snapshot["refs"]), {"refs/heads/main", "refs/heads/release"})
             self.assertFalse((workspace / "objects.git/README.md").exists())
             second = root / "second"
             second.mkdir()
             def moving(repo, arguments, *, network=False, input=None):
-                if network and arguments[:2] == ["ls-remote", "--heads"]:
+                if network and arguments[:2] == ["ls-remote", "--symref"]:
                     return "a" * 40 + "\trefs/heads/main\n"
                 return fixture_command(repo, arguments, network=network, input=input)
             with patch.object(bundle, "git_command", side_effect=moving), self.assertRaisesRegex(bundle.BundleError, "Remote changed"):
                 bundle.download(info, run_id, second)
+            third = root / "third"
+            third.mkdir()
+            def wrong_head(repo, arguments, *, network=False, input=None):
+                result = fixture_command(repo, arguments, network=network, input=input)
+                return result.replace("ref: refs/heads/main\tHEAD", "ref: refs/heads/release\tHEAD")
+            with patch.object(bundle, "git_command", side_effect=wrong_head), self.assertRaisesRegex(bundle.BundleError, "Default branch|default branch"):
+                bundle.download(info, run_id, third)
 
     def test_symbolic_tracking_ref_cannot_overwrite_local_branch(self):
         with tempfile.TemporaryDirectory() as tmp:

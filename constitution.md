@@ -1,14 +1,16 @@
-<!-- Mermaid/report Sync Impact 2026-09-13: 1.17.2 -> 1.18.0 (minor: new mandatory governance).
+<!-- fleet-propagation:2026-12 -->
+<!-- 1.19.0 to 1.20.0. DE: Gemeinsame Sicherheitsregeln, 28 Projektumgebungen und 15 Presets.
+EN: Shared security rules, 28 project environments and 15 presets. Local addenda retained. -->
+<!-- Mermaid/report Sync Impact 2026-09-13: 1.18.3 -> 1.19.0 (minor: new mandatory governance).
 Added: Mermaid and feature completion reports. Removed: none. Updated: agent guidance, intake profile,
 spec/plan/tasks templates and completion-report-template.md. No deferred placeholders. /
 Neue Pflichten, keine entfernten Regeln; abhaengige Vorlagen synchron gepflegt. -->
 <!--
 Historical Sync Impact Report (superseded by the 2026-09-13 Mermaid/report amendment)
-Version change: 1.17.1 -> 1.17.2
+Version change: 1.18.2 -> 1.18.3
 Modified principles:
 - Spec Kit preset governance: pin autonomous-run-governance v0.4.4 and require exact staged-candidate validation.
-- VII. Inclusion & Accessibility By Default (bind first-year learner audiences and text-first dependency evidence)
-- VIII. DE-First / EN-Second Bilingual Delivery (explain first-use terms and require no prior Spec Kit experience)
+- None
 Added sections:
 - None
 Removed sections:
@@ -29,7 +31,7 @@ Follow-up TODOs:
 - None
 -->
 
-# Constitution v1.18.0
+# Constitution v1.20.0
 
 # home-baseline Constitution
 
@@ -620,9 +622,27 @@ Secure development MUST include transparency about what is shipped and how it
 was produced.
 
 Mandatory rules:
-- Every release-capable or distributable Level-2 project MUST generate a
-  machine-readable `SBOM` for each released artefact set. The SBOM MAY be
-  stored as a release asset and/or mirrored in `docs/security/`.
+- Every release-capable or distributable project at ALL workspace levels
+  (Level-0, Level-1, Level-2) MUST generate a machine-readable `SBOM` for
+  each released artefact set. SBOM generation is mandatory regardless of
+  whether the SBOM is published externally. The SBOM MAY be stored as a
+  release asset and/or in `docs/security/`. This reflects the forthcoming
+  requirements of the EU Cyber Resilience Act (CRA) and established industry
+  best practice.
+- Projects that include AI models, AI services, training or embedding
+  datasets, inference infrastructure, or AI runtime components in a released
+  artefact or operated system MUST assess whether an `AI-SBOM` is applicable.
+  When applicable, the supply-chain evidence MUST at minimum cover the seven
+  G7/BSI AI-SBOM clusters: metadata, system-level properties, models, datasets,
+  infrastructure, security properties, and key performance indicators. The
+  evidence MAY remain internal unless release, customer, regulatory, or sector
+  requirements demand publication.
+- AI tools used only for development assistance (for example code generation,
+  documentation, review, testing, or local agent workflows) do not by
+  themselves require a product `AI-SBOM`. In that case, record `AI-SBOM` as
+  `N/A` with a short toolchain rationale when supply-chain evidence is being
+  maintained. If no AI component is part of the released or operated system,
+  record `N/A` with a short rationale rather than omitting the decision.
 - When a released or evaluated component has a known vulnerability that is
   relevant to consumers or reviewers, the project MUST publish or record a
   `VEX`-style status statement indicating whether the product is affected,
@@ -635,17 +655,36 @@ Mandatory rules:
 - Public OSS repositories and the adoption of high-impact external
   dependencies SHOULD consider `OpenSSF Scorecard` findings (or an equivalent
   source of repository security posture evidence) before release or adoption.
-- Dependency, SBOM, AI-SBOM, VEX, provenance, and Scorecard evidence MUST feed into the
+- Dependency tracking SHOULD use automated tooling in preference to manual
+  static documentation. Preferred approaches:
+  - **Automated update PRs**: Renovatebot or Dependabot SHOULD be configured
+    to open PRs automatically for outdated or vulnerable dependencies. This is
+    established best practice for all projects regardless of level.
+  - **Continuous SBOM/CVE tracking**: Tools such as Dependency Track (which
+    accepts SBOM artefacts from CI pipelines and continuously monitors CVE
+    status and license compliance) SHOULD be preferred over periodic manual
+    audits wherever the project's hosting infrastructure supports it.
+  - Static dependency audit documents (`dependency-audit-template.md`) serve
+    as supplementary evidence for release decisions, exceptions, and risk
+    acceptance — not as a replacement for automated tooling.
+- Dependency, SBOM, VEX, provenance, and Scorecard evidence MUST feed into the
   repository's dependency audit and release review process.
 - Release-capable projects MUST maintain a supply-chain evidence document using
   `supply-chain-evidence-template.md` or an equivalent repository-local format.
-  That document MUST reference the current SBOM, AI-SBOM applicability/evidence, VEX decisions, provenance or
-  SLSA status, and any relevant OpenSSF Scorecard observations.
+  That document MUST reference the current SBOM, VEX decisions, provenance or
+  SLSA status, AI-SBOM applicability where relevant, and any relevant OpenSSF
+  Scorecard observations.
 
 **Rationale**: A project can follow secure coding rules and still ship opaque
-or tampered artefacts. SBOM, AI-SBOM, VEX, SLSA, and Scorecard address transparency,
+or tampered artefacts. SBOM, VEX, SLSA, and Scorecard address transparency,
 integrity, and supplier trustworthiness across the software supply chain.
-The G7/BSI AI-SBOM minimum elements extend that transparency to AI-specific dependencies without creating a blanket requirement for development-tool-only AI usage.
+The G7/BSI AI-SBOM minimum elements extend that transparency to AI-specific
+dependencies such as models, datasets, and inference infrastructure. They are
+not a direct legal obligation by themselves, but they are a useful target
+architecture for systems that ship or operate AI components.
+Automated tooling (Renovatebot/Dependabot, Dependency Track) dramatically
+reduces the manual overhead of dependency management and removes the gap
+between policy and enforcement that static documentation cannot close.
 
 ### XVII. Threat Modeling & Attack Pattern Coverage
 
@@ -653,6 +692,11 @@ Threat modeling MUST describe both what the system values and how it can be
 attacked.
 
 Mandatory rules:
+- Every Level-2 threat model MUST include an **asset inventory with a CIA
+  matrix** (Confidentiality/Integrity/Availability, rated High/Medium/Low/Not
+  applicable). The CIA rating determines protection requirements and informs
+  STRIDE prioritisation: assets rated High in Confidentiality or Integrity
+  MUST be addressed with at least Defense-in-Depth controls (Principle XIII).
 - Every Level-2 threat model MUST use `STRIDE` as the base categorization
   scheme, as already required by Principle XIII.
 - Threat models SHOULD reference relevant `CAPEC` attack patterns for the
@@ -673,10 +717,11 @@ CAPEC complements it by adding attacker behavior and attack-pattern language.
 Using both helps avoid sterile threat models that classify risks but fail to
 anticipate realistic exploitation paths.
 
-### XVIII. Zero Trust Applicability & Security Program Maturity
+### XVIII. Zero Trust, Cloud Autonomy & Security Program Maturity
 
 Secure architecture is not static; it must account for modern distributed
-access patterns and continuously improve over time.
+access patterns, cloud autonomy dependencies, and continuous improvement over
+time.
 
 Mandatory rules:
 - Distributed, service-based, cloud, remote-managed, multi-device, or
@@ -698,30 +743,57 @@ Mandatory rules:
 - Systems where Zero Trust applicability is material SHOULD maintain a
   dedicated applicability note using `zero-trust-applicability-template.md` or
   an equivalent repository-local format.
+- Cloud-service selection, cloud operation, SaaS/PaaS/IaaS, managed services,
+  container/artifact hosting, or provider-dependent deployments MUST explicitly
+  evaluate `BSI C3A` (Criteria enabling Cloud Computing Autonomy)
+  applicability. The architecture documentation MUST record `Applicable`,
+  `N/A`, or `Open` with service-selection evidence, provider-dependency
+  review, available audit or assurance evidence, autonomy and lock-in risks,
+  and exit or portability concerns where applicable.
+- Cloud use limited to generic development infrastructure, such as GitHub or
+  GitLab repository hosting without a released or operated cloud runtime, MAY
+  be documented as `N/A` with a short toolchain rationale.
+- Cloud-service selection, cloud operation, SaaS/PaaS/IaaS, managed services,
+  container/artifact hosting, or provider-dependent deployments SHOULD
+  explicitly evaluate `BSI C5` assurance relevance. The architecture or
+  security documentation SHOULD record `Applicable`, `N/A`, or `Open` with
+  C5 report/testat status, assurance scope, shared-responsibility gaps,
+  provider and subprocessor dependencies, data location, logging, backup, and
+  incident evidence where applicable.
+- Cloud use limited to generic development infrastructure MAY be documented as
+  `N/A` for C5 with the same short toolchain rationale used for C3A.
 - Repositories performing periodic SAMM reviews SHOULD maintain their current
   assessment snapshot and follow-up actions using `samm-assessment-template.md`
   or an equivalent repository-local format.
 
 **Rationale**: Zero Trust addresses the realities of remote access, services,
-and cloud deployment; SAMM addresses the maturity of the development program
-itself. Together they keep security architecture and security process moving
-forward instead of freezing at a one-time baseline.
+and cloud deployment; C3A adds transparency for self-determined cloud use and
+provider dependency; C5 adds cloud assurance and auditability; SAMM addresses
+the maturity of the development program itself. Together they keep security
+architecture and security process moving forward instead of freezing at a
+one-time baseline.
 
-### XIX. EU Cyber Resilience Act (CRA) Compliance Awareness
+### XIX. EU Cyber Resilience Act (CRA) & Regulatory Applicability Awareness
 
 Software placed on the EU market is subject to the Cyber Resilience Act
 (Regulation (EU) 2024/2847), which establishes mandatory cybersecurity
 requirements for products with digital elements. This principle requires
-that all workspace projects maintain awareness of CRA applicability and
-align their practices accordingly.
+that all workspace projects maintain awareness of CRA applicability and,
+where relevant, related regulatory scopes such as NIS2, the EU AI Act, DORA,
+or sector-specific/customer obligations.
 
 Mandatory rules:
-- AI functionality, models, datasets, inference infrastructure, and runtime AI
-  components MUST be assessed for `AI-SBOM` applicability where they are part
-  of software placed on the EU market. The G7/BSI AI-SBOM minimum elements do
-  not create direct legal obligations by themselves, but they are a target
-  architecture for transparent AI supply-chain evidence and support readiness
-  for the EU AI Act, CRA, and sector-specific rules.
+- All projects MUST record a lightweight regulatory applicability decision
+  when release, market placement, customer handover, cloud operation, AI
+  runtime/product components, financial-sector ICT dependencies, or regulated
+  customers/supply chains are in scope. The default evidence path is
+  `docs/security/regulatory-applicability.md` using
+  `regulatory-applicability-template.md`.
+- Private training, learning, and reference projects MAY record NIS2, CRA,
+  EU AI Act, and DORA as `N/A` when no regulated service, regulated customer,
+  EU-market product, AI runtime/product component, financial-sector ICT
+  dependency, or regulated supply-chain role exists. The `N/A` rationale MUST
+  be explicit; silent omission is not allowed.
 - All projects MUST assess whether their software qualifies as a "product
   with digital elements" under the CRA (commercial sale, licensing, or
   free distribution for economic purposes within the EU market). Even
@@ -735,6 +807,11 @@ Mandatory rules:
 - CRA-scoped projects MUST document their conformity assessment approach
   (self-assessment for most products; third-party assessment for critical
   or important products under Annex III/IV of the CRA).
+- Projects with AI runtime components MUST record whether the EU AI Act, CRA,
+  or sector-specific rules create additional transparency, supply-chain, or
+  security obligations. The G7/BSI AI-SBOM minimum elements do not create
+  direct legal obligations by themselves, but AI components delivered,
+  embedded, or relied on at runtime SHOULD use them as target architecture.
 - All projects SHOULD align security practices with CRA principles
   regardless of formal scope applicability, as the CRA reflects emerging
   industry baseline expectations for secure software development:
@@ -743,15 +820,22 @@ Mandatory rules:
 - The CRA applicability decision MUST be recorded in `docs/security/` or
   equivalent governance documentation (e.g., as a note in the supply-chain
   evidence document or a dedicated S-ADR).
+- NIS2, DORA, EU AI Act, and sector-specific/customer obligations MUST NOT be
+  treated as automatically applicable to private learning projects; they are
+  scoped through the regulatory applicability record and followed up only when
+  the project context makes them relevant.
 
 **Rationale**: The EU Cyber Resilience Act (in force since December 2024,
 with compliance deadlines phased through 2027) is the most significant
 EU regulatory development in software security since GDPR. It codifies
 many existing best practices — SBOM, vulnerability disclosure, secure
 development lifecycle, security-by-design — as legal obligations for
-software placed on the EU market. Recording CRA applicability and aligning
-practices proactively reduces legal and reputational risk and builds on the
-security work already required by Principles XII–XVIII.
+software placed on the EU market. AI-SBOM awareness complements that record
+for systems that include AI components, especially where the EU AI Act,
+CRA, or sector-specific rules already touch transparency and dependency
+management. Recording CRA applicability and aligning practices proactively
+reduces legal and reputational risk and builds on the security work already
+required by Principles XII–XIX.
 
 ### XX. General Architecture Governance (iSAQB / arc42)
 
@@ -799,6 +883,42 @@ attributes, and accepted technical debt. Lightweight iSAQB/arc42 evidence
 keeps these decisions reviewable without forcing heavyweight documentation for
 small changes.
 
+<!-- source-reference-policy:begin -->
+### XXI. Drei-Achsen-Quellenpolicy / Three-Axis Source Reference Policy
+
+Akzeptierte TuiVision-Anforderungen, Spezifikationen, Public Contracts und
+Tests bestimmen die aktuelle Produktsemantik. `magiblot/tvision` MUSS bei
+historisch beruehrten Aenderungen zuerst als moderne, nicht normative
+Designreferenz am Commit `57b6f56b38e0ee75240a80a10ee0e11470c24693`
+und Tree `96dd03873955689ff0a79f6c8107a8148fe1ebd6` geprueft werden. Borland-
+Dokumentation und `tv203s/` bestimmen historische Absicht und
+Kompatibilitaetsgrenzen; Free Vision und Terminal.GUI sind unabhaengige
+Vergleiche, waehrend `TVDEMOS`, `TVFM` und Beispiele Consumer-Evidence sind.
+
+Die Pruefreihenfolge endet mit genau einer Entscheidung:
+`AdoptModernization`, `PreserveHistoricalIntent`,
+`IntentionalTuiVisionDeviation` oder `N/A`. Quellenrang allein loest keinen
+Konflikt. Ein bestehender TuiVision-Vertrag bleibt bis zur genehmigten
+Aenderung bindend; Magiblot erzwingt keine C++-Vererbung, Speicherstruktur oder
+Quelltextform. Materielle historische Abweichungen brauchen sichtbare
+Begruendung.
+
+Externe Checkouts bleiben ausserhalb des verfolgten Repositorys. Quellkopie,
+Uebersetzung und Vendorisierung sind ausgeschlossen; gespeichert werden nur
+Pin, Tree, gepruefte Pfade, Hashes, eigene Kurzfassungen und Permalinks. Der
+Lizenzstatus lautet `MultipartNotRepositoryWideMIT`. Die Policy gilt
+`Prospective`; Re-Evaluation erfolgt nur bei geaendertem TuiVision-
+Produktvertrag, neuem freigegebenem Magiblot-Pin oder materiell neuer Consumer-
+Evidence. Bewegliche Branches sind keine Evidence; ein neuer Pin benoetigt
+einen getrennten read-only Provenienz- und Delta-Review.
+
+*Accepted TuiVision contracts define current product semantics. The exact
+Magiblot pin is reviewed first for modern design but is not normative. Borland
+and `tv203s/` define historical intent. The workflow records one named
+disposition, preserves the external no-copy and multipart-license boundary,
+and applies prospectively with three closed re-evaluation triggers.*
+<!-- source-reference-policy:end -->
+
 ## Level-2 Project Environment Registry / Level-2-Projektumgebungsregister
 
 This registry consolidates the constitution-relevant Level-2 project facts
@@ -809,9 +929,13 @@ project context.
 | Level-2 Project | Runtime / Language | Build & Test Baseline | Docs / A11Y Baseline | Statistics Baseline | Agent Surfaces |
 |---|---|---|---|---|---|
 | `C64Projects/cc65` | C/C89-oriented host tools, 6502 assembler/runtime libraries, C64 and 8-bit target support | GNU `make`; `make`, `make test`, `make check`, `make checkstyle`, `make -C targettest SYS=c64` | `doc/`, `samples/`, generated `html/`; DE-first/EN-second additions where local scope allows; no color-only meaning | Manual conservative `80` lines/workday; no C# default unless a justified Thorsten-Solo baseline is documented | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, Spec-Kit command/prompt surfaces |
+| `CLionProjects/tvision` | C++14 Turbo Vision framework and library preserving Borland-compatible APIs across Unix, Windows, and DOS targets | `cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DTV_BUILD_TESTS=ON`; `cmake --build build` builds the library, examples, and GoogleTest run target | Preserve the upstream English README and examples; local governance additions are DE-first/EN-second where scope permits; terminal interactions remain keyboard- and text-usable with no color-only meaning | Manual conservative `80`; a project-specific C++ Thorsten-Solo baseline MUST be documented before acceleration claims | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, Spec-Kit command/prompt surfaces |
 | `container-images/absdd-image-sandbox` | Python helper scripts plus Bash/PowerShell automation for a Docker/Podman Compose agent-sandbox image | `podman compose config --no-interpolate`; `podman compose build --pull`; `podman compose up -d`; `uvx pre-commit run --all-files`; SBOM scripts under `scripts/` | README, compliance plan, `docs/security/`, audit-log guidance, SBOM notes, and CLI output remain text-first and WCAG 2.2 AA-oriented where applicable | Manual conservative `80`; no C#/.NET default | `AGENTS.md`, `COMPLIANCE-PLAN_RL-SE-001.md`, `.gitlab/` review surfaces, container/security docs, and local hook surfaces |
+| `DataGripProjects/InventarDb` | Database/schema artefacts with C#/.NET Framework integration context where documented | Repository-specific DataGrip/database validation plus homogeneity checks after agent-guidance changes | SQL, documentation, generated templates, and reports remain text-first, bilingual where user-facing, and WCAG 2.2 AA-oriented where applicable | Manual conservative `80` lines/workday; C#/.NET integration work uses `125` lines/workday unless justified otherwise | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, Spec-Kit surfaces |
+| `RiderProjects/AgentOperationsCockpit` | .NET 10 / C# 14 target for the public Agent Operations Cockpit; currently a requirements and governance scaffold without an approved product solution | Until the product scaffold exists: intake, series, review, receipt, public-readiness, and homogeneity validation; then `dotnet restore/build/test` on the single approved solution | Requirements, Spec-Kit artefacts, and user/developer documentation remain DE-first/EN-second at CEFR B2 and follow WCAG 2.2 AA where applicable | Manual conservative `80`; C#/.NET Thorsten-Solo `125` lines/workday unless the repo documents a justified deviation | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, `.agents/`, `.claude/`, `.opencode/`, and Spec-Kit surfaces |
 | `RiderProjects/InventarWorkerService` | .NET 10 / C# 14 multi-project inventory solution: worker/API, harvester, Terminal UI, shared libraries, SQLite/MongoDB/PostgreSQL | `dotnet restore/build/test` on `InventarWorkerService.sln`; MSTest unit/integration tests; Playwright setup when required | DocFX output and learner-facing docs require text-oriented A11Y review; generated `api/` and `_site/` remain build artefacts | Manual conservative `80`; repo-specific Thorsten-Solo `100` lines/workday unless all agent files change it | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, Spec-Kit surfaces |
 | `RiderProjects/TinyCalc` | .NET 10 / C# spreadsheet and Terminal.Gui TUI port; Pascal reference artefacts for behaviour parity | `dotnet restore/build/test MicroCalc.sln`; xUnit suites; non-interactive TUI smoke mode | DocFX changes require text-oriented A11Y smoke review; documentation and didactic comments stay DE-first/EN-second at CEFR B2 | Manual conservative `80`; Thorsten-Solo `125` lines/workday for this Pascal-derived C#/.NET port | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, Spec-Kit surfaces |
+| `RiderProjects/Show-CommandTui400` | Concept-stage PowerShell 7 terminal command prompting; macOS/Linux/Windows; managed C#14 (MSL for own code), host .NET10/net10.0, Terminal.Gui2.5.0 explicit dotnet driver, minimum PowerShell7.6.4; native/runtime trust boundaries separate | Until product scaffold exists: secret scan, homogeneity, exact preset-matrix validation, statistics renderer and PowerShell analysis; product build/test commands remain open | DE-first/EN-second product docs, intakes and shared guidance at approximately CEFR B2; explain terms on first use; keyboard, screenreader, Braille/text access and WCAG 2.2 AA where applicable | Conservative `80`; Thorsten-Solo `125` after evidenced C# selection; delivery density is no time/quality measure | Five synchronized agent-guidance files; agy, opencode, claude, copilot, codex; canonical fifteen-preset profile; no implementation authority from setup |
 | `RiderProjects/TinyPl0` | .NET 10 / C# 14 compiler, VM, CLI, and Terminal.Gui IDE for PL/0 | `dotnet restore/build/test`; coverage collection; `scripts/update-golden-code.sh` for intentional compiler-output changes | Learner-facing compiler docs, examples, generated API docs, and IDE flows follow DE-first/EN-second and WCAG 2.2 AA-oriented review | Manual conservative `80`; C#/.NET Thorsten-Solo `125` unless all agent files justify a deviation | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, `.codex` prompt/rule surfaces, Spec-Kit surfaces; `.codex` credentials/logs/history/SQLite state are forbidden |
 | `RiderProjects/TuiVision` | .NET 10 / C# terminal UI framework and Turbo Vision port: framework libraries, managed console driver, compatibility, controls, serialization, examples | `dotnet restore/build/test`; MSTest suites; Coverlet coverage gates for core assemblies; `dotnet format` where configured | DocFX regeneration requires Playwright + axe and lynx-oriented A11Y smoke review for generated documentation | Manual conservative `80`; C#/.NET Thorsten-Solo `125` unless all agent files justify a deviation | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, `.github/agents/copilot-instructions.md`, Spec-Kit surfaces |
 | `SecureCaseTrackerProjects/SecureCaseTracker-CSharp` | C#/.NET SecureCaseTracker language implementation target; currently Spec-Kit/security documentation scaffold | Until runtime scaffold exists: Spec-Kit/GSDB docs review; then `dotnet restore/build/test` on the project solution | `docs/security/`, Spec-Kit artefacts, and user-facing docs remain DE-first/EN-second and WCAG 2.2 AA-oriented where applicable | Manual conservative `80`; C#/.NET Thorsten-Solo `125` unless the repo documents a justified deviation | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, `.opencode/command/`, Spec-Kit surfaces |
@@ -905,21 +1029,72 @@ workspace family consists of:
 
 | Preset | Version | Priority | Scope |
 |---|---:|---:|---|
-| `security-governance` | `v0.6.1` | `10` | secure development, MSL, language-specific secure coding, SSDF, ASVS, SBOM/VEX/SLSA, AI-SBOM, CRA/regulatory applicability |
-| `architecture-governance` | `v0.5.1` | `20` | secure architecture, STRIDE/CAPEC, Zero Trust, SAMM, S-ADR, BSI C3A cloud autonomy, BSI C5 cloud assurance |
-| `isaqb-architecture-governance` | `v0.2.1` | `30` | general iSAQB/arc42 architecture governance |
-| `a11y-governance` | `v0.4.1` | `40` | WCAG 2.2 AA, bilingual DE/EN, CEFR B2, inclusive artefacts, didactic inline-code-comment review |
-| `cross-platform-governance` | `v0.2.1` | `50` | Bash/PowerShell parity, macOS/Linux/Windows script governance |
-| `agent-parity-governance` | `v0.4.0` | `60` | synchronized agent guidance, fleet-completion evidence, and agent-neutral Spec-Kit model routing |
-| `autonomous-run-governance` | `v0.4.4` | `70` | permission-bounded, evidence-first governance with optional intake gate and resumable, validated closeout |
-| `parallel-autonomous-run-governance` | `v0.2.3` | `80` | isolated bounded campaigns, optional schema-1.2 intake gate, cooperative stop/resume, provider-gated resumable consolidation, and declared post-merge closeout |
+| `constitution-governance` | `v0.1.5` | `5` | constitution creation, review and updates with trusted parent provenance |
+| `security-governance` | `v0.7.5` | `10` | secure development, MSL, language-specific secure coding, SSDF, ASVS, SBOM/VEX/SLSA, AI-SBOM, CRA/regulatory applicability |
+| `secure-development-assurance-governance` | `v0.1.11` | `15` | source-bound security evidence and review gates |
+| `architecture-governance` | `v0.6.6` | `20` | secure architecture, STRIDE/CAPEC, Zero Trust, SAMM, S-ADR, BSI C3A cloud autonomy, BSI C5 cloud assurance |
+| `isaqb-architecture-governance` | `v0.2.6` | `30` | general iSAQB/arc42 architecture governance |
+| `a11y-governance` | `v0.4.7` | `40` | WCAG 2.2 AA, bilingual DE/EN, CEFR B2, inclusive artefacts, didactic inline-code-comment review |
+| `cross-platform-governance` | `v0.2.6` | `50` | Bash/PowerShell parity, macOS/Linux/Windows script governance |
+| `agent-parity-governance` | `v0.4.6` | `60` | synchronized agent guidance, fleet-completion evidence, and agent-neutral Spec-Kit model routing |
+| `model-routing-governance` | `v0.2.9` | `61` | local model discovery and role mapping |
+| `intake-authoring-governance` | `v0.3.14` | `64` | bounded intake creation and maintenance |
+| `intake-review-governance` | `v0.2.9` | `65` | intake review and acceptance gates |
+| `intake-sequencing-governance` | `v0.2.14` | `66` | intake ordering and dependencies |
+| `autonomous-run-governance` | `v0.4.12` | `70` | permission-bounded delivery plus optional policy-driven intake gate |
+| `parallel-autonomous-run-governance` | `v0.2.13` | `80` | isolated bounded campaigns plus optional schema-1.2 campaign intake gate |
+| `project-statistics-governance` | `v0.1.5` | `90` | reproducible project statistics |
 
-TuiVision additionally activates optional `intake-review-governance` v0.2.9
-at priority `65`. Before feature creation, the current intake must have a
-hash-matching `Ready` result or a human-owned `ReadyWithAcceptedRisks` result.
-Review and status are read-only; repair requires explicit mutation authority.
+Architecture v0.6.6 separates C5 Type 1 point-in-time evidence from Type 2
+period effectiveness and Unknown. Its C3A v1.0 index retains all 30 groups,
+exact selected C/AC IDs and SI interpretation; missing evidence is Open.
+It records external assurance, not an audit or certification.
 
-`autonomous-run-governance` is installed as part of the mandatory eight-preset
+The coordinated Intake validators share the same configuration contract:
+Active with an Active member may have no additional Eligible candidate (N/A);
+Ready still needs exactly one. Empty Idle requires no targets, roots or
+dependencies; DirectoryStrict additionally requires an empty active inventory.
+Nested Git checkouts own their index; ordinary duplicates remain blocked.
+Historical evidence is preserved; installation grants no execution authority.
+
+`intake-authoring-governance` v0.3.14 at priority `64`,
+`intake-review-governance` v0.2.9 at priority `65`, and
+`intake-sequencing-governance` v0.2.14 at priority `66` are installed on canonical targets. Model Routing discovers harness capabilities
+locally and binds stable roles to an explicitly selected model without
+committing machine-specific model names. Unknown or ambiguous mappings fail
+closed. Authoring creates exactly one Markdown intake and
+one normalized-hash-bound receipt from explicitly named ordered UTF-8 sources.
+It asks at most five material questions per pass, protects existing targets,
+uses `LocalImplementation` when remote authority is absent, and starts no
+downstream command. `ReadyForReview` is authoring evidence, not review
+acceptance.
+
+When Intake Review is explicitly activated by project or campaign policy, only
+`Ready` and human-approved `ReadyWithAcceptedRisks` pass. Critical/High
+findings, unanswered material questions, stale hashes, missing series
+relations, or missing worker coverage block. Review and status are read-only;
+repair requires explicit target-mutation authority.
+Series mode requires request and result schema 1.1. The result binds the
+repository-relative request path and its normalized SHA-256; exact target
+roles, order, roots, edge references, predecessor coverage, and acyclicity are
+validated together. Ambiguous predecessor relations produce
+`NeedsClarification` and MUST NOT be guessed.
+
+DE: Level 0 und die kanonischen Level-1/2-Ziele verwenden verbindlich
+`constitution-fifteen-governance-presets`. Neue Ziele erben dieses Profil.
+Die Klasse `preset` ist ausgenommen. Ältere Profile bleiben für historische
+Prüfungen verfügbar. Auf Level 1/2 benötigen Verfassungsbefehle einen
+vertrauenswürdigen Level-0-Quellklon.
+
+EN: Level 0 and canonical Level 1/2 targets MUST use
+`constitution-fifteen-governance-presets`. New targets inherit this profile.
+Exclude the `preset` class. Older profiles remain available for historical
+verification. Constitution commands on Levels 1/2 require a trusted
+Level 0 source checkout.
+Learning-series repositories may author and review intakes, but no learner
+Spec-Kit run starts without explicit authorization.
+
+`autonomous-run-governance` is installed as part of the mandatory fifteen-preset
 governance matrix. Installation does not authorize an autonomous run.
 `LocalImplementation` is its safe default; installation grants no remote write, merge, bypass,
 cancellation, secret, or provider-administration authority.
@@ -934,51 +1109,61 @@ missing rules receive only a minimal in-place amendment plus readiness and
 Analyze reruns; accepted scope and efficiency-only guidance remain unchanged.
 The readable generated-skill heading `Deliver` is not a run-state value;
 remote closeout persists only `Publish`, `Review`, or `MergeAndSync`.
-When the optional intake policy is active, preflight validates the accepted
-result before feature creation and resume revalidates it after content or
-governance drift.
 
 `parallel-autonomous-run-governance` is also installed by default, but starting
 a campaign remains explicitly delegable work. It grants no worker additional
 remote, merge, bypass, cancellation, secret, or provider-administration
-authority. Its validated concurrency ceiling is three. Schema `1.1` supports
+authority. Its validated concurrency ceiling is three. Schema `1.2` adds an
+optional `intakeReview` gate, while schema `1.1` supports
 per-worker runner profiles with agent-neutral model metadata, exact-head and
 review-aware provider preflights, resumable partial consolidation, cooperative
 stop during consolidation, and manifest-declared idempotent post-merge actions.
 Schema `1.0` artifacts remain readable, but their legacy merge form is not
-executed without migration to the provider-gated `1.1` contract. Schema `1.2`
-can require one current campaign review per unique intake plus complete worker,
-DAG, and operator-exception coverage before any worktree is created.
+executed without migration to the provider-gated `1.1` contract. Every real
+worker repository MUST have enabled `autonomous-run-governance >=0.2.2`.
+Preset 7 at priority `70` owns the worker lifecycle, evidence, and authority
+contract; Preset 8 at priority `80` owns campaign coordination. A missing,
+disabled, or outdated Preset 7 MUST fail preflight before any worker starts.
+`requireAutonomousPreset: false` is limited to isolated internal fixtures and
+MUST NOT be documented or used as a production campaign mode.
 
-All eight governance presets MUST produce or require audit-ready Spec-Kit run evidence for applicable checks. Each relevant checkpoint records applicability as `Applicable`, `N/A`, or `Open` and implementation separately as `Fulfilled`, `Partly Fulfilled`, `Not Fulfilled`, or `Not Assessed`, plus rationale, evidence path, owner, reviewer, residual risk, re-evaluation trigger, and follow-up. `N/A` keeps implementation at `Not Assessed` and always needs a rationale.
+All fifteen governance presets MUST produce or require audit-ready Spec-Kit run evidence for applicable checks. Each relevant checkpoint records applicability as `Applicable`, `N/A`, or `Open` and implementation separately as `Fulfilled`, `Partly Fulfilled`, `Not Fulfilled`, or `Not Assessed`, plus rationale, evidence path, owner, reviewer, residual risk, re-evaluation trigger, and follow-up. `N/A` keeps implementation at `Not Assessed` and always needs a rationale.
 
 The central secure-development baseline is versioned by `docs/secure-development/baseline-manifest.json`. Its twelve individual checklists and 157 stable CL IDs are canonical; the compendium is generated and MUST pass `build-secure-development-docs.*` check mode. Reusable templates are separate from project evidence under `docs/security/secure-development/<date>-<scope>/`. Secure-development teaching starts with the first repository access and coding task and follows the year 1 to year 3 learning path. Registry-based baseline-only propagation MUST NOT modify Lastenhefte, project evidence, or start Spec Kit.
 
 The executable source of truth for preset installation is
-`scripts/config/spec-kit-governance-presets.json`. This constitution mirrors the
+`scripts/config/spec-kit-constitution-governance-presets.json`. This constitution mirrors the
 same preset IDs, versions, priorities, and scope for governance review. Any
-preset profile that activates intake review uses
-`scripts/config/spec-kit-intake-review-governance-presets.json`; this optional
-profile does not redefine the standard eight-preset matrix. Any
 preset version or priority change MUST update the central matrix first, then the
 matching compact overview in `README.md`, `.specify/memory/constitution.md`, the
 four agent guidance files, `scripts/templates/speckit-workflow-section.md`, and
 the matching agent templates under `scripts/templates/` in the same change.
 The deprecated compatibility matrix
 `scripts/config/spec-kit-autonomous-governance-presets.json` MUST remain
-identical to the canonical eight-preset matrix until it is removed in a later
+identical to the legacy eight-preset matrix `scripts/config/spec-kit-governance-presets.json` until it is removed in a later
 breaking cleanup.
 
-All eight presets are published as standalone repositories under
+All fifteen presets are published as standalone repositories under
 `https://github.com/hindermath/spec-kit-preset-*`. The original six have been
 listed in the `github/spec-kit` community preset catalog since 2026-05-04;
 `autonomous-run-governance` v0.2.2 was verified there on 2026-07-17.
-`parallel-autonomous-run-governance` v0.2.13 was submitted to the community
-catalog as `github/spec-kit#3591`. Registered Level-0, Level-1, and Level-2
-repositories with Spec Kit SHOULD install all eight presets from the central
-matrix unless the repository documents a narrow exception. Fleet evidence MUST
+The fifteen-preset matrix applies to all canonical fleet repositories.
+Fleet evidence MUST
 cover installation, exact matrix validation, commit, push, and remote
 synchronization for every target repository.
+
+Repositories assigned `intake-review-nine-governance-presets` MUST instead
+match the explicit nine-preset matrix exactly. Repositories assigned
+`intake-authoring-ten-governance-presets` MUST match the explicit ten-preset
+matrix with Authoring at `64` and Review at `65`. Repositories assigned
+`intake-sequencing-eleven-governance-presets` MUST match the explicit
+eleven-preset matrix with Sequencing at `66`. Unknown profile names fail
+closed; selecting any profile installs governance but grants no authoring,
+review, execution, repair, remote, merge, or learner-run authority.
+Repositories assigned `model-routing-twelve-governance-presets` additionally
+install Model Routing at `61`. That preset may update only the machine-local,
+ignored routing profile after explicit authority; it never commits concrete
+provider model names or grants provider, execution, or delivery authority.
 
 Use `install-spec-kit-governance-presets.*` for normal installation so versions
 and priorities stay centralized in the matrix. Community catalog and direct
@@ -988,22 +1173,47 @@ project policy. Do not commit `.specify/presets/.cache/`. Preset updates MUST be
 verified with `specify preset list`, at least one `specify preset info`, and
 where relevant `specify preset resolve`.
 
-Local working clones of the published preset repositories live under
-`~/SpecKitPresetProjects/`. Canonical scaffolds in this repository live under
-`specs/spec-kit-presets/` and `specs/spec-kit-preset-repos/`. Preset
-improvements SHOULD be made in the home-baseline scaffold first, propagated to
-the affected standalone preset repositories, committed, pushed, and smoke-tested
-via the GitHub ZIP URL before use in dependent projects. Preset-rule changes
+Die veroeffentlichten `hindermath/spec-kit-preset-*`-Repositories sind die
+alleinigen Produktquellen. Entwicklung erfolgt in ihren eigenen Git-Klonen
+unter `~/SpecKitPresetProjects/`; Home Baseline verwaltet Profile,
+Release-Bezuege und Projektintegrationen. Quellenbereinigung aendert keine
+bestehende Preset-Installation. Ueber weitere Verteilung des 13. Presets
+entscheidet Thorsten separat; auch Katalogaufnahme erteilt keine Rollout-Rechte.
+
+The published preset repositories are the sole product sources. Develop,
+test, and release changes in their own Git working clones under
+`~/SpecKitPresetProjects/`. Home Baseline maintains profiles, pinned release
+references, and project integrations. Source cleanup preserves all existing
+installations. Thorsten decides further distribution of the thirteenth preset
+separately; catalog acceptance does not authorise rollout. Preset-rule changes
 MUST review whether `constitution.md`, `.specify/memory/constitution.md`,
 `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, and
 the relevant templates under `scripts/templates/` need matching updates.
 Community/catalog coordination is tracked in `github/spec-kit#2362`.
 
+<!-- tuivision-intake-review -->
+**TuiVision · Intake Review**
+
+DE: Vor Feature-Erstellung ist mit `intake-review-governance` (Priorität 65)
+ein zum aktuellen Hash passendes `Ready` oder ein von einem Menschen
+verantwortetes `ReadyWithAcceptedRisks` erforderlich. Review und Status sind
+lesend. Reparaturen erfordern einen eigenen Auftrag. Bei Änderungen von Inhalt
+oder Regeln vor Wiederaufnahme erneut prüfen. Das optionale Kampagnen-Gate
+in Schema 1.2 prüft vor dem ersten Worktree jedes Lastenheft, alle Worker,
+den Abhängigkeitsgraphen und die Ausnahmen des Betreibers.
+
+EN: Before feature creation, the current intake must have a
+hash-matching `Ready` result or a human-owned `ReadyWithAcceptedRisks` result.
+Review and status are read-only. Repair requires explicit mutation authority.
+Revalidate on resume after content or governance drift. When enabled, the
+schema 1.2 campaign gate checks every distinct intake, all workers, the
+dependency graph and operator exceptions before creating any worktree.
+
 **Runtime guidance**: Use `AGENTS.md` / `CLAUDE.md` / `GEMINI.md` /
 `.github/copilot-instructions.md` for per-agent operational guidance. This
 constitution is the authoritative policy layer above all agent-specific files.
 
-**Version**: 1.18.0 | **Ratified**: 2026-03-31 | **Last Amended**: 2026-09-13
+**Version**: 1.20.0 | **Ratified**: 2026-03-31 | **Last Amended**: 2026-12-18
 
 ## Level-2 Project Environment Addendum / Level-2-Projektumgebung
 

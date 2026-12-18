@@ -137,62 +137,21 @@ The historical Turbo Vision source tree used as input is located in:
 Use and redistribution of these files must follow their original licensing and
 copyright notices.
 
+<!-- fleet-standard-2026-12 -->
 ## Spec-Kit-Governance-Presets / Spec Kit Governance Presets
 
-Das registrierte Standardprofil dieser Workspace-Familie umfasst auf Level 0,
-Level 1 und Level 2 alle acht Governance-Presets. Eine Teilmenge ist nur als
-begründete, dokumentierte Projektausnahme zulässig.
+DE: Das verbindliche Profil `constitution-fifteen-governance-presets`
+enthält 15 Presets. [Die Projektverfassung](constitution.md) nennt die
+Versionen und Prioritäten. Prüfe den lokalen Stand mit `specify preset list`.
+Frühere Pilotberichte dokumentieren den damaligen Stand. Eine Installation
+startet keinen autonomen Lauf und erteilt keine Freigabe.
 
-Standard-Preset-Set:
-
-- `security-governance` v0.6.2, Priority 10
-- `architecture-governance` v0.5.2, Priority 20
-- `isaqb-architecture-governance` v0.2.2, Priority 30
-- `a11y-governance` v0.4.3, Priority 40
-- `cross-platform-governance` v0.2.2, Priority 50
-- `agent-parity-governance` v0.4.2, Priority 60
-- `autonomous-run-governance` v0.4.2, Priority 70
-- `parallel-autonomous-run-governance` v0.2.6, Priority 80
-
-TuiVision aktiviert zusätzlich `intake-review-governance` v0.2.3 mit Priority
-65. Das Preset bleibt außerhalb der Standard-Achtermatrix und bindet den
-nächsten Intake vor der Feature-Erstellung an ein aktuelles Review-Ergebnis.
-Der [Intake-Lifecycle-Rollout](docs/maintenance/intake-lifecycle-preset-rollout.md)
-dokumentiert Authoring 0.3.2, Review 0.2.2 und Sequencing 0.2.4 mit Pruefnachweisen.
-
-Die ursprünglichen sechs Presets sind seit 2026-05-04 im `github/spec-kit`
-Community-Katalog enthalten; `autonomous-run-governance` v0.2.2 wurde dort am
-2026-07-17 verifiziert. `parallel-autonomous-run-governance` v0.2.3 ist
-eigenständig veröffentlicht; v0.2.2 wurde mit `github/spec-kit#3591` für den
-Katalog eingereicht. Installation startet keinen
-autonomen oder parallelen Lauf und erteilt keine zusätzlichen Rechte.
-
-Alle acht Presets erzeugen oder verlangen audit-ready Spec-Kit-Run-Evidenz mit
-`Applicable` / `N/A` / `Open`, Begründung, Evidenzpfad, Reviewer, Restrisiko und
-Follow-up. Die Feldtesterkenntnisse ergänzen exakte Head-/Review-/Check-Gates,
-fortsetzbare Closeouts, barrierearme Statusausgabe und geheimnisfreie,
-agentenneutrale Runner-Metadaten.
-
-Nach Installation oder Update prüfen:
-
-```bash
-bash scripts/install-spec-kit-governance-presets.sh --preset-config scripts/config/spec-kit-intake-review-governance-presets.json --check-only --repo .
-specify preset list
-specify preset info intake-review-governance
-specify preset resolve intake-review-policy-template
-```
-
-Wenn Presets Projekt-Policy sind, `.specify/presets/` und erzeugte
-Agenten-/Command-Dateien committen; `.specify/presets/.cache/` nicht committen.
-
-*The registered standard profile for this workspace family includes all eight
-governance presets at level 0, level 1, and level 2. A subset requires a
-justified, documented project exception. Installation starts no autonomous or
-parallel run and grants no additional authority. Verify the exact matrix with
-`install-spec-kit-governance-presets.* --check-only` / `-CheckOnly`, then use
-`specify preset list`, `info`, and `resolve` as applicable. Commit
-`.specify/presets/` and generated agent/command files when presets are project
-policy; do not commit `.specify/presets/.cache/`.*
+EN: The required `constitution-fifteen-governance-presets` profile contains
+15 presets. The [project constitution](constitution.md) lists versions and
+priorities. Check the local installation with `specify preset list`.
+Earlier pilot reports describe their historical state. Installation starts
+no autonomous run and grants no approval.
+<!-- /fleet-standard-2026-12 -->
 
 ## Barrierefreiheit / Accessibility (A11Y)
 
@@ -259,6 +218,12 @@ All spec artefacts are stored and versioned in the branch directory `specs/{bran
 ---
 
 ## Homogeneity Guardian — Skript-Kurzreferenz / Script Quick Reference
+
+### [`docfx-templates/build-site.sh`](docs/man/build-site.1.md)
+
+DE: Erstellt die DocFX-Website in der CI aus einem temporären Export von HEAD.
+
+EN: Builds the DocFX site in CI from a temporary export of HEAD.
 
 ### `scripts/check-homogeneity.sh` / `scripts/check-homogeneity.ps1`
 
@@ -415,13 +380,13 @@ gate reviews. [Integration, usage and evidence boundaries](docs/maintenance/secu
 
 ## Reproduzierbare Projekttransparenz / Reproducible Project Transparency
 
-Das aktuelle 14-Preset-Profil ergaenzt Statistik v0.1.0 bei Prioritaet 90.
+Das aktuelle 15-Preset-Profil umfasst Statistik v0.1.5 bei Prioritaet 90 und Constitution Governance v0.1.5 bei Prioritaet 5.
 Der [getrennte Statistik-Kontext](docs/project-statistics/README.md) erfasst
 Git-getrackten Text und sichtbare Aktivitaet. Profil 2 bleibt kanonisch;
 Referenzmodelle im neuen UTC-Kontext bleiben aus. Zahlen belegen weder
 Qualitaet, Sicherheit, Lernleistung noch KI-Produktivitaet.
 
-*The current fourteen-preset profile adds statistics v0.1.0 at priority 90.
+*The current fifteen-preset profile includes statistics v0.1.5 at priority 90 and Constitution Governance v0.1.5 at priority 5.
 The separate context reports tracked text and visible activity. Keep Profile 2
 authoritative and disable reference models in the UTC context. These numbers
 do not prove quality, security, learning or AI productivity.*
@@ -433,3 +398,10 @@ do not prove quality, security, learning or AI productivity.*
 führen vom neuen Lastenheft zum belegten Feature-Ergebnisbericht. / The linked
 rules explain accessible intake diagrams and evidence-based feature reports.
 <!-- END spec-kit-diagrams-completion -->
+
+Vor Feature-Erstellung ist eine aktuelle Intake-Prüfung erforderlich.
+Der [Intake-Lifecycle-Rollout](docs/maintenance/intake-lifecycle-preset-rollout.md)
+dokumentiert die damaligen Versionen und Prüfungen.
+
+A current intake review is required before feature creation.
+The linked rollout records historical versions and checks.

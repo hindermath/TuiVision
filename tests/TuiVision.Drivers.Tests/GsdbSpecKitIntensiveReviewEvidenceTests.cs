@@ -260,7 +260,12 @@ public sealed class GsdbSpecKitIntensiveReviewEvidenceTests
         Assert.AreEqual(157, root.GetProperty("summary").GetProperty("controlCount").GetInt32());
         Assert.AreEqual(0, root.GetProperty("summary").GetProperty("positiveDispositionEvidenceGapCount").GetInt32());
         Assert.AreEqual(0, root.GetProperty("summary").GetProperty("actionableTechnicalFindingCount").GetInt32());
-        CollectionAssert.AreEqual(PhysicalSourcePaths(), root.GetProperty("sources").EnumerateArray()
+        // DE: Die 37 historischen Quellen bleiben unverändert. Die Praxisleitfäden
+        // gehören zur aktuellen Lieferung und waren nicht Teil der Prüfung 046.
+        // EN: Keep the 37 historical sources unchanged. The current delivery adds
+        // two practice guides outside the scope of the original 046 review.
+        CollectionAssert.AreEqual(ExpectedPhysicalPaths(), PhysicalSourcePaths());
+        CollectionAssert.AreEqual(ManifestSourcePaths(), root.GetProperty("sources").EnumerateArray()
             .Select(item => item.GetProperty("path").GetString()!).ToArray());
         CollectionAssert.AreEqual(CanonicalControlIds(), root.GetProperty("controls").EnumerateArray()
             .Select(item => item.GetProperty("controlId").GetString()!).ToArray());
@@ -1693,8 +1698,8 @@ public sealed class GsdbSpecKitIntensiveReviewEvidenceTests
     public void Test_SourceInventory_EqualsPhysicalAndManifestClosure()
     {
         string[] physical = PhysicalSourcePaths();
-        string[] manifest = ManifestSourcePaths();
-        CollectionAssert.AreEqual(physical, manifest);
+        string[] expected = ExpectedPhysicalPaths();
+        CollectionAssert.AreEqual(expected, physical);
         Assert.AreEqual(physical.Length, physical.Distinct(StringComparer.Ordinal).Count());
         Assert.IsTrue(physical.All(path => !Path.IsPathRooted(path) && !path.Contains('\\')));
     }
@@ -1751,7 +1756,7 @@ public sealed class GsdbSpecKitIntensiveReviewEvidenceTests
 
     private static void AssertSourceControlClosure()
     {
-        CollectionAssert.AreEqual(PhysicalSourcePaths(), ManifestSourcePaths());
+        CollectionAssert.AreEqual(ExpectedPhysicalPaths(), PhysicalSourcePaths());
         string[] ids = CanonicalControlIds();
         Assert.AreEqual(157, ids.Length);
         Assert.AreEqual(157, ids.Distinct(StringComparer.Ordinal).Count());
@@ -1786,6 +1791,18 @@ public sealed class GsdbSpecKitIntensiveReviewEvidenceTests
         byte[] bytes = Convert.FromBase64String(fixture.GetProperty("payloadBase64").GetString() ?? string.Empty);
         Assert.ThrowsExactly<DecoderFallbackException>(() => new UTF8Encoding(false, true).GetString(bytes));
         return "GSDB046_UTF8_INVALID";
+    }
+
+    private static string[] ExpectedPhysicalPaths()
+    {
+        const string guide = GsdbDirectory + "/praxisleitfaden-sichere-entwicklung";
+        const string german = guide + ".md";
+        const string english = guide + ".en.md";
+        Assert.AreEqual("ee889b8632b6ae50e0213429fa59eb68be4c050b14d8bf26b03950186edaf053",
+            RepositoryFileHash(german), german);
+        Assert.AreEqual("8335642b1283ae68614601bd24a0eb2b4575a9bbe2f537d1fbd58f4a1604fcea",
+            RepositoryFileHash(english), english);
+        return ManifestSourcePaths().Append(german).Append(english).Order(StringComparer.Ordinal).ToArray();
     }
 
     private static string[] PhysicalSourcePaths()

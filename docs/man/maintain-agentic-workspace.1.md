@@ -45,7 +45,7 @@ Bei `SandboxPreflightBlocked` zuerst den Bericht prüfen und das geprüfte
 Quellpaket ausdrücklich veröffentlichen sowie im Sandbox-Image pinnen.
 Das Wartungsskript baut oder ersetzt kein Image automatisch.
 Arbeits- und Freigabestand:
-[Container-Delegation](https://github.com/hindermath/home-baseline/blob/c75229de7194e33110387c6f6bfe21e5961d6a4b/docs/maintenance/container-delegation-2026-09-20.md).
+[Container-Delegation](../maintenance/container-delegation-2026-09-20.md).
 
 *Secure Trader targets use the approved Podman sandbox declared in
 `scripts/config/maintenance-execution-contexts.json`. Podman is the container
@@ -201,11 +201,12 @@ Ahead-/Behind-Zustaende fuer beide Einstiegspunkte identisch. Registry-Aufbau
 und Wartungspaket-Propagation werden auf aktive Git-Ziele der Klasse
 `canonical-fleet` begrenzt. Eine Dateisystemsuche darf keine nicht
 deklarierten Legacy-Repositories erneut registrieren oder propagieren.
-Die reine Collection `SpecKitPresetProjects` besitzt selbst weder Remote noch
-Branch. Ihre aktiven, explizit deklarierten Git-Mitglieder entsprechen exakt
-den zwoelf Repository-Quellen des verwalteten Profils
-`model-routing-twelve-governance-presets`; ein Regressionstest bindet beide
-Vertraege aneinander.
+Die private Level-1-Baseline `SpecKitPresetProjects` nutzt den Branch `main`
+von `hindermath/spec-kit-preset-baseline`. Die Flotte erfasst alle 15
+Preset-Quellen als eigenständige Level-2-Repositories der Klasse `preset`.
+Ein Test vergleicht Pfade und Remotes mit der Quellenliste von
+`constitution-fifteen-governance-presets`. Die Registrierung ändert weder
+die Installationsprofile noch die Auswahl eines Projekts.
 
 *The portable desired state lives in
 `scripts/config/agentic-workspace-fleet.json`. It distinguishes canonical
@@ -214,11 +215,12 @@ shared Python standard-library core validates paths, remotes, branches, and
 ahead/behind states identically for both entry points. Registry maintenance
 and maintenance-package propagation are restricted to active Git targets in
 the `canonical-fleet` class. Filesystem discovery cannot re-register or
-propagate undeclared legacy repositories. The directory-only
-`SpecKitPresetProjects` collection has no remote or branch of its own. Its
-active, explicitly declared Git members exactly match the twelve repository
-sources of the managed `model-routing-twelve-governance-presets` profile; a
-regression test binds both contracts together.*
+propagate undeclared legacy repositories. The private Level 1 baseline
+`SpecKitPresetProjects` tracks `main` at `hindermath/spec-kit-preset-baseline`.
+The fleet tracks all 15 preset sources as independent Level 2 repositories
+in the `preset` class. A test compares paths and remotes with the source list
+in `constitution-fifteen-governance-presets`. Registration leaves installation
+profiles and each project's selection unchanged.*
 
 Collection-Wurzeln und alle manifestierten Zielpfade bleiben physisch unter
 `HOME`. Windows-Laufwerkspraefixe sowie verlinkte oder konfliktbehaftete
@@ -429,10 +431,23 @@ after-hashes; unknown or partial changes block.*
 | `--cleanup-profile safe\|deep\|none` | `-CleanupProfile Safe\|Deep\|None` | Storage-Profil; Standard Safe / Storage profile; default Safe |
 | `--confirm-deep-cleanup` | `-ConfirmDeepCleanup` | Echten Deep-Lauf zusätzlich bestätigen / Confirm an update Deep run separately |
 | `--manifest PATH` | `-ManifestPath PATH` | Alternatives Fleet-Manifest / Alternative fleet manifest |
+| `--local-approval-contract PATH` | `-LocalApprovalContract PATH` | Explizite lokale Image-Freigabe / Explicit local image approval |
 | `--home-dir PATH` | `-HomeDir PATH` | Alternatives Home fuer Tests/Profile / Alternative home for tests/profiles |
 | — | `-GitRetryAttempts N` | Begrenzte Versuche nur fuer transiente Git-Netzwerkfehler / Bounded attempts for transient Git network failures only |
 | — | `-GitTimeoutSeconds N` | Harte Grenze je Fetch-/Pull-Versuch / Hard limit per fetch/pull attempt |
 | — | `-WinGetTimeoutSeconds N` | Harte Grenze je WinGet-Unterprozess / Hard limit per WinGet subprocess |
+
+Die lokale Freigabe und ihr Owner-Nachweis liegen unter `.home-baseline/evidence`
+und werden nicht veröffentlicht. Sie können nur Image und Freigabenachweis für
+dieselbe kanonische Sandbox ersetzen. Mounts, Benutzer, Paketbindung und
+Ablaufdatum bleiben gleich. Ungültige lokale Freigaben stoppen den Lauf;
+der normale Sandbox-Preflight bleibt verbindlich.
+
+*The local approval and owner evidence stay under `.home-baseline/evidence`
+and are not published. They can replace only the image and approval evidence
+for the same canonical sandbox. Mounts, user, package binding and expiry stay
+unchanged. Invalid local approvals block the run; standard sandbox preflight
+still applies.*
 
 `--check-only` / `-CheckOnly` und Vorschau sind gegenseitig exklusiv.
 Drift-Reparatur ist nur in einem echten Lauf erlaubt. Optionale Pakete sind im
