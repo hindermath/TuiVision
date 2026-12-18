@@ -9,17 +9,17 @@
 
 ## Zweck / Purpose
 
-**DE:** Diese Datei zeigt die Verbindung zur Richtlinie Sichere Entwicklung, zu den zwoelf Checklisten und zu den Spec-Kit-Preset-Profilen. Das oeffentliche Standardprofil umfasst acht Presets. Thorstens verwaltetes Zwölf-Preset-Profil ergaenzt Model Routing und drei optionale Intake-Presets. Die Datei ist eine Lese- und Pruefbruecke und ersetzt keine projektspezifischen Nachweise.
+**DE:** Diese Datei zeigt die Verbindung zur Richtlinie Sichere Entwicklung, zu den zwoelf Checklisten und zu den Spec-Kit-Preset-Profilen. Die kanonische Flotte verwendet 15 Presets einschließlich Constitution Governance. Thorstens verwaltetes Zwölf-Preset-Profil ergaenzt Model Routing und drei optionale Intake-Presets. Die Datei ist eine Lese- und Pruefbruecke und ersetzt keine projektspezifischen Nachweise.
 
-**EN:** This file connects the related documents to the Secure Development Guideline, the twelve checklists, and the Spec Kit preset profiles. The public default contains eight presets. Thorsten's managed twelve-preset profile adds Model Routing and three optional Intake presets. The file is a reading and review bridge and does not replace project-specific evidence.
+**EN:** This file connects the related documents to the Secure Development Guideline, the twelve checklists, and the Spec Kit preset profiles. The canonical fleet uses 15 presets including Constitution Governance. Thorsten's managed twelve-preset profile adds Model Routing and three optional Intake presets. The file is a reading and review bridge and does not replace project-specific evidence.
 
 ## Preset-Profile und Prioritaet / Preset Profiles and Priority
 
-**DE:** Eine Preset-Prioritaet bestimmt die Aufloesungsreihenfolge beim Stapeln. Sie ist weder Wichtigkeitsstufe noch Ausfuehrungsbefehl. Das verwaltete Profil `model-routing-twelve-governance-presets` fuegt Model Routing auf Prioritaet 61, Intake Authoring auf 64, Intake Review auf 65 und Intake Sequencing auf 66 ein. Installation startet keinen Befehl und erteilt keine Delivery Authority.
+**DE:** Eine Preset-Prioritaet bestimmt die Aufloesungsreihenfolge beim Stapeln. Sie ist weder Wichtigkeitsstufe noch Ausfuehrungsbefehl. Das Teilprofil `model-routing-twelve-governance-presets` fuegt Model Routing auf Prioritaet 61, Intake Authoring auf 64, Intake Review auf 65 und Intake Sequencing auf 66 ein. Installation startet keinen Befehl und erteilt keine Delivery Authority.
 
-**EN:** A preset priority defines resolution order when presets are stacked. It is neither an importance level nor an execution command. The managed profile `model-routing-twelve-governance-presets` adds Model Routing at priority 61, Intake Authoring at 64, Intake Review at 65, and Intake Sequencing at 66. Installation starts no command and grants no delivery authority.
+**EN:** A preset priority defines resolution order when presets are stacked. It is neither an importance level nor an execution command. The underlying profile `model-routing-twelve-governance-presets` adds Model Routing at priority 61, Intake Authoring at 64, Intake Review at 65, and Intake Sequencing at 66. Installation starts no command and grants no delivery authority.
 
-| Optionales Preset / Optional preset | Zweck / Purpose | Grenze / Boundary |
+| Preset / Preset | Zweck / Purpose | Grenze / Boundary |
 |---|---|---|
 | `model-routing-governance` | Lokal erkannte Modelle providerneutralen Rollen zuordnen / Map locally discovered models to provider-neutral roles | Konkrete Modelle bleiben lokal; kein stiller Fallback / Concrete models remain local; no silent fallback |
 | `intake-authoring-governance` | Intake erzeugen, lesen, aktualisieren oder logisch loeschen / Create, read, update, or logically delete an intake | Startet kein Review oder Feature / Starts no review or feature |

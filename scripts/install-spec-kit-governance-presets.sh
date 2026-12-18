@@ -5,7 +5,7 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-DEFAULT_CONFIG="${SCRIPT_DIR}/config/spec-kit-governance-presets.json"
+DEFAULT_CONFIG="${SCRIPT_DIR}/config/spec-kit-constitution-governance-presets.json"
 LEGACY_CONFIG="${SCRIPT_DIR}/config/spec-kit-autonomous-governance-presets.json"
 
 OPT_CONFIG="$DEFAULT_CONFIG"
@@ -23,7 +23,7 @@ Usage:
 
 Options:
   --repo PATH             Target repository; repeatable. Default: current directory.
-  --preset-config PATH    Preset matrix JSON. Default: scripts/config/spec-kit-governance-presets.json.
+  --preset-config PATH    Preset matrix JSON. Default: scripts/config/spec-kit-constitution-governance-presets.json.
   --check-only           Validate the exact installed matrix without writing.
   --force                 Remove existing presets first, then install configured versions.
   --dry-run               Show actions only.
@@ -105,10 +105,11 @@ PY
 }
 
 validate_legacy_matrix_parity() {
-  [ "$OPT_CONFIG" = "$DEFAULT_CONFIG" ] || return 0
+  local eight_config="${SCRIPT_DIR}/config/spec-kit-governance-presets.json"
+  [ "$OPT_CONFIG" = "$eight_config" ] || return 0
   [ -f "$LEGACY_CONFIG" ] || return 0
 
-  python3 - "$DEFAULT_CONFIG" "$LEGACY_CONFIG" <<'PY'
+  python3 - "$eight_config" "$LEGACY_CONFIG" <<'PY'
 import json
 import sys
 

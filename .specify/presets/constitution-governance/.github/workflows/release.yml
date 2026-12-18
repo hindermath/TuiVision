@@ -1,0 +1,180 @@
+name: Release preset
+on:
+  push:
+    tags: ['v0.1.5']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      archive_sha: ${{ steps.hash.outputs.archive_sha }}
+      sbom_sha: ${{ steps.hash.outputs.sbom_sha }}
+      tag_object: ${{ steps.hash.outputs.tag_object }}
+      commit: ${{ steps.hash.outputs.commit }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: '3.12'
+      - name: Validate source
+        run: |
+          test "$GITHUB_REF" = refs/tags/v0.1.5
+          test "$GITHUB_SHA" = "$(git rev-parse HEAD)"
+          git fetch origin main
+          git merge-base --is-ancestor HEAD origin/main
+          python -m unittest discover -s tests -v
+          python scripts/check_manifest.py
+          bash -n scripts/constitution-governance.sh
+      - name: Build source archive and SBOM
+        run: |
+          rm -rf dist
+          mkdir -p dist
+          python scripts/build_release_evidence.py
+          git archive --format=zip --prefix=constitution-governance-v0.1.5/ HEAD > dist/constitution-governance-v0.1.5.zip
+          (cd dist && sha256sum constitution-governance-v0.1.5.zip constitution-governance-v0.1.5.spdx.json > SHA256SUMS)
+      - name: Bind archive digest
+        id: hash
+        run: |
+          echo "archive_sha=$(sha256sum dist/constitution-governance-v0.1.5.zip | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
+          echo "sbom_sha=$(sha256sum dist/constitution-governance-v0.1.5.spdx.json | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
+          echo "tag_object=$(git rev-parse "refs/tags/$GITHUB_REF_NAME")" >> "$GITHUB_OUTPUT"
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: constitution-governance-v0.1.5
+          path: |
+            dist/constitution-governance-v0.1.5.zip
+            dist/constitution-governance-v0.1.5.spdx.json
+            dist/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 7
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Prepare isolated artifact directory
+        env:
+          DIST_DIR: ${{ runner.temp }}/constitution-governance-release
+        run: |
+          test ! -e "$DIST_DIR"
+          mkdir -m 700 "$DIST_DIR"
+          test -d "$DIST_DIR" && test ! -L "$DIST_DIR"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: constitution-governance-v0.1.5
+          path: ${{ runner.temp }}/constitution-governance-release
+      - name: Verify transferred artifacts
+        env:
+          DIST_DIR: ${{ runner.temp }}/constitution-governance-release
+          EXPECTED_ARCHIVE_SHA: ${{ needs.build.outputs.archive_sha }}
+          EXPECTED_SBOM_SHA: ${{ needs.build.outputs.sbom_sha }}
+          EXPECTED_COMMIT: ${{ needs.build.outputs.commit }}
+        run: |
+          test "$GITHUB_REF" = refs/tags/v0.1.5
+          test "$GITHUB_SHA" = "$EXPECTED_COMMIT"
+          expected_files="$(printf '%s\n' SHA256SUMS constitution-governance-v0.1.5.spdx.json constitution-governance-v0.1.5.zip | LC_ALL=C sort)"
+          actual_files="$(find "$DIST_DIR" -mindepth 1 -maxdepth 1 -printf '%f\n' | LC_ALL=C sort)"
+          test "$actual_files" = "$expected_files"
+          test "$(find "$DIST_DIR" -mindepth 1 ! -type f | wc -l)" -eq 0
+          test "$(sha256sum "$DIST_DIR"/constitution-governance-v0.1.5.zip | cut -d ' ' -f1)" = "$EXPECTED_ARCHIVE_SHA"
+          test "$(sha256sum "$DIST_DIR"/constitution-governance-v0.1.5.spdx.json | cut -d ' ' -f1)" = "$EXPECTED_SBOM_SHA"
+          test "$(git rev-parse HEAD)" = "$EXPECTED_COMMIT"
+          git merge-base --is-ancestor HEAD origin/main
+          git archive --format=zip --prefix=constitution-governance-v0.1.5/ HEAD > "$RUNNER_TEMP/constitution-governance-v0.1.5.zip"
+          cmp "$RUNNER_TEMP/constitution-governance-v0.1.5.zip" "$DIST_DIR"/constitution-governance-v0.1.5.zip
+          export COMMIT_EPOCH="$(git show -s --format=%ct HEAD)"
+          cd "$RUNNER_TEMP"
+          python -I - <<'PY'
+          import datetime as dt, hashlib, json, os, subprocess, zipfile
+          from pathlib import Path
+          prefix = "constitution-governance-v0.1.5/"
+          artifacts = Path(os.environ["DIST_DIR"])
+          repo = Path(os.environ["GITHUB_WORKSPACE"])
+          commit = os.environ["EXPECTED_COMMIT"]
+          paths = [part.decode() for part in subprocess.run(
+              ["git", "-C", str(repo), "ls-files", "-z"], capture_output=True,
+              check=True).stdout.split(b"\0") if part]
+          archive_path = artifacts / "constitution-governance-v0.1.5.zip"
+          sbom_path = artifacts / "constitution-governance-v0.1.5.spdx.json"
+          files = []
+          relationships = [{"spdxElementId": "SPDXRef-DOCUMENT", "relatedSpdxElement": "SPDXRef-Package",
+                            "relationshipType": "DESCRIBES"}]
+          with zipfile.ZipFile(archive_path) as archive:
+              names = [name for name in archive.namelist() if not name.endswith("/")]
+              assert len(names) == len(set(names))
+              assert set(names) == {prefix + path for path in paths}
+              for index, name in enumerate(paths):
+                  file_id = f"SPDXRef-File-{index + 1}"
+                  content = archive.read(prefix + name)
+                  files.append({"fileName": f"./{name}", "SPDXID": file_id,
+                                "checksums": [{"algorithm": "SHA256", "checksumValue": hashlib.sha256(content).hexdigest()}],
+                                "licenseConcluded": "NOASSERTION", "copyrightText": "NOASSERTION"})
+                  relationships.append({"spdxElementId": "SPDXRef-Package", "relatedSpdxElement": file_id,
+                                        "relationshipType": "CONTAINS"})
+          created = dt.datetime.fromtimestamp(int(os.environ["COMMIT_EPOCH"]), dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+          expected = {"spdxVersion": "SPDX-2.3", "dataLicense": "CC0-1.0", "SPDXID": "SPDXRef-DOCUMENT",
+                      "name": "constitution-governance-v0.1.5",
+                      "documentNamespace": f"https://github.com/hindermath/spec-kit-preset-constitution-governance/releases/tag/v0.1.5#commit-{commit}",
+                      "creationInfo": {"created": created, "creators": ["Tool: build_release_evidence.py-v1"]},
+                      "packages": [{"name": "constitution-governance", "SPDXID": "SPDXRef-Package",
+                                    "versionInfo": "0.1.5", "downloadLocation": "NOASSERTION",
+                                    "filesAnalyzed": True, "licenseConcluded": "MIT", "licenseDeclared": "MIT",
+                                    "copyrightText": "NOASSERTION"}],
+                      "files": files, "relationships": relationships}
+          sbom = sbom_path.read_bytes()
+          assert sbom == (json.dumps(expected, indent=2, sort_keys=True) + "\n").encode("utf-8")
+          archive_sha = hashlib.sha256(archive_path.read_bytes()).hexdigest()
+          sbom_sha = hashlib.sha256(sbom).hexdigest()
+          checksums = (f"{archive_sha}  constitution-governance-v0.1.5.zip\n"
+                       f"{sbom_sha}  constitution-governance-v0.1.5.spdx.json\n").encode("ascii")
+          assert (artifacts / "SHA256SUMS").read_bytes() == checksums
+          PY
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4
+        with:
+          subject-path: ${{ runner.temp }}/constitution-governance-release/constitution-governance-v0.1.5.zip
+      - name: Publish release
+        env:
+          DIST_DIR: ${{ runner.temp }}/constitution-governance-release
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_ARCHIVE_SHA: ${{ needs.build.outputs.archive_sha }}
+          EXPECTED_SBOM_SHA: ${{ needs.build.outputs.sbom_sha }}
+          EXPECTED_TAG_OBJECT: ${{ needs.build.outputs.tag_object }}
+          EXPECTED_COMMIT: ${{ needs.build.outputs.commit }}
+        run: |
+          test "$GITHUB_REF" = refs/tags/v0.1.5
+          test "$GITHUB_SHA" = "$EXPECTED_COMMIT"
+          expected_files="$(printf '%s\n' SHA256SUMS constitution-governance-v0.1.5.spdx.json constitution-governance-v0.1.5.zip | LC_ALL=C sort)"
+          actual_files="$(find "$DIST_DIR" -mindepth 1 -maxdepth 1 -printf '%f\n' | LC_ALL=C sort)"
+          test "$actual_files" = "$expected_files"
+          test "$(find "$DIST_DIR" -mindepth 1 ! -type f | wc -l)" -eq 0
+          (cd "$DIST_DIR" && sha256sum -c SHA256SUMS)
+          test "$(sha256sum "$DIST_DIR"/constitution-governance-v0.1.5.zip | cut -d ' ' -f1)" = "$EXPECTED_ARCHIVE_SHA"
+          test "$(sha256sum "$DIST_DIR"/constitution-governance-v0.1.5.spdx.json | cut -d ' ' -f1)" = "$EXPECTED_SBOM_SHA"
+          remote_ref="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$GITHUB_REF_NAME")"
+          remote_type="$(jq -r '.object.type' <<< "$remote_ref")"
+          remote_object="$(jq -r '.object.sha' <<< "$remote_ref")"
+          test "$remote_object" = "$EXPECTED_TAG_OBJECT"
+          if [ "$remote_type" = tag ]; then
+            remote_tag="$(gh api "repos/$GITHUB_REPOSITORY/git/tags/$remote_object")"
+            test "$(jq -r '.object.type' <<< "$remote_tag")" = commit
+            remote_commit="$(jq -r '.object.sha' <<< "$remote_tag")"
+          else
+            test "$remote_type" = commit
+            remote_commit="$remote_object"
+          fi
+          test "$remote_commit" = "$EXPECTED_COMMIT"
+          gh release create "$GITHUB_REF_NAME" "$DIST_DIR"/constitution-governance-v0.1.5.zip "$DIST_DIR"/constitution-governance-v0.1.5.spdx.json "$DIST_DIR"/SHA256SUMS --verify-tag --title "$GITHUB_REF_NAME" --notes "Constitution Governance preset v0.1.5 pinned Windows handles and bounded Git selection with source SBOM and build provenance."
