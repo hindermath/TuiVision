@@ -106,7 +106,7 @@ jobs:
 
           if [[ -f "docfx.json" ]]; then
             dotnet tool restore
-            dotnet tool run docfx -- docfx.json
+            bash docfx-templates/build-site.sh dotnet tool run docfx -- docfx.json
           else
             echo "::notice::docfx.json not found. Skipping docfx build."
           fi

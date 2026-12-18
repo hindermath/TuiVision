@@ -219,6 +219,12 @@ All spec artefacts are stored and versioned in the branch directory `specs/{bran
 
 ## Homogeneity Guardian — Skript-Kurzreferenz / Script Quick Reference
 
+### [`docfx-templates/build-site.sh`](docs/man/build-site.1.md)
+
+DE: Erstellt die DocFX-Website in der CI aus einem temporären Export von HEAD.
+
+EN: Builds the DocFX site in CI from a temporary export of HEAD.
+
 ### `scripts/check-homogeneity.sh` / `scripts/check-homogeneity.ps1`
 
 Prüft dieses Projekt auf Compliance (constitution.md, A11Y, Spec-kit, Azubis-Abschnitte, STATS.md).
