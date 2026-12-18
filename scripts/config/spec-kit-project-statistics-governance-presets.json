@@ -11,10 +11,10 @@
     },
     {
       "id": "secure-development-assurance-governance",
-      "version": "v0.1.10",
+      "version": "v0.1.11",
       "priority": 15,
       "repository": "https://github.com/hindermath/spec-kit-preset-secure-development-assurance-governance",
-      "archiveUrl": "https://github.com/hindermath/spec-kit-preset-secure-development-assurance-governance/archive/refs/tags/v0.1.10.zip"
+      "archiveUrl": "https://github.com/hindermath/spec-kit-preset-secure-development-assurance-governance/archive/refs/tags/v0.1.11.zip"
     },
     {
       "id": "architecture-governance",
@@ -95,10 +95,10 @@
     },
     {
       "id": "project-statistics-governance",
-      "version": "v0.1.4",
+      "version": "v0.1.5",
       "priority": 90,
       "repository": "https://github.com/hindermath/spec-kit-preset-project-statistics-governance",
-      "archiveUrl": "https://github.com/hindermath/spec-kit-preset-project-statistics-governance/archive/refs/tags/v0.1.4.zip"
+      "archiveUrl": "https://github.com/hindermath/spec-kit-preset-project-statistics-governance/archive/refs/tags/v0.1.5.zip"
     }
   ]
 }

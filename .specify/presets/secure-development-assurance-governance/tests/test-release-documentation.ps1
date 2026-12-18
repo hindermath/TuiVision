@@ -32,6 +32,9 @@ Assert-Documentation ([regex]::IsMatch($readme,'(?m)^\s*'+[regex]::Escape($line)
 Assert-Documentation (Test-Path -LiteralPath (Join-Path $root "docs/release-$version-validation.md")) 'current release preparation record exists'
 switch($id){
 'secure-development-assurance-governance' {
+        $versionLines = [regex]::Matches($readme, '(?m)^(?:Version:|Paketversion / Package version:).*\r?$')
+        $expectedVersionLine = 'Paketversion / Package version: `v' + $version + '`'
+        Assert-Documentation ($versionLines.Count -eq 1 -and $versionLines[0].Value.TrimEnd([char]13) -ceq $expectedVersionLine) 'README version summary matches the manifest'
         $flow=[regex]::Match($readme,'(?s)Der Lebenszyklus ist:(.*?)<a id="assurance-section-7">').Groups[1].Value
         foreach($term in @('baseline.json','deltas/','image-impact.json','closure.json','evidence-matrix.md','Ready','Lifecycle')){
             Assert-Documentation ($flow.Contains($term)) "lifecycle explains $term"

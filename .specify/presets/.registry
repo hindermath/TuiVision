@@ -47,9 +47,9 @@
       "installed_at": "2026-11-13T09:45:13.477877+00:00"
     },
     "secure-development-assurance-governance": {
-      "version": "0.1.10",
+      "version": "0.1.11",
       "source": "local",
-      "manifest_hash": "sha256:2d79cc9d2b1fa8f9b925966f495e9f2ee58f45d664803bc130228f20449f9de8",
+      "manifest_hash": "sha256:4c7fa7287f2ce16ffa549215d2f44465a4a2a4d7d3cbb10cd07c666a8e7c2df4",
       "enabled": true,
       "priority": 15,
       "registered_commands": {
@@ -82,7 +82,7 @@
         "speckit-secure-development-status",
         "speckit-secure-development-review"
       ],
-      "installed_at": "2026-11-13T09:45:14.961367+00:00"
+      "installed_at": "2026-12-18T14:21:27.674910+00:00"
     },
     "architecture-governance": {
       "version": "0.6.6",
@@ -577,9 +577,9 @@
       "installed_at": "2026-11-13T09:45:31.299185+00:00"
     },
     "project-statistics-governance": {
-      "version": "0.1.4",
+      "version": "0.1.5",
       "source": "local",
-      "manifest_hash": "sha256:5df28b92acb7d6182974efe4156de84a1197e332b41737865bb793c5c6bca212",
+      "manifest_hash": "sha256:146039ad8113b8d348acb4197ead383419fd8f2b4db310ccdc8ea3eab4917362",
       "enabled": true,
       "priority": 90,
       "registered_commands": {
@@ -619,7 +619,7 @@
         "speckit-statistics-status",
         "speckit-statistics-update"
       ],
-      "installed_at": "2026-11-13T09:45:32.708411+00:00"
+      "installed_at": "2026-12-18T14:21:27.693294+00:00"
     },
     "intake-authoring-governance": {
       "version": "0.3.14",
