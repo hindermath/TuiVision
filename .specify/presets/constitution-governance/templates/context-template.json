@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0",
+  "level": 2,
+  "repositoryMode": "ExternalRegistered",
+  "externalKind": "Fork",
+  "upstreamUrl": "https://github.com/original/project.git",
+  "projectName": "Replace with actual project name",
+  "purpose": "Replace with approved project purpose",
+  "audience": "Replace with actual audience",
+  "ratified": "YYYY-MM-DD",
+  "parent": {
+    "path": "/absolute/path/to/parent/constitution.md",
+    "sha256": "64 lowercase hexadecimal characters",
+    "commit": "40 lowercase hexadecimal characters"
+  },
+  "projectFacts": {
+    "runtime": "actual runtime and version",
+    "build": "actual build command",
+    "test": "actual test command",
+    "documentationAndA11y": "actual toolchain and applicable criteria",
+    "security": "applicable standards and evidence paths",
+    "agentSurfaces": "actual agent guidance surfaces"
+  }
+}

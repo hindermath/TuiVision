@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "1.0",
+  "presetId": "constitution-governance",
+  "fallbackPolicy": "fail-closed",
+  "defaultRole": "frontier-reasoning",
+  "commands": {
+    "speckit.constitution-create": "frontier-reasoning",
+    "speckit.constitution-review": "frontier-reasoning",
+    "speckit.constitution-update": "frontier-reasoning",
+    "speckit.constitution-status": "script-only"
+  }
+}

@@ -1071,7 +1071,7 @@ home = pathlib.Path(sys.argv[1]).resolve()
 registry_path = pathlib.Path(sys.argv[2])
 source = pathlib.Path(sys.argv[3]).resolve()
 data = json.loads(registry_path.read_text(encoding="utf-8"))
-default_profile = data.get("defaultPresetProfile", "standard-eight-governance-presets")
+default_profile = data.get("defaultPresetProfile", "constitution-fifteen-governance-presets")
 # A reviewed Level-0 opt-in must not silently raise the fleet-wide default.
 level0_profile = data.get("level0PresetProfile", default_profile)
 if not isinstance(level0_profile, str) or not level0_profile.strip():

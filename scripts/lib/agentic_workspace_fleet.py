@@ -4146,6 +4146,12 @@ def validate_registry(args: argparse.Namespace) -> int:
     if not isinstance(entries, list):
         print("REGISTRY\tFAILED\trepositories must be an array")
         return 2
+    required_profile = "constitution-fifteen-governance-presets"
+    profile_drift = []
+    if isinstance(registry, dict):
+        for key in ("defaultPresetProfile", "level0PresetProfile"):
+            if registry.get(key) != required_profile:
+                profile_drift.append(key)
     actual: set[str] = set()
     language_findings: list[str] = []
     for entry in entries:
@@ -4160,6 +4166,8 @@ def validate_registry(args: argparse.Namespace) -> int:
             print(f"REGISTRY\tFAILED\tduplicate propagation target: {entry['path']}")
             return 2
         actual.add(path)
+        if entry.get("presetProfile") != required_profile:
+            profile_drift.append(entry["path"])
         language = str(entry.get("primaryLanguage", "")).strip().casefold()
         status = str(entry.get("mslStatus", "")).strip().casefold()
         expected_status = None
@@ -4184,6 +4192,9 @@ def validate_registry(args: argparse.Namespace) -> int:
                 "REGISTRY\tLANGUAGE_MSL_CONFLICT\t"
                 f"{finding}\tnext=Kuratierte Registry-Einstufung prüfen / review curated classification"
             )
+        return 1
+    if profile_drift:
+        print(f"REGISTRY\tDRIFT\texpected {required_profile}: {', '.join(profile_drift)}")
         return 1
     print(f"REGISTRY\tCURRENT\tcanonical targets: {len(actual)}")
     return 0

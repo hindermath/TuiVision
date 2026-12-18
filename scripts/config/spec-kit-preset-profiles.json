@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "defaultProfile": "standard-eight-governance-presets",
+  "defaultProfile": "constitution-fifteen-governance-presets",
   "description": "Supported registry profile names and their exact Spec Kit preset matrices.",
   "profiles": {
     "standard-eight-governance-presets": {
@@ -23,6 +23,9 @@
     },
     "project-statistics-fourteen-governance-presets": {
       "presetConfig": "scripts/config/spec-kit-project-statistics-governance-presets.json"
+    },
+    "constitution-fifteen-governance-presets": {
+      "presetConfig": "scripts/config/spec-kit-constitution-governance-presets.json"
     },
     "none": {
       "presetConfig": null

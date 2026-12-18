@@ -5,14 +5,14 @@ Installiert die zentral konfigurierten GitHub-Spec-Kit-Governance-Presets.
 Installs the centrally configured GitHub Spec Kit governance presets.
 
 .DESCRIPTION
-Liest die Preset-Matrix aus scripts/config/spec-kit-governance-presets.json und
+Liest die Preset-Matrix aus scripts/config/spec-kit-constitution-governance-presets.json und
 installiert oder prueft die dort konfigurierten Preset-Versionen in einem oder
 mehreren Level-0-, Level-1- oder Level-2-Spec-Kit-Repositories. Die Matrix ist
 die einzige Stelle, an der Preset-Versionen
 und Prioritaeten gepflegt werden. Nutze -WhatIf fuer eine Vorschau und -Force,
 um vorhandene Presets aus der aktuellen Matrix neu zu installieren.
 
-Reads the preset matrix from scripts/config/spec-kit-governance-presets.json and
+Reads the preset matrix from scripts/config/spec-kit-constitution-governance-presets.json and
 installs or checks the configured preset versions in one or more level-0,
 level-1, or level-2 Spec Kit repositories.
 The matrix is the only place where preset versions and priorities are maintained.
@@ -72,7 +72,7 @@ $ErrorActionPreference = 'Stop'
 
 $ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 if (-not $PresetConfig) {
-    $PresetConfig = Join-Path $ScriptDir 'config/spec-kit-governance-presets.json'
+    $PresetConfig = Join-Path $ScriptDir 'config/spec-kit-constitution-governance-presets.json'
 }
 $LegacyPresetConfig = Join-Path $ScriptDir 'config/spec-kit-autonomous-governance-presets.json'
 
@@ -266,9 +266,9 @@ if (-not (Test-Path $PresetConfig)) {
 }
 
 $matrix = Test-PresetMatrix -Path $PresetConfig
-$defaultPresetConfig = Join-Path $ScriptDir 'config/spec-kit-governance-presets.json'
+$eightPresetConfig = Join-Path $ScriptDir 'config/spec-kit-governance-presets.json'
 if (
-    ([System.IO.Path]::GetFullPath($PresetConfig) -eq [System.IO.Path]::GetFullPath($defaultPresetConfig)) -and
+    ([System.IO.Path]::GetFullPath($PresetConfig) -eq [System.IO.Path]::GetFullPath($eightPresetConfig)) -and
     (Test-Path $LegacyPresetConfig)
 ) {
     $legacyMatrix = Test-PresetMatrix -Path $LegacyPresetConfig

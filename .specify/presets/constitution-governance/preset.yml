@@ -1,0 +1,50 @@
+schema_version: "1.0"
+
+preset:
+  id: "constitution-governance"
+  name: "Constitution Governance"
+  version: "0.1.5"
+  description: "Creates and reviews level-aware project constitutions with bound parent provenance and controlled updates."
+  author: "Thorsten Hindermann"
+  repository: "https://github.com/hindermath/spec-kit-preset-constitution-governance"
+  license: "MIT"
+
+requires:
+  speckit_version: ">=0.8.3"
+
+provides:
+  templates:
+    - type: "template"
+      name: "constitution-governance-model-routing"
+      file: "model-routing.json"
+      description: "Agent-neutral roles for constitution operations"
+    - type: "template"
+      name: "constitution-governance-context"
+      file: "templates/context-template.json"
+      description: "Explicit repository level, parent binding and project facts"
+    - type: "template"
+      name: "constitution-governance-draft"
+      file: "templates/constitution-draft.md"
+      description: "Bilingual constitution authoring guide"
+    - type: "template"
+      name: "constitution-governance-agent-guidance"
+      file: "templates/agent-file-addendum.md"
+      description: "Agent-neutral authorization and evidence boundary"
+    - type: "command"
+      name: "speckit.constitution-create"
+      file: "commands/speckit.constitution-create.md"
+      description: "Draft and create a new constitution pair"
+    - type: "command"
+      name: "speckit.constitution-review"
+      file: "commands/speckit.constitution-review.md"
+      description: "Review principles and inheritance without writing"
+    - type: "command"
+      name: "speckit.constitution-update"
+      file: "commands/speckit.constitution-update.md"
+      description: "Preview and explicitly apply a constitution amendment"
+    - type: "command"
+      name: "speckit.constitution-status"
+      file: "commands/speckit.constitution-status.md"
+      description: "Inspect mirror, parent and version status without writing"
+
+tags: [constitution, governance, provenance, hierarchy, review]

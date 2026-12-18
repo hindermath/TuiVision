@@ -1,0 +1,55 @@
+name: Preset validation
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: preset-validation-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        os: [macos-latest, ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: '3.12'
+      - name: Python tests
+        run: python -m unittest discover -s tests -v
+      - name: Manifest parse and files
+        run: python scripts/check_manifest.py
+      - name: Python syntax
+        run: python -m py_compile scripts/constitution_governance.py scripts/check_manifest.py scripts/build_release_evidence.py
+      - name: Bash syntax
+        if: runner.os != 'Windows'
+        run: bash -n scripts/constitution-governance.sh
+      - name: PowerShell parser
+        shell: pwsh
+        run: |
+          $errors = $null
+          $null = [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path scripts/constitution-governance.ps1), [ref]$null, [ref]$errors)
+          if ($errors) { throw ($errors | Out-String) }
+      - name: PowerShell parity
+        shell: pwsh
+        run: |
+          $out = & scripts/constitution-governance.ps1 --help
+          if ($LASTEXITCODE -ne 0 -or -not ($out -match 'status')) { throw 'wrapper failed' }
+  codeql:
+    timeout-minutes: 20
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3 # v4
+        with:
+          languages: python, actions
+          queries: security-extended
+      - uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3 # v4

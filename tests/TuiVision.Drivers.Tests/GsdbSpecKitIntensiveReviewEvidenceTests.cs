@@ -50,7 +50,7 @@ public sealed class GsdbSpecKitIntensiveReviewEvidenceTests
 
         string projection = RenderValidatedRepresentativeSlice(slice);
         Assert.AreEqual(
-            "CL-01-01\tAlreadySatisfied\tLocalDirect\tdocs/secure-development/README.md\tsecurity-governance\n",
+            "CL-01-01\tAlreadySatisfied\tLocalDirect\tdocs/secure-development/README.md\tconstitution-governance\n",
             projection);
     }
 

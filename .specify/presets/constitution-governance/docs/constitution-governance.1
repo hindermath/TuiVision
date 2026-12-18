@@ -1,0 +1,46 @@
+.TH CONSTITUTION-GOVERNANCE 1 "2026-12-18" "v0.1.5" "Constitution Governance"
+.SH NAME
+constitution-governance \- create, review, update and inspect a bound constitution pair
+.SH SYNOPSIS
+.B constitution-governance.sh
+.I create|review|update|status
+.B --repo
+.I ABSOLUTE_PATH
+.B --context
+.I JSON_PATH
+.RI [ --level0-root " ABSOLUTE_PATH" ]
+.RI [ --workspace-root " ABSOLUTE_PATH" ]
+.RI [ --candidate " MARKDOWN_PATH" ]
+.RI [ --apply " --approved-sha256 HASH --approved-preview-sha256 HASH" ]
+.RI [ --expected-sha256 " HASH" ]
+.SH DESCRIPTION
+DE: Create und Update zeigen zuerst eine schreibfreie Vorschau. Apply erfordert
+den freigegebenen SHA-256 des Kandidaten. Level 1/2 benoetigen einen separat
+gewaehlten Level-0-Quellklon mit committed Registry und den separat gewaehlten
+Workspace-Root. Der Repo-Pfad muss exakt der Registry entsprechen. Review und Status sind
+schreibfrei. Ein haengengebliebener Lock erfordert manuelle Pruefung.
+.PP
+EN: Create and Update preview without writing. Apply requires the approved
+candidate SHA-256. Levels 1/2 require a separately selected trusted Level-0
+checkout with a committed registry and separately selected trusted workspace
+root. The repository path must match the registry exactly. Review and Status are read-only. A stale
+lock requires manual inspection.
+.PP
+The preview approval SHA-256 binds the repository, operation, current pair,
+context, complete verified registration state and installed addenda. Parent
+rules are checked against authenticated bytes; comments and code blocks do not
+satisfy normative MUST rules. Blockquotes and raw HTML in normative sources
+require clarification, as do ambiguous indented MUST lines or MUST inside
+inline code spans. Windows apply rejects directories with lower-trust
+write ACLs and verifies rollback from in-memory originals. Normative links,
+reference definitions, tab indentation and strikethrough require clarification.
+Both platforms invoke only an absolute trusted Git installation; operators
+may select an allowed path with CONSTITUTION_GIT. POSIX accepts /usr/bin/git,
+/usr/local/bin/git or /opt/homebrew/bin/git. Windows accepts Git cmd or bin
+under C:/Program Files or C:/Program Files (x86). Symlinks remain forbidden. The release SBOM builder runs
+only on the POSIX release runner.
+.SH EXIT STATUS
+0 means Pass; 1 means Blocked or NeedsClarification. JSON schemaVersion 1.0
+is written to standard output.
+.SH SEE ALSO
+README.md, SECURITY.md, docs/threat-model.md

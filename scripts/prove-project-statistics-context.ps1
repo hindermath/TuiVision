@@ -64,15 +64,15 @@ try {
     $headCommit = Invoke-ContextProofCommand git @('rev-parse', 'HEAD')
     $before = Get-ContextProofHashSet $root
     $null = New-Item -ItemType Directory -Path $evidence
-    $receipt = Get-Content docs/maintenance/project-statistics-installation-2026-12-18.json -Raw | ConvertFrom-Json
+    $receipt = Get-Content docs/maintenance/project-statistics-installation-fifteen.json -Raw | ConvertFrom-Json
     foreach ($file in $receipt.installedPayloadFiles) {
         if ((Get-FileHash -LiteralPath (Join-Path $root "$packageRelative/$($file.path)")).Hash.ToLowerInvariant() -cne $file.sha256) { throw "Package drift: $($file.path)" }
     }
-    $matrixPath = 'scripts/config/spec-kit-project-statistics-governance-presets.json'
+    $matrixPath = 'scripts/config/spec-kit-constitution-governance-presets.json'
     if ((Get-FileHash $matrixPath).Hash.ToLowerInvariant() -cne $receipt.matrixSha256) { throw 'Matrix source drift.' }
     $matrix = Get-Content $matrixPath -Raw | ConvertFrom-Json
     $registry = Get-Content .specify/presets/.registry -Raw | ConvertFrom-Json -AsHashtable
-    if ($registry.presets.Count -ne 14) { throw 'Expected fourteen presets.' }
+    if ($registry.presets.Count -ne 15) { throw 'Expected fifteen presets.' }
     foreach ($item in $matrix.presets) {
         $actual = $registry.presets[$item.id]
         if ($actual.version -cne $item.version.TrimStart('v') -or $actual.priority -ne $item.priority -or -not $actual.enabled) { throw "Profile drift: $($item.id)" }
