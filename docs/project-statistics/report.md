@@ -17,7 +17,7 @@ Git-bound inventory and activity; not a measure of quality, learning performance
 | Zeitzone / Time zone | UTC |
 
 Quellrevision / Source revision:
-3b37862cd553acc9aaadeb768d510ffb47278071
+f633b39c0360896c06e00d218efef29c7fa252be
 
 ### Artefakte / Artifacts
 
@@ -174,7 +174,7 @@ Sa/Sa  0 4 4 2 4 2 4 4 0 4 0 4 4 2 0 0 0 0 0 4 1 0 0 2 0 -
 | 2026-12-07 | 15 | 15 |
 | 2026-12-14 | 15 | 15 |
 | 2026-12-16 | 13 | 2 |
-| 2026-12-18 | 4999 | 160 |
+| 2026-12-18 | 5001 | 162 |
 
 ### Abdeckung / Coverage
 
