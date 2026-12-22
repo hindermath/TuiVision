@@ -406,7 +406,7 @@ function Get-HistoryEntry {
     )
 
     $result = Invoke-GitCapture -Repository $Repository -Arguments @(
-        'log', '--no-merges', '--format=@@%H%x09%cI', '--numstat', '--', '.'
+        'log', '--date-order', '--no-merges', '--format=@@%H%x09%cI', '--numstat', '--', '.'
     )
     $timeZone = [TimeZoneInfo]::FindSystemTimeZoneById([string]$Configuration.timeZone)
     $entries = [Collections.Generic.List[object]]::new()
@@ -1203,7 +1203,8 @@ try {
     $history = @(Get-HistoryEntry -Repository $repository -Configuration $configuration)
     # Ledger-only and excluded changes cannot advance the snapshot date.
     $source = if ($history.Count -gt 0) {
-        $history | Sort-Object -Property Timestamp, Hash -Descending | Select-Object -First 1
+        # Preserve Git's child-before-parent order for identical timestamps.
+        $history | Sort-Object -Property Timestamp -Descending -Stable | Select-Object -First 1
     } else {
         $root = (Invoke-GitCapture -Repository $repository -Arguments @(
                 'log', '-1', '--first-parent', '--max-parents=0', '--format=%H%x09%cI', 'HEAD'

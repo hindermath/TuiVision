@@ -23,6 +23,11 @@ public sealed class PlainMaintenancePrompt
         _output.WriteLine("3) Aktualisieren / Update");
         _output.Write("Auswahl / Selection [1]: ");
         var raw = _input.ReadLine()?.Trim();
+        if (raw is not ("" or "1" or "2" or "3"))
+        {
+            _output.WriteLine("Ungültige Moduswahl / Invalid mode selection.");
+            return null;
+        }
         var mode = raw switch
         {
             "2" => MaintenanceMode.CheckOnly,
