@@ -60,11 +60,15 @@ alternative.*
 
 Der Stichtag ist das Commit-Datum der letzten gezählten Änderung in der
 konfigurierten Zeitzone. Reine Ledger-Commits verschieben den Stichtag nicht.
+Bei gleichem Zeitstempel entscheidet die Reihenfolge von `git log --date-order`.
+Git zeigt eine Änderung vor ihren Vorgängern. Die Commit-ID spielt dabei keine Rolle.
 Für eine bewusst historische Auswertung kann `SOURCE_DATE_EPOCH` den
 Stichtag überschreiben.
 
 *The cutoff is the commit date of the latest counted change in the configured
-time zone. Ledger-only commits do not move the cutoff. Set
+time zone. Ledger-only commits do not move the cutoff. Ties follow
+`git log --date-order`, which lists a change before its ancestors.
+Commit IDs do not determine the order. Set
 `SOURCE_DATE_EPOCH` to override it for an explicit historical calculation.*
 
 ## SEE ALSO

@@ -104,6 +104,14 @@ cache, `TERM=dumb`, or unsuitable terminal capability selects the plain
 assistant before engine start. No fallback or automatic retry exists after
 engine start.*
 
+DE: Im Klartextmodus wählt eine leere Zeile die Vorschau. Die Werte 1,
+2 und 3 wählen Vorschau, Prüfung und Aktualisierung. Bei anderen Eingaben
+oder einem Eingabeende vor der Auswahl startet kein Wartungsprozess.
+
+EN: In plain mode a blank line selects dry-run. Values 1, 2 and 3 select
+dry-run, check and update. Invalid input or end of input before selection
+starts no maintenance process.
+
 ## Testvertrag / Test Contract
 
 - MSTest und Spectre.Console.Testing prüfen Auswahl, Markup, Layout und

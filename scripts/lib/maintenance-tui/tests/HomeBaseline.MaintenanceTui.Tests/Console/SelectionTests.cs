@@ -64,4 +64,20 @@ public sealed class SelectionTests
         Assert.IsFalse(selection.RepairDrift);
         Assert.AreEqual(StorageCleanupProfile.Safe, selection.CleanupProfile);
     }
+
+    [TestMethod]
+    [DataRow("")]
+    [DataRow("0\n")]
+    [DataRow("4\n")]
+    [DataRow("update\n3\n")]
+    public void PlainPromptRejectsMissingOrInvalidMode(string response)
+    {
+        using var input = new StringReader(response);
+        using var output = new StringWriter();
+
+        var selection = new PlainMaintenancePrompt(input, output).ReadSelection("/tmp/home");
+
+        Assert.IsNull(selection);
+        StringAssert.Contains(output.ToString(), "Invalid mode selection");
+    }
 }
