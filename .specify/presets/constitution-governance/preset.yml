@@ -3,7 +3,7 @@ schema_version: "1.0"
 preset:
   id: "constitution-governance"
   name: "Constitution Governance"
-  version: "0.1.5"
+  version: "0.1.6"
   description: "Creates and reviews level-aware project constitutions with bound parent provenance and controlled updates."
   author: "Thorsten Hindermann"
   repository: "https://github.com/hindermath/spec-kit-preset-constitution-governance"

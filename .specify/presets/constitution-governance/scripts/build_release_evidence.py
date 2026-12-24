@@ -9,7 +9,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "0.1.5"
+VERSION = "0.1.6"
 
 
 def git(*args):
@@ -35,7 +35,7 @@ def write_sbom(payload):
             directory = os.fstat(dist_fd)
             if directory.st_uid != os.geteuid() or directory.st_mode & 0o022:
                 raise SystemExit("unsafe release output directory")
-            name = "constitution-governance-v0.1.5.spdx.json"
+            name = "constitution-governance-v0.1.6.spdx.json"
             fd = os.open(name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_NOFOLLOW", 0),
                          0o600, dir_fd=dist_fd)
             with os.fdopen(fd, "wb") as stream:
@@ -56,9 +56,9 @@ def main():
     commit = git("rev-parse", "HEAD").decode().strip()
     tag = git("describe", "--tags", "--exact-match").decode().strip()
     if os.environ.get("GITHUB_ACTIONS") == "true" and os.environ.get("GITHUB_REF") != f"refs/tags/v{VERSION}":
-        raise SystemExit("release trigger must be the exact v0.1.5 tag")
+        raise SystemExit("release trigger must be the exact v0.1.6 tag")
     if tag != f"v{VERSION}" or git("rev-parse", f"{tag}^{{commit}}").decode().strip() != commit:
-        raise SystemExit("HEAD must be the immutable v0.1.5 tag")
+        raise SystemExit("HEAD must be the immutable v0.1.6 tag")
     created = dt.datetime.fromtimestamp(int(git("show", "-s", "--format=%ct", "HEAD")),
                                         dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     paths = [p.decode() for p in git("ls-files", "-z").split(b"\0") if p]

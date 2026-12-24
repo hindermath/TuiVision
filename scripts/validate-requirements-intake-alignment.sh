@@ -4,8 +4,23 @@ set -euo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$repo_root"
 
+node scripts/reconcile-requirements-intakes.mjs
 node scripts/render-requirements-intake-governance.mjs
 node scripts/validate-requirements-intake-alignment.mjs
+config=requirements/intake-governance-config.json
+bash .specify/presets/intake-authoring-governance/scripts/validate-intake-governance-config.sh \
+  --config "$config" --repo "$repo_root"
+current="$(node -p "require('./$config').collections.seriesManifest")"
+if [[ "$current" != requirements/intakes/series/tui-vision-delivery/manifest.json ]]; then
+  for kind in manifest receipt; do
+    bash ".specify/presets/intake-sequencing-governance/scripts/validate-intake-series-$kind.sh" \
+      --file "${current%/*}/$kind.json" --repo "$repo_root"
+  done
+  if [[ -f "${current%/*}/intake-review-result.json" ]]; then
+    bash .specify/presets/intake-review-governance/scripts/validate-intake-review-result.sh \
+      --result "${current%/*}/intake-review-result.json" --repo "$repo_root"
+  fi
+fi
 
 for receipt in specs/intake-authoring-receipts/*.json; do
   target_path="$(node -e 'const fs=require("fs"); console.log(JSON.parse(fs.readFileSync(process.argv[1], "utf8")).target.path)' "$receipt")"

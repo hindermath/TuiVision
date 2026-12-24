@@ -1,3 +1,9 @@
+<!-- Local amendment 2026-12-24 · 1.20.0 -> 1.21.0 (MINOR)
+DE: Das lokale Konformitätsprofil und die Plattformpflichten ergänzen die
+übernommenen Regeln. Constitution Governance v0.1.6 ermöglicht die Übernahme.
+EN: The local conformance profile and platform duties extend the inherited
+rules. Constitution Governance v0.1.6 supports adoption of the existing pair.
+-->
 <!-- fleet-propagation:2026-12 -->
 <!-- 1.19.0 to 1.20.0. DE: Gemeinsame Sicherheitsregeln, 28 Projektumgebungen und 15 Presets.
 EN: Shared security rules, 28 project environments and 15 presets. Local addenda retained. -->
@@ -31,7 +37,7 @@ Follow-up TODOs:
 - None
 -->
 
-# Constitution v1.20.0
+# Constitution v1.21.0
 
 # home-baseline Constitution
 
@@ -889,8 +895,8 @@ small changes.
 Akzeptierte TuiVision-Anforderungen, Spezifikationen, Public Contracts und
 Tests bestimmen die aktuelle Produktsemantik. `magiblot/tvision` MUSS bei
 historisch beruehrten Aenderungen zuerst als moderne, nicht normative
-Designreferenz am Commit `57b6f56b38e0ee75240a80a10ee0e11470c24693`
-und Tree `96dd03873955689ff0a79f6c8107a8148fe1ebd6` geprueft werden. Borland-
+Designreferenz am Commit `af3a4295a88502aef39fc7e2b238c7d078d34688`
+und Tree `54d17f6848523c81c0225273e05324f6a201095c` geprueft werden. Borland-
 Dokumentation und `tv203s/` bestimmen historische Absicht und
 Kompatibilitaetsgrenzen; Free Vision und Terminal.GUI sind unabhaengige
 Vergleiche, waehrend `TVDEMOS`, `TVFM` und Beispiele Consumer-Evidence sind.
@@ -917,6 +923,28 @@ Magiblot pin is reviewed first for modern design but is not normative. Borland
 and `tv203s/` define historical intent. The workflow records one named
 disposition, preserves the external no-copy and multipart-license boundary,
 and applies prospectively with three closed re-evaluation triggers.*
+
+### TuiVision-Konformitätsprofil / TuiVision conformance profile
+
+Das Profil `requirements/tvision-conformance-profile.json` überführt ausgewählte
+Verhaltens-, Komponenten- und API-Verträge des freigegebenen Pins in eigene
+TuiVision-Anforderungen. Der externe Quellbestand bleibt als Ganzes nicht normativ.
+Geänderte Produktverträge lösen eine Neubewertung bisher akzeptierter Abweichungen
+im betroffenen Umfang aus. Begründete C#-Anpassungen bleiben möglich.
+
+The profile imports selected pinned behavior, component, and API contracts as
+TuiVision requirements without making all upstream source normative. Changed
+product contracts trigger reassessment of earlier deviations in the affected
+scope. Justified C# adaptations remain possible.
+
+DE: Terminal.Gui v2.6.0 (Commit `5cc059119ba9d2c8d8d8db3bb2f7980d7cea6118`,
+Tree `15570a1bea3ac58f7d97ea0cba977bcca15e29c5`) dient dem technischen Vergleich der
+.NET-Plattformanbindung. Treiberwahl und Größenwechsel am Zielhost belegen.
+Audit 029 zu v1.9.0 bleibt historisch. Keine Übernahme als Produkt-API oder Laufzeitabhängigkeit.
+
+EN: Use the pinned Terminal.Gui v2.6.0 revision for .NET platform comparison.
+Verify driver selection and resize on each target host. Keep audit 029 on v1.9.0
+as history. This does not import a product API or a runtime dependency.
 <!-- source-reference-policy:end -->
 
 ## Level-2 Project Environment Registry / Level-2-Projektumgebungsregister
@@ -937,7 +965,7 @@ project context.
 | `RiderProjects/TinyCalc` | .NET 10 / C# spreadsheet and Terminal.Gui TUI port; Pascal reference artefacts for behaviour parity | `dotnet restore/build/test MicroCalc.sln`; xUnit suites; non-interactive TUI smoke mode | DocFX changes require text-oriented A11Y smoke review; documentation and didactic comments stay DE-first/EN-second at CEFR B2 | Manual conservative `80`; Thorsten-Solo `125` lines/workday for this Pascal-derived C#/.NET port | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, Spec-Kit surfaces |
 | `RiderProjects/Show-CommandTui400` | Concept-stage PowerShell 7 terminal command prompting; macOS/Linux/Windows; managed C#14 (MSL for own code), host .NET10/net10.0, Terminal.Gui2.5.0 explicit dotnet driver, minimum PowerShell7.6.4; native/runtime trust boundaries separate | Until product scaffold exists: secret scan, homogeneity, exact preset-matrix validation, statistics renderer and PowerShell analysis; product build/test commands remain open | DE-first/EN-second product docs, intakes and shared guidance at approximately CEFR B2; explain terms on first use; keyboard, screenreader, Braille/text access and WCAG 2.2 AA where applicable | Conservative `80`; Thorsten-Solo `125` after evidenced C# selection; delivery density is no time/quality measure | Five synchronized agent-guidance files; agy, opencode, claude, copilot, codex; canonical fifteen-preset profile; no implementation authority from setup |
 | `RiderProjects/TinyPl0` | .NET 10 / C# 14 compiler, VM, CLI, and Terminal.Gui IDE for PL/0 | `dotnet restore/build/test`; coverage collection; `scripts/update-golden-code.sh` for intentional compiler-output changes | Learner-facing compiler docs, examples, generated API docs, and IDE flows follow DE-first/EN-second and WCAG 2.2 AA-oriented review | Manual conservative `80`; C#/.NET Thorsten-Solo `125` unless all agent files justify a deviation | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, `.codex` prompt/rule surfaces, Spec-Kit surfaces; `.codex` credentials/logs/history/SQLite state are forbidden |
-| `RiderProjects/TuiVision` | .NET 10 / C# terminal UI framework and Turbo Vision port: framework libraries, managed console driver, compatibility, controls, serialization, examples | `dotnet restore/build/test`; MSTest suites; Coverlet coverage gates for core assemblies; `dotnet format` where configured | DocFX regeneration requires Playwright + axe and lynx-oriented A11Y smoke review for generated documentation | Manual conservative `80`; C#/.NET Thorsten-Solo `125` unless all agent files justify a deviation | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, `.github/agents/copilot-instructions.md`, Spec-Kit surfaces |
+| `RiderProjects/TuiVision` | .NET 11 / C# 15 tvision-aligned terminal UI framework; C# host adapters with encapsulated native OS calls; macOS-first, native Windows and WSL2/Ubuntu secondary | `dotnet restore/build/test TuiVision.sln`; MSTest suites; Coverlet coverage gates for core assemblies; `dotnet format` where configured | DocFX regeneration requires Playwright + axe and lynx-oriented A11Y smoke review for generated documentation | Manual conservative `80`; C#/.NET Thorsten-Solo `125` unless all agent files justify a deviation | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, `.github/agents/copilot-instructions.md`, Spec-Kit surfaces |
 | `SecureCaseTrackerProjects/SecureCaseTracker-CSharp` | C#/.NET SecureCaseTracker language implementation target; currently Spec-Kit/security documentation scaffold | Until runtime scaffold exists: Spec-Kit/GSDB docs review; then `dotnet restore/build/test` on the project solution | `docs/security/`, Spec-Kit artefacts, and user-facing docs remain DE-first/EN-second and WCAG 2.2 AA-oriented where applicable | Manual conservative `80`; C#/.NET Thorsten-Solo `125` unless the repo documents a justified deviation | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, `.opencode/command/`, Spec-Kit surfaces |
 | `SecureCaseTrackerProjects/SecureCaseTracker-Go` | Go SecureCaseTracker language implementation target; currently Spec-Kit/security documentation scaffold | Until runtime scaffold exists: Spec-Kit/GSDB docs review; then `go test ./...` and `go vet ./...` | `docs/security/`, Spec-Kit artefacts, and user-facing docs remain DE-first/EN-second and WCAG 2.2 AA-oriented where applicable | Manual conservative `80`; project-specific Go Thorsten-Solo baseline MUST be documented before acceleration claims | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, `.opencode/command/`, Spec-Kit surfaces |
 | `SecureCaseTrackerProjects/SecureCaseTracker-Java` | Java SecureCaseTracker language implementation target; currently Spec-Kit/security documentation scaffold | Until runtime scaffold exists: Spec-Kit/GSDB docs review; then Maven/Gradle build and test commands selected by the repo | `docs/security/`, Spec-Kit artefacts, and user-facing docs remain DE-first/EN-second and WCAG 2.2 AA-oriented where applicable | Manual conservative `80`; project-specific Java Thorsten-Solo baseline MUST be documented before acceleration claims | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, `.opencode/command/`, Spec-Kit surfaces |
@@ -993,6 +1021,467 @@ Coding style rules that apply to all scripts in this repository:
   - Explicit security risk statement for any change touching hook or scanner logic
 - **Lastenheft rename on feature completion**: When a feature's implementation is fully merged, the corresponding `Lastenheft_*.md` MUST be renamed via `bash scripts/rename-lastenheft.sh <LH-file> <branch-name>` (macOS/Linux) or `pwsh scripts/rename-lastenheft.ps1 -File <LH-file> -BranchName <branch-name>` (Windows). This stamps the feature branch name onto the filename and marks the Lastenheft as archived. The rename commit MUST be included in the final tasks.md as the last step of the Polish phase.
 
+## Übernommene Pflichten / Inherited obligations
+
+Die folgenden Abschnitte halten die Dokumentationsregeln des Elternprojekts
+und die einschlägigen Pflichten der installierten Erweiterungen im Wortlaut fest.
+Für TuiVision gelten die fünf im Projektregister genannten Agentdateien.
+Eine Änderung dieser Texte erfordert eine neue Prüfung der Quellenbindung.
+
+The following sections retain the parent documentation rules and applicable
+installed requirements. The project registry identifies the five maintained
+agent files. Recheck provenance after changes to these rules.
+
+### Dokumentation und Zuständigkeit / Documentation and ownership
+
+Für jede Änderung genau eine Dokumentationsentscheidung festhalten. Zielgruppe,
+zuständige Quelle und Prüfnachweis nennen. Generierte Inhalte aus ihrer Quelle
+erstellen. Offene Arbeiten mit Verantwortlichen, Frist und Restrisiko festhalten.
+
+Every technical or professional change MUST record exactly one documentation
+impact decision: `UpdateRequired`, `NoUpdateRequired`, `GeneratedUpdate`, or
+`FollowUp`.
+
+Mandatory rules:
+- `UpdateRequired` updates every affected current document in the same change.
+- `NoUpdateRequired` records a short, evidence-based rationale.
+- `GeneratedUpdate` changes the canonical source and runs the documented
+  renderer; generated output is never edited as an independent source.
+- `FollowUp` is allowed only when immediate work exceeds the accepted scope.
+  It MUST name owner, residual risk, due date, re-evaluation trigger, evidence,
+  and the scope boundary. Security, usage, or breaking-change documentation
+  additionally requires explicit accepted-risk evidence.
+- Level 0 owns shared policy and reusable workflow contracts. Level 1 owns
+  workspace-wide composition. Level 2 owns product/runtime truth. Repositories
+  MUST preserve these ownership boundaries instead of copying every document
+  everywhere.
+- Specs, plans, tasks, checklists, pull-request evidence, and affected agent
+  guidance MUST carry the same decision. Semantic truth remains a reviewer
+  responsibility; deterministic validators prove only structure, paths,
+  hashes, markers, and required evidence fields.
+- The decision record MUST identify affected audiences and reader paths,
+  canonical source and owner, navigation impact, document class, language
+  strategy and partner, platform/example proof, distribution class, Home-sync
+  need, evidence, and re-evaluation trigger.
+- Entry documentation MUST use progressive disclosure: purpose, prerequisites,
+  safety boundaries, and one safe next action precede deeper references. Large
+  documents MUST use synchronized language partners when one bilingual file
+  harms orientation or maintainability.
+- Distribution decisions MUST distinguish `homeRuntime`, `sourceOnly`, and
+  `machineLocal`. The Home Runtime is a manifest-bound operational selection,
+  not the complete home directory or a second Level 0 source.
+- The bilingual learner reference is `docs/documentation-governance.md`.
+
+**Rationale**: Documentation becomes unreliable when its maintenance is left
+to memory or isolated agent instructions. One explicit decision across policy,
+workflow, review, and evidence keeps documentation aligned with repository
+reality without demanding unnecessary text changes.
+
+### Barrierefreiheit, Sprache und Zugänglichkeit / a11y-governance
+
+**Bilingual delivery (DE first, EN after)**
+
+- Shared guidance and learner-facing documentation use the order
+  `German first, English second`.
+- All user-facing headings MUST follow the bilingual format `DE / EN`.
+  Tool names and proper nouns are language-neutral exceptions.
+- For large normative documents, a synchronised `*.EN.md` companion file
+  is acceptable instead of inline bilingual text — both versions must
+  stay in sync in the same change.
+- Maintain full orthographic correctness for German: keep all umlauts
+  (ä, ö, ü, Ä, Ö, Ü) and `ß`. Never substitute ASCII fallbacks
+  (`fur` for `für`, `nao` for `não`, `loeschen` for `löschen`).
+
+**Readability target (CEFR-B2)**
+
+- Aim for `CEFR Level B2` readability in user-facing prose: short
+  sentences, common vocabulary first, avoid unnecessary jargon.
+- Define every domain-specific term on first use.
+- Add a short CEFR-B2 explanation in German first and English second
+  below every ASCII diagram, table that needs interpretation, or graphic
+  that conveys meaning.
+- Each project MUST declare the audience and assumed prior knowledge for
+  learner-facing material. A project that targets first-time Spec Kit users
+  MUST define Spec Kit and workflow-specific terms at first use.
+- Dependency, status, decision, and next-action information MUST remain
+  understandable as ordered text. Diagrams may support that text, but cannot
+  be the only source of meaning.
+
+**Didactic inline-code comments**
+
+- New or changed non-trivial logic MUST be reviewed for didactic
+  inline-code-comment value when learning comprehension or maintainability
+  is affected.
+- Comments explain the `why`, trade-off, boundary condition, historical
+  deviation, or proof limit. They do not repeat the obvious `what` of the
+  code.
+- Normal comment intensity is 1 to 3 lines before a non-trivial block.
+  Avoid blanket comment flooding.
+- Didactic explanation blocks stay `German first, English second` and
+  CEFR-B2 oriented when they are learner-facing.
+
+**Code-block language tagging**
+
+- Every code block MUST carry a language tag (` ```bash `,
+  ` ```powershell `, ` ```text ` for ASCII art / dialogues / directory
+  trees).
+- Bare ` ``` ` without a language tag violates `WCAG 4.1.1` (parsing) and
+  is not allowed.
+
+**Agent-file parity**
+
+- Shared accessibility guidance MUST stay aligned across the project's
+  declared agent guidance surfaces. Common examples include `AGENTS.md`,
+  `CLAUDE.md`, `GEMINI.md`, and `.github/copilot-instructions.md`.
+  Document any intentional deviation in the same change.
+
+
+### Übereinstimmende Agentenregeln / agent-parity-governance
+
+**Maintained agent surfaces**
+
+Each project MUST declare its maintained agent guidance surfaces in the
+local constitution or equivalent governance document. Common surfaces
+include:
+
+- `AGENTS.md`
+- `CLAUDE.md`
+- `GEMINI.md`
+- `.github/copilot-instructions.md`
+- `.cursorrules`
+- `.windsurfrules`
+- `JUNIE.md`
+- other project-specific instruction files
+
+This preset does not require any specific vendor or agent mix. Only
+surfaces declared by the project are mandatory for that project.
+
+**Mandatory rules**
+
+- Shared operational rules MUST NOT be updated in only one of the
+  maintained agent files.
+- Any intentional deviation between surfaces MUST be documented
+  explicitly in the same change that introduces it (where it deviates
+  and why).
+- Shared rules MUST also be propagated to:
+  - the relevant project templates under `.specify/templates/`
+  - `.specify/memory/constitution.md`
+- Runtime guidance text MUST name all maintained agent surfaces — never
+  list only one or two.
+
+**Spec-Kit model routing**
+
+Spec-Kit model routing guidance is part of shared agent guidance. It MUST
+stay agent-neutral and MUST NOT pin provider-specific model names in
+feature artifacts.
+
+- `spec.md`, `plan.md`, `tasks.md`, and individual feature specs MUST NOT
+  encode model names as requirements.
+- Each agent SHOULD map the routing guidance to its currently available
+  models.
+- Specification, clarification, planning, task generation, and analysis
+  SHOULD use the strongest available frontier reasoning/coding model.
+- Complete long-running implementation runs SHOULD use the strongest
+  available long-running agent model, unless maximum judgment quality is
+  more important than runtime stability.
+- Focused review and CI fixes SHOULD use a coding-optimized model.
+- Trivial cleanup, formatting, or low-risk mechanical edits MAY use a
+  fast small coding model.
+- Stable routing roles are `frontier-reasoning`,
+  `long-running-implementation`, `coding-review`, `fast-mechanical`, and
+  `script-only`. Installed presets MUST declare their command mapping in
+  `model-routing.json`; the strongest applicable wrapper role wins.
+- A non-parallel autonomous run MUST change models only at a validated phase
+  boundary through a new process and SHA-256-bound handoff.
+- Explicit local runner profiles MUST fail closed. Missing profile, model,
+  reasoning effort, or successful preflight MUST result in `Blocked` without automatic
+  fallback.
+
+**Atomic change discipline**
+
+A single pull request or commit that touches shared agent guidance MUST
+include all maintained surfaces. Splitting parity changes across multiple
+commits is allowed only if the splitting itself is part of an explicit
+migration plan recorded in the change.
+
+
+### Sichere Architektur / architecture-governance
+
+**Architectural security principles**
+
+AI-generated and human-written architecture MUST follow these principles
+together — secure code without secure architecture is not sufficient.
+
+- **Trust boundaries**: define explicit boundaries; validate and sanitise
+  every input crossing one.
+- **Defense in depth**: at least two independent security layers protect
+  every critical asset.
+- **Least privilege**: every component, service, and process operates with
+  the minimum permissions it needs.
+- **Fail-safe defaults**: deny by default, grant explicitly; error paths
+  fall back into a safe state.
+- **Attack surface reduction**: disable or remove unused endpoints,
+  services, and debug features before release.
+- **Separation of concerns**: implement authentication, authorisation,
+  logging, and input validation as cross-cutting concerns rather than
+  scattering them ad hoc.
+- **Secure configuration**: store secrets in platform-appropriate secret
+  stores (Azure Key Vault, AWS Secrets Manager, macOS Keychain, Windows
+  Credential Manager). Never in source code or in Git-tracked config.
+- **Supply-chain security**: dependencies from verified registries; commit
+  lock files; replace known-vulnerable dependencies before release.
+
+**Threat modeling and risk**
+
+- Threat modeling MUST use `STRIDE` (Spoofing, Tampering, Repudiation,
+  Information disclosure, Denial of service, Elevation of privilege) as
+  the base framework.
+- Threats MUST be mapped against the `CIA` triad (Confidentiality,
+  Integrity, Availability) impact.
+- For the highest-risk attack paths, reference relevant `CAPEC` patterns.
+- Each identified threat MUST have an explicit mitigation, an accepted-risk
+  rationale, or a deferral with a re-evaluation trigger.
+
+**Architecture documentation**
+
+- Architecturally significant decisions MUST be captured as
+  `Security Architecture Decision Records` (S-ADRs) — see `adr-template`.
+- Each project SHOULD maintain an `arc42` Section 8 security
+  cross-cutting concepts document — see `arc42-security-template`,
+  covering authentication, authorisation, encryption in transit and at
+  rest, input validation, error handling, logging, dependencies, and
+  deployment security.
+- Long-lived projects SHOULD record security quality attribute scenarios
+  using the `iSAQB CPSA-F` quality scenario method — see
+  `security-quality-scenarios-template`.
+
+**Zero Trust and SAMM**
+
+- `Zero Trust` (NIST SP 800-207) applicability MUST be evaluated explicitly
+  for distributed, service-based, cloud-near, or remotely managed systems.
+- Long-lived projects and workspaces SHOULD use `OWASP SAMM` to inform
+  improvement plans across Governance, Design, Implementation,
+  Verification, and Operations.
+
+**Cloud autonomy and digital sovereignty**
+
+- `BSI C3A` (Criteria enabling Cloud Computing Autonomy) applicability MUST
+  be evaluated explicitly when a project selects, operates, or materially
+  depends on cloud services, including SaaS, PaaS, IaaS, managed services,
+  container registries, artifact hosting, or provider-dependent deployments.
+- C3A is a guiding transparency framework for self-determined cloud use,
+  not a direct legal obligation by itself. Record the decision as
+  `Applicable`, `N/A`, or `Open` using
+  `cloud-autonomy-applicability-template`.
+- When applicable, architecture evidence MUST identify cloud-service
+  selection rationale, provider dependencies, available audit or assurance
+  evidence, autonomy and lock-in risks, exit or portability concerns, and
+  links to related S-ADRs, Zero Trust notes, or C5/C3A evidence.
+- Cloud use limited to generic development infrastructure (for example
+  GitHub/GitLab hosting without released or operated cloud runtime) MAY be
+  documented as `N/A` with a short toolchain rationale.
+
+
+### Plattformübergreifende Werkzeuge / cross-platform-governance
+
+**Mandate**
+
+Every script-shaped tool MUST work natively on macOS, Linux, and
+Windows. Bash-only or PowerShell-only tooling creates a second-class
+experience that silently excludes contributors and operators.
+
+**Required pairing**
+
+Each critical script MUST exist in two variants:
+
+- Bash 3.x+ as `*.sh` for macOS and Linux (target `bash` so that
+  default macOS Bash 3.2 still works unless a higher version is
+  documented)
+- PowerShell Core 7+ as `*.ps1` for Windows (and as a portable
+  alternative on macOS/Linux)
+
+Both variants MUST provide identical functionality and produce
+equivalent output.
+
+**Definition of done**
+
+A script is not complete until all of the following are in place — and
+all artefacts MUST be committed in the same change:
+
+1. Both variants exist and pass manual verification on at least one
+   target OS each.
+2. A corresponding Unix man-page is provided for the Bash variant
+   (default location `docs/man/<name>.1`).
+3. Complete bilingual (DE first, EN second) comment-based help is
+   provided for the PowerShell variant
+   (`<#  .SYNOPSIS … #>` block).
+4. The PowerShell script is also exposed as a Cmdlet (Advanced
+   Function) using the `Verb-Noun` naming convention with an approved
+   PowerShell verb (e.g. `New-HBWorkspace`, not
+   `Create-HBWorkspace`).
+5. Help switches `-h` / `--help` (Bash) and `-Help` / `Get-Help`
+   (PowerShell) point to the man-page or internal help.
+
+**Implementation discipline**
+
+- Bash scripts SHOULD use `set -euo pipefail` (or document a
+  justification).
+- Bash scripts MUST quote all variable expansions (`"$var"`,
+  `"${arr[@]}"`) and avoid `eval` on untrusted input.
+- Bash scripts MUST NOT depend on Bash 4+ features unless the project
+  documents Bash 4 as a hard requirement (default macOS Bash is 3.2).
+- PowerShell scripts MUST set `Set-StrictMode -Version Latest`.
+- PowerShell subprocess calls SHOULD use `-NoProfile` to avoid loading
+  user profiles that interfere with non-interactive runs.
+- File paths SHOULD use forward slashes where possible; PowerShell
+  scripts MUST handle the empty-string `$env:HOME` on Windows
+  explicitly (use `if ($env:HOME) { $env:HOME } else { $env:USERPROFILE }`).
+- Both variants MUST behave identically in dry-run mode (`--dry-run`
+  for Bash, `-WhatIf` for PowerShell).
+
+
+### Architekturentscheidungen / isaqb-architecture-governance
+
+**Mandate**
+
+Software architecture MUST be treated as an explicit design artefact when
+changes affect structure, interfaces, quality attributes, runtime
+behavior, deployment, or long-term maintainability. Implementation work
+without visible architecture reasoning creates hidden coupling and
+unreviewed technical debt.
+
+**General Architecture Principles**
+
+- Architecture work SHOULD follow iSAQB/CPSA-F method discipline and use
+  lightweight arc42-compatible documentation where useful.
+- Architecturally significant decisions MUST be documented as ADRs.
+- Quality attributes MUST be expressed as concrete scenarios, not only as
+  generic terms such as "fast", "maintainable", or "scalable".
+- System context, building blocks, runtime behavior, and deployment
+  constraints MUST be documented when they materially affect the design.
+- Architecture risks and technical debt MUST be recorded with owner,
+  impact, mitigation, and review trigger.
+- Architecture documentation MUST stay proportional: enough to support
+  review, maintenance, onboarding, and later change decisions.
+
+
+### Sichere Entwicklung / security-governance
+
+**Secure code generation**
+
+- AI-generated and human-written code MUST follow the secure-coding best
+  practices of the target language and framework.
+- AI-generated code MUST avoid known vulnerability classes from the OWASP
+  Top 10 and the language-specific subset of `CWE Top 25` relevant to the
+  project runtime.
+- Apply language-specific secure-coding standards (see
+  `secure-coding-language-rules-template`):
+  - C / C89: bounds checking, no `gets()`, no unchecked `sprintf()`/`strcpy()`,
+    integer overflow guards, CERT C.
+  - C# / .NET: parameterised queries, output encoding, anti-forgery tokens,
+    policy-based authorisation, secure deserialisation, Microsoft Secure
+    Coding Guidelines.
+  - Rust: isolate `unsafe`, avoid panic paths from untrusted input, validate
+    deserialised data, use reviewed crypto and dependency-audit tooling.
+  - Go: set HTTP timeouts, propagate `context`, prevent SSRF, use
+    `crypto/rand`, and run `govulncheck` or equivalent.
+  - Swift: avoid force unwraps on untrusted data, validate decoded input, use
+    Keychain/CryptoKit/platform TLS defaults, and constrain file URLs.
+  - Java / Kotlin: validate DTOs, parameterise persistence access, restrict
+    deserialisation, enforce framework auth/CSRF/CORS/session settings.
+  - Python: validate boundary input, avoid unsafe deserialisation and dynamic
+    execution, constrain subprocess/file access, run dependency auditing.
+  - TypeScript / JavaScript: validate runtime input, prevent XSS/prototype
+    pollution/SSRF, avoid dynamic code execution, audit lock files.
+  - SQL: parameterised statements only, least-privilege accounts, no dynamic
+    SQL from untrusted input.
+  - Bash: quoted variables, no `eval` on untrusted input, `--` end-of-options.
+  - PowerShell: `Set-StrictMode -Version Latest`, validated parameters, no
+    `Invoke-Expression` on untrusted input.
+- Cryptographic choices MUST use current algorithms (AES-256, RSA ≥ 3072,
+  SHA-256+, Ed25519). Deprecated algorithms (MD5, SHA-1 for signatures, DES,
+  RC4) require an explicit risk acknowledgement.
+- Error handling MUST NOT expose internal state, stack traces, or connection
+  strings to end users.
+- Dependencies added by AI-generated code MUST be from actively maintained
+  sources with no known critical CVEs at the time of addition.
+
+**Standards applicability**
+
+- Determine which of `NIST SSDF` (SP 800-218), `CWE Top 25`, `OWASP ASVS`,
+  `SBOM`, `AI-SBOM`, `VEX`, `SLSA`, `OWASP Cheat Sheet Series`, `OWASP Proactive
+  Controls`, and `OpenSSF Scorecard` apply to this project.
+- `NIST SSDF` and `CWE Top 25` are never `N/A` for production-bound work.
+- Web, API, HTTP, and authentication-bearing services MUST select an
+  `OWASP ASVS` verification level (1, 2, or 3) and record it.
+- Any `N/A` classification MUST be documented with a short justification.
+  Silent omission is not allowed.
+
+**Mandatory security documentation**
+
+- Every project subject to this preset MUST maintain:
+  - a Security Checklist (`security-checklist-template`),
+  - a Dependency Audit (`dependency-audit-template`),
+  - and, where applicable, an MSL applicability record
+    (`msl-applicability-template`).
+- Web/API projects MUST additionally maintain an ASVS verification document
+  (`asvs-verification-template`).
+- Release-capable or distributable projects MUST maintain a Supply-Chain
+  Evidence document (`supply-chain-evidence-template`) covering SBOM, AI-SBOM
+  applicability where relevant, VEX, SLSA, and where applicable OpenSSF
+  Scorecard observations.
+- Default evidence location: `docs/security/`.
+
+**Supply-chain transparency**
+
+- Every release-capable or distributable project MUST generate a
+  machine-readable `SBOM` for each released artefact set, regardless of
+  whether the SBOM is published externally.
+- Projects that include AI models, AI services, training or embedding
+  datasets, inference infrastructure, or AI runtime components in a released
+  artefact or operated system MUST assess whether an `AI-SBOM` is applicable.
+  When applicable, the supply-chain evidence MUST cover the seven G7/BSI
+  AI-SBOM clusters: metadata, system-level properties, models, datasets,
+  infrastructure, security properties, and key performance indicators.
+- AI tools used only for development assistance do not by themselves require a
+  product `AI-SBOM`; record `AI-SBOM` as `N/A` with a short toolchain rationale
+  when supply-chain evidence is maintained.
+- Where shipped or evaluated components have known vulnerabilities, the
+  project MUST record a `VEX`-style status statement (affected, not affected,
+  mitigated, under investigation).
+- CI/CD-built or published artefacts SHOULD target `SLSA` controls (at least
+  L1 where feasible, aiming for L2+ over time).
+- Public OSS repositories and high-impact external dependencies SHOULD
+  consider `OpenSSF Scorecard` findings.
+- Dependency tracking SHOULD prefer automated tooling (Renovatebot/Dependabot
+  for update PRs, Dependency Track for continuous SBOM/CVE monitoring) over
+  manual static documentation.
+
+**EU Cyber Resilience Act (CRA) awareness**
+
+- Every project MUST assess whether its software qualifies as a "product with
+  digital elements" under the EU Cyber Resilience Act (Regulation (EU)
+  2024/2847).
+- CRA-scoped projects MUST record:
+  - the applicability decision and conformity assessment approach
+    (normal products, Annex III class I/II and Annex IV require distinct
+    routes under Article 32; class I is not always third-party assessment),
+  - SBOM availability per released version,
+  - a documented vulnerability disclosure and handling process with the
+    24-hour reporting expectation for actively exploited vulnerabilities,
+  - alignment with secure-by-design and secure-by-default principles.
+- All projects SHOULD align practices with CRA principles regardless of
+  formal scope, because the CRA reflects emerging baseline expectations.
+- Projects with AI runtime components SHOULD record whether the EU AI Act,
+  CRA, or sector-specific rules create additional transparency, supply-chain,
+  or security obligations. The G7/BSI AI-SBOM minimum elements do not create
+  direct legal obligations by themselves, but SHOULD be used as target
+  architecture for systems that ship or operate AI components.
+- The CRA applicability decision MUST be recorded in `docs/security/`
+  (default: `cra-applicability-template`) or equivalent governance
+  documentation, including for `N/A` decisions.
+
+
 ## Governance
 
 This constitution supersedes all other practices documented in `AGENTS.md`,
@@ -1029,7 +1518,7 @@ workspace family consists of:
 
 | Preset | Version | Priority | Scope |
 |---|---:|---:|---|
-| `constitution-governance` | `v0.1.5` | `5` | constitution creation, review and updates with trusted parent provenance |
+| `constitution-governance` | `v0.1.6` | `5` | constitution creation, review and updates with trusted parent provenance |
 | `security-governance` | `v0.7.5` | `10` | secure development, MSL, language-specific secure coding, SSDF, ASVS, SBOM/VEX/SLSA, AI-SBOM, CRA/regulatory applicability |
 | `secure-development-assurance-governance` | `v0.1.11` | `15` | source-bound security evidence and review gates |
 | `architecture-governance` | `v0.6.6` | `20` | secure architecture, STRIDE/CAPEC, Zero Trust, SAMM, S-ADR, BSI C3A cloud autonomy, BSI C5 cloud assurance |
@@ -1213,12 +1702,12 @@ dependency graph and operator exceptions before creating any worktree.
 `.github/copilot-instructions.md` for per-agent operational guidance. This
 constitution is the authoritative policy layer above all agent-specific files.
 
-**Version**: 1.20.0 | **Ratified**: 2026-03-31 | **Last Amended**: 2026-12-18
+**Version**: 1.21.0 | **Ratified**: 2026-03-31 | **Last Amended**: 2026-12-24
 
 ## Level-2 Project Environment Addendum / Level-2-Projektumgebung
 
 - Projekt / Project: TuiVision .NET terminal UI framework and Turbo Vision port.
-- Laufzeit und Sprache / Runtime and language: .NET 10 / C#, framework libraries under src/, managed console driver, compatibility layers, controls, serialization, and examples.
+- Laufzeit und Sprache / Runtime and language: .NET 11 / C# 15, framework libraries under src/, C# host adapters with encapsulated native OS calls, compatibility, controls, serialization, and examples.
 - Build und Tests / Build and tests: dotnet restore/build/test; MSTest suites; coverlet coverage gates for core assemblies; dotnet format where configured.
 - Doku und A11Y / Docs and A11Y: DocFX regeneration requires Playwright + axe and lynx-oriented A11Y smoke review for generated documentation.
 - Statistik / Statistics: manual conservative baseline 80 lines/workday; C#/.NET Thorsten-Solo baseline 125 lines/workday unless all agent files document a justified deviation.
@@ -1265,3 +1754,37 @@ checks. Add final merge/sync proof in chat and existing closeout evidence, witho
 commits solely for self-referential counts or IDs. Preserve local rules/templates
 across Spec Kit updates.*
 <!-- END spec-kit-diagrams-completion -->
+
+<!-- tvision-alignment:begin -->
+## Tvision-Angleichung / Tvision alignment
+
+DE: Das TuiVision-Konformitätsprofil unter `requirements/tvision-conformance-profile.json`
+überführt ausgewählte Bedien-, Komponenten- und API-Verträge des freigegebenen
+tvision-Pins in neue TuiVision-Produktanforderungen. C#-Anpassungen und gezielte
+API-/Formatbrüche benötigen Begründung und Migrationshinweise. macOS ist primär;
+natives Windows und WSL2/Ubuntu sind sekundäre Kompatibilitätsumgebungen.
+Gezielte OS-Aufrufe werden in C#-Plattformadaptern gekapselt; keine native
+tvision-Pflichtbibliothek. Der tvdemo-Kern wird vor der breiten Angleichung
+abgenommen. Die neue Reihe hat Vorrang, der Evidence-Folgeauftrag bleibt offen.
+
+EN: The TuiVision conformance profile imports selected interaction, component,
+and API contracts from the approved tvision pin as new TuiVision requirements.
+Justify C# adaptations and targeted API/format breaks and document migration.
+macOS is primary; native Windows and WSL2/Ubuntu provide secondary compatibility.
+Encapsulate targeted OS calls in C# platform adapters without a required native
+tvision library. Accept the tvdemo core before broad alignment. The new series
+takes priority while the evidence follow-up remains open.
+
+DE: Historische Serien, Receipts und Nachweise bleiben unverändert. Jede neue
+Etappe prüft relevante offene Findings und verwendet TuiVision.sln, die fünf
+70-Prozent-Coverage-Gates sowie die anwendbare WCAG-2.2-AA-/DocFX-A11Y-Prüfbasis.
+Keine Aktivierung, Implementierung, Statistikmessung oder Remote-Aktion wird
+allein durch diese Guidance autorisiert.
+
+EN: Preserve historical series, receipts, and evidence. Each new stage checks
+relevant open findings and uses TuiVision.sln, five 70-percent coverage gates,
+and applicable WCAG 2.2 AA/DocFX checks. Guidance alone grants no activation,
+implementation, statistics measurement, or remote authority.
+<!-- tvision-alignment:end -->
+
+<!-- constitution-governance: eyJhZGRlbmRhIjpbeyJmaWxlIjoidGVtcGxhdGVzL2NvbnN0aXR1dGlvbi1hZGRlbmR1bS5tZCIsIm1hbmlmZXN0U2hhMjU2IjoiNmQ5NWUzYTBhNzkzMjIyNjAzMDQwM2QyM2M1YTFlNjFmMjg2NGRjNjZiZjQyZDAzM2E0YTg5MDc1OTRlN2QyZSIsInByZXNldElkIjoiYTExeS1nb3Zlcm5hbmNlIiwic2hhMjU2IjoiNjg1YThkN2NhMzVlNDY1Y2M2YjcxNGNlNDE2NzE2N2ViODI1NGRhYzg4MWU5YTA0OTlkZDM0ZGM5OTEzMTk3NiJ9LHsiZmlsZSI6InRlbXBsYXRlcy9jb25zdGl0dXRpb24tYWRkZW5kdW0ubWQiLCJtYW5pZmVzdFNoYTI1NiI6IjBlOGNhMGEyNGM2MDhkN2IxMTMxZTRlZDVlOGQ3OGU4MDliODJkY2E1YzA5MzliYTBhNTczMGYwMzM4NjRiZGUiLCJwcmVzZXRJZCI6ImFnZW50LXBhcml0eS1nb3Zlcm5hbmNlIiwic2hhMjU2IjoiYjRiMDM3MTRjYWUzZTVmMWIzNzI2YzhlNDA2NmY4NjRmYjhjMGM1MGFmZTcyNTdiZDM3OWRjM2IwZTgyMTBlMSJ9LHsiZmlsZSI6InRlbXBsYXRlcy9jb25zdGl0dXRpb24tYWRkZW5kdW0ubWQiLCJtYW5pZmVzdFNoYTI1NiI6IjViMTM2YWVhZjA4MjYxODU4MjkzOTRmODI5Nzc1MTcwMmI5MDE2NzM0NDNkM2Y5YzY3Y2RkMjQ2NDNlOTNjNjMiLCJwcmVzZXRJZCI6ImFyY2hpdGVjdHVyZS1nb3Zlcm5hbmNlIiwic2hhMjU2IjoiYzllYmJhNzZiMmNjZTE2YmVkZDlkODc1OGNhMmEzOGVkOGEyYzllZDlmNDUyODViNjI4ZWM3Njk3YTk2OTcyZCJ9LHsiZmlsZSI6InRlbXBsYXRlcy9jb25zdGl0dXRpb24tYWRkZW5kdW0ubWQiLCJtYW5pZmVzdFNoYTI1NiI6ImE0OWRhMDQyNWYwOTdhMGQ2Y2VlMTkyYWRkNjM2ZjYwZjgxM2NmZGY1NDFjODJjNjg4ZTU4NTY0YTBjN2U0MTgiLCJwcmVzZXRJZCI6ImF1dG9ub21vdXMtcnVuLWdvdmVybmFuY2UiLCJzaGEyNTYiOiJhYWQwYWMxNzQ3ZmJjN2Q4YWFkZGFhODIyN2U0NTNhMTIwZTQ1YWVkOTEzNDQwMTY0NDA5YjQyNzAxZGM2YWRkIn0seyJmaWxlIjoidGVtcGxhdGVzL2NvbnN0aXR1dGlvbi1hZGRlbmR1bS5tZCIsIm1hbmlmZXN0U2hhMjU2IjoiMGQyZmZlODA1MjI5YmZhMmM0M2VlZmIyMDUzMWM5ZGExOWI5Nzg4NDIxOTVlMTJhOWUyYzY0NWUxMDZiZThlMSIsInByZXNldElkIjoiY3Jvc3MtcGxhdGZvcm0tZ292ZXJuYW5jZSIsInNoYTI1NiI6IjQwM2M0OTQyNzExYmFmZjUzMjE2MTcyMjU4NzBmYjhjYzUzZjZjOGYxM2Y4ZjU1NTQzODI1NTZhOTZkYmMwOTQifSx7ImZpbGUiOiJ0ZW1wbGF0ZXMvY29uc3RpdHV0aW9uLWFkZGVuZHVtLm1kIiwibWFuaWZlc3RTaGEyNTYiOiJhYTQxOTJmMjllYzkwZGY5YzI4OTgzNmU1NDUxNWNkNzc2MDk0ZWVlMmM3NGY3MGMyMWRkNjBmYTQ4MjhiOWYxIiwicHJlc2V0SWQiOiJpc2FxYi1hcmNoaXRlY3R1cmUtZ292ZXJuYW5jZSIsInNoYTI1NiI6ImQ4MjY5N2Y4MTRjNmE5MTc0ODVhMDhiN2MyODVjYjA5N2IwMjQzZWI1ZGNkYmQ3MTY5ZjhkZDI4Mzc2MzllZGYifSx7ImZpbGUiOiJ0ZW1wbGF0ZXMvY29uc3RpdHV0aW9uLWFkZGVuZHVtLm1kIiwibWFuaWZlc3RTaGEyNTYiOiIxNDYwMzlhZDgxMTNiOGQzNDhhY2I0MTk3ZWFkMzgzNDE5ZmQ4ZjJiNGRiMzEwY2NkYzhlYTNlYWI0OTE3MzYyIiwicHJlc2V0SWQiOiJwcm9qZWN0LXN0YXRpc3RpY3MtZ292ZXJuYW5jZSIsInNoYTI1NiI6IjUzZTk1NGQ1ZWVhYWUzMDFmNWM4YmIxMGY0MzY0NmNjNzI2MjUyNGY4NzBmOTMxODVmNjllZjg2YmI4YWQ2ZGYifSx7ImZpbGUiOiJ0ZW1wbGF0ZXMvY29uc3RpdHV0aW9uLWFkZGVuZHVtLm1kIiwibWFuaWZlc3RTaGEyNTYiOiJlYmExZTQ4NTM5ZmYzY2JlMWQwNzEwYmQ3ZGIxZmRiMTdkMjljMThjZTYzZTc3ZWRiMGMyNmQ1NTZlYTVlMmFhIiwicHJlc2V0SWQiOiJzZWN1cml0eS1nb3Zlcm5hbmNlIiwic2hhMjU2IjoiOWY3ZTlmMzZkZGI0MzZlOGQzMWY5ZTdkMzAyYTA5MzJlMjFiZWVjNDkwNGI4MmEyZjViNDY5M2ZjN2Y2OTg3MiJ9XSwiY29udGV4dFNoYTI1NiI6IjEyOTAyODc5ZjZiYzFjYWFkYTMzMTY0NTgxNzFjOGJkNGE4NWUxNTUyYTFiYmQ0ODhmMjI0NTJkNDhjN2JiYmQiLCJsZXZlbCI6MiwicGFyZW50Ijp7ImNvbW1pdCI6ImVhNzZhMDhhYmJjNDk4MTJmMWE4MGU3MDQzOTYxMDkwNmRkNmNiMDciLCJzaGEyNTYiOiJjN2Q0ZGMzNWJkY2M2NWMzNTM4NzU3MzNkY2M2NmJjZmJlNzBkNDY2YWIxYjc0MGY5YjE1NjEwNGU2ZDIyYzQzIn0sInByb2plY3ROYW1lIjoiVHVpVmlzaW9uIiwicmVnaXN0cmF0aW9uIjp7ImNhbm9uaWNhbExldmVsMFJvb3QiOiIvVXNlcnMvdGhvcnN0ZW5oaW5kZXJtYW5uL2hvbWUtYmFzZWxpbmUtc291cmNlIiwiY2Fub25pY2FsUmVwb3NpdG9yeSI6Ii9Vc2Vycy90aG9yc3RlbmhpbmRlcm1hbm4vUmlkZXJQcm9qZWN0cy9UdWlWaXNpb24iLCJsZXZlbDBJZGVudGl0eSI6WzE2Nzc3MjMyLDE0NjE1NDhdLCJwYXJlbnRJZGVudGl0eSI6WzE2Nzc3MjMyLDEyOTM5OTNdLCJwYXJlbnRSb3dTaGEyNTYiOiIzM2NmODNhOTJiOTdlZTgwY2UwNjZhMzUyMGZjMjE3NTQ3ODNkODU5NzYyZjg4Njg5MjRjY2I5MDYxMjA4ZDBhIiwicmVnaXN0ZXJlZFJvd1NoYTI1NiI6IjE4OGUxN2ZlODk0YjdiMjI2NWJmYjEyZTRmZmM0M2YwMTg2MzlkYTYxZjVlODFiOGZlZGIwNWQwN2ZkN2ExYTkiLCJyZWdpc3RyeUNvbW1pdCI6IjhmOWRlNjI4ZTJjOWE5N2Q4N2U1NWU3YzAwNjcyOGYwY2FhZjZjNjgiLCJyZWdpc3RyeVBhdGgiOiIvVXNlcnMvdGhvcnN0ZW5oaW5kZXJtYW5uL2hvbWUtYmFzZWxpbmUtc291cmNlL3NjcmlwdHMvY29uZmlnL2FnZW50aWMtd29ya3NwYWNlLWZsZWV0Lmpzb24iLCJyZWdpc3RyeVNoYTI1NiI6IjcxNzRjMWM5ODNjZWU1NGJmMGQ3OWRiOTgyZTU3OWNlM2YwMWRiYTc3NGI4YmMxYmJlMmMxYWVmZjM3MmNiNGYiLCJyZXBvc2l0b3J5SWQiOiJ0dWktdmlzaW9uIiwidmFsaWRhdGVkT3JpZ2luIjoiaHR0cHM6Ly9naXRodWIuY29tL2hpbmRlcm1hdGgvVHVpVmlzaW9uLmdpdCIsInZhbGlkYXRlZFBhcmVudE9yaWdpbiI6Imh0dHBzOi8vZ2l0aHViLmNvbS9oaW5kZXJtYXRoL3JpZGVyLWJhc2VsaW5lLmdpdCIsInZhbGlkYXRlZFVwc3RyZWFtIjpudWxsLCJ3b3Jrc3BhY2VJZGVudGl0eSI6WzE2Nzc3MjMyLDc5MTcyN10sIndvcmtzcGFjZVJvb3QiOiIvVXNlcnMvdGhvcnN0ZW5oaW5kZXJtYW5uIn0sInJlcG9zaXRvcnlNb2RlIjoiTWFuYWdlZEhpZXJhcmNoeSIsInNjaGVtYVZlcnNpb24iOiIxLjAifQ -->

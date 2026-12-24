@@ -1,0 +1,220 @@
+{
+  "schemaVersion": "1.0",
+  "documentType": "DraftPackageValidation",
+  "status": "DraftChecksPassedWithActivationPrerequisites",
+  "baselineCommit": "35455b3ef7999d03fa50794a08eda526f2df489f",
+  "checks": [
+    {
+      "check": "series-bash",
+      "exitCode": 0,
+      "output": "PASS: IntakeSeries artifact is valid (specs/intake-authoring-operations/0dc67322-b03f-406b-8234-4ac8a6fd6f32/series-proposal.json)"
+    },
+    {
+      "check": "operation-bash",
+      "exitCode": 0,
+      "output": "PASS: IntakeOperation artifact is valid (specs/intake-authoring-operations/0dc67322-b03f-406b-8234-4ac8a6fd6f32/operation.json)"
+    },
+    {
+      "check": "source-policy-bash",
+      "exitCode": 0,
+      "output": "{\"status\": \"Pass\", \"policyId\": \"tuivision-source-reference-v2\", \"surfaces\": 13}"
+    },
+    {
+      "check": "negative-source-bash",
+      "exitCode": 0,
+      "output": "PASS: 16 controlled negative source-policy fixtures"
+    },
+    {
+      "check": "series-powershell",
+      "exitCode": 0,
+      "output": "PASS: IntakeSeries artifact is valid (specs/intake-authoring-operations/0dc67322-b03f-406b-8234-4ac8a6fd6f32/series-proposal.json)"
+    },
+    {
+      "check": "operation-powershell",
+      "exitCode": 0,
+      "output": "PASS: IntakeOperation artifact is valid (specs/intake-authoring-operations/0dc67322-b03f-406b-8234-4ac8a6fd6f32/operation.json)"
+    },
+    {
+      "check": "source-policy-powershell",
+      "exitCode": 0,
+      "output": "{\"status\": \"Pass\", \"policyId\": \"tuivision-source-reference-v2\", \"surfaces\": 13}"
+    },
+    {
+      "check": "negative-source-powershell",
+      "exitCode": 0,
+      "output": "PASS: 16 controlled negative source-policy fixtures"
+    },
+    {
+      "check": "governance-patch",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "check": "structure",
+      "exitCode": 0,
+      "output": "{\"status\": \"Pass\", \"assertions\": 234, \"drafts\": 8, \"requirements\": 64, \"acceptanceCriteria\": 42, \"profileNegativeControls\": 10, \"baselineUnchanged\": true}"
+    },
+    {
+      "check": "negative-binding-tvision-conformance-profile.json",
+      "exitCode": 2,
+      "expectedExitCode": 2,
+      "output": "SRP011: inventory, source or host evidence binding drifted",
+      "result": "ExpectedRejection"
+    },
+    {
+      "check": "negative-binding-tvision-conformance-inventory.json",
+      "exitCode": 2,
+      "expectedExitCode": 2,
+      "output": "SRP011: inventory, source or host evidence binding drifted",
+      "result": "ExpectedRejection"
+    }
+  ],
+  "structuralChecks": {
+    "status": "Pass",
+    "assertions": 234,
+    "draftCount": 8,
+    "atomicRequirements": 64,
+    "acceptanceCriteria": 42,
+    "profileNegativeControls": 10,
+    "covered": [
+      "Blocked execution prompts",
+      "Unique FR/AC IDs",
+      "Bilingual section structure",
+      "Mermaid source and text alternatives",
+      "Relative draft links",
+      "48 legacy contract mappings",
+      "75 unique reference headers",
+      "149 current C# file mappings",
+      "8-stage acyclic dependency graph",
+      "Five identical marked agent blocks",
+      "Identical constitution candidates",
+      "Candidate and baseline hashes",
+      "Active target files unchanged"
+    ]
+  },
+  "baselineIssues": [
+    {
+      "check": "Current source-reference policy",
+      "result": "FailedPreExistingBaseline",
+      "issues": [
+        "Missing source-reference-policy marker pair in .github/agents/copilot-instructions.md",
+        "Missing source-reference-policy marker pair in .specify/templates/spec-template.md",
+        "Missing source-reference-policy marker pair in .specify/templates/plan-template.md",
+        "Missing source-reference-policy marker pair in .specify/templates/tasks-template.md"
+      ],
+      "candidateCorrection": "All four marker pairs supplied in governance candidates, not applied."
+    }
+  ],
+  "activationPrerequisites": [
+    "Approve the exact installed AdoptLegacy preview and 1.21.0 candidate, then recheck, apply and verify both copies.",
+    "Rebind draft links, produce final receipts and obtain approval of the exact series proposal.",
+    "Run hash-bound series intake review before future feature creation."
+  ],
+  "notPerformed": [
+    "Coverage and NuGet vulnerability audit",
+    "DocFX generation and web accessibility smoke",
+    "Runtime and real-host platform acceptance",
+    "Screenreader/Braille acceptance",
+    "Formal intake review",
+    "Framework implementation",
+    "Active publication or constitution apply",
+    "Statistics update",
+    "TuiVision commit/push/merge"
+  ],
+  "proofBoundary": "Draft metadata/source-policy checks ran on macOS and isolated candidate copies. They are not native Windows/WSL runtime evidence or acceptance of the future framework.",
+  "sourceChecks": {
+    "terminalGuiTreePaths": 20,
+    "tvisionHeaderBlobs": 75,
+    "changedHeaders": 19,
+    "upstreamCommits": 30,
+    "changedFiles": 65,
+    "pilotSources": 7,
+    "historicalHashes": 50,
+    "changedHistoricalPaths": 14,
+    "policyNegativeCases": 16,
+    "additionalBindingRejections": 2,
+    "sourceReview": {
+      "path": "reference-review.md",
+      "tvisionCommit": "af3a4295a88502aef39fc7e2b238c7d078d34688",
+      "terminalGuiCommit": "5cc059119ba9d2c8d8d8db3bb2f7980d7cea6118",
+      "previousProposalSha256": "334bf90a29adcc111bdcdc2784bfe8eb72f6ecd356e47a66b04842f71724372c",
+      "inventorySha256": "1b19dfe4a86769980e0fc238206d0aede5bf9e4e767bbb54ae82301d7090b27f",
+      "reviewSha256": "a314b69063c345fba02f9f05cf110cb92495c30f242e552ce6c2fbd4643793eb"
+    },
+    "proposalSha256": "c0518b8f34c54bf44fac23748cd1bb94c223143f61ed2b5ceaf2f928d4f9fff2"
+  },
+  "governancePreflight": {
+    "activeAlignment": {
+      "result": "Pass",
+      "entryPoints": [
+        "Bash",
+        "PowerShell"
+      ],
+      "historicalStatements": 167,
+      "workflowReceiptParity": "LocalPass",
+      "host": "macOS"
+    },
+    "priorityIntegration": {
+      "result": "Pass",
+      "scope": "IsolatedSyntheticLifecycle",
+      "test": "scripts/tests/requirements-intake-series-tests.mjs",
+      "projectSchemaVersion": "2.1",
+      "portableSchemaVersion": "2.0",
+      "legacyPositive": 5,
+      "legacyNegative": 24,
+      "historicalReceiptParity": 10,
+      "priorityNegative": 19,
+      "eligibleAfterFirstFive": "TVR07 allowed before TVR06",
+      "afterCompletion": "Review existing follow-up"
+    },
+    "installedConstitutionPreview": "Pass",
+    "candidateContent": "constitution-content-check.json",
+    "presetTests": {
+      "result": "PassWithPlatformSkips",
+      "passed": 49,
+      "windowsOnlySkipped": 4,
+      "failed": 0,
+      "installedRoutingProfileTest": "Pass"
+    },
+    "solution": {
+      "solution": "TuiVision.sln",
+      "configuration": "Release",
+      "environment": "isolated local clone with Git history",
+      "nugetAudit": false,
+      "buildWarnings": 0,
+      "passed": 1074,
+      "failed": 0,
+      "skipped": 0
+    },
+    "toolSha256": {
+      ".github/workflows/requirements-intake-governance.yml": "44504dcab8f26293b7d02ba6bf003a5f528f12659b5d6b38e6bfa0849031f522",
+      "scripts/reconcile-requirements-intakes.mjs": "da547f2e08594419a9bb1cbf6bd390fec253f509628d58c28a22a9743d4481c3",
+      "scripts/render-requirements-intake-governance.mjs": "aefcaac3a3a5f4712dd228b98723d200dfe5c2d89729c3e352b85f25208ad891",
+      "scripts/requirements-intake-series.mjs": "fe40e1e988f9fc1a84323803ba370cee307db45a688ab93f933e55fae4e07335",
+      "scripts/tests/requirements-intake-series-tests.mjs": "072837d1241a095a5693917eb69d06c01fa264b27c3a92b464fdb8246ccf69c6",
+      "scripts/validate-requirements-intake-alignment.mjs": "177f55fbf1ca233b7ebeacaf2ca85ef9718aaa086fbc2ce6633eec0a90b88424",
+      "scripts/validate-requirements-intake-alignment.ps1": "e92efa6d730294e6249ebed016a33619d67c625bd70ff988b08e9c27d7377877",
+      "scripts/validate-requirements-intake-alignment.sh": "69449d04de9670a45d66e08de41536c1706c524a4b632464c60b6f43742cb903"
+    },
+    "previewEvidence": "constitution-adoption-preview.json",
+    "approvalPending": true,
+    "release": {
+      "url": "https://github.com/hindermath/spec-kit-preset-constitution-governance/releases/tag/v0.1.6",
+      "tagObject": "dccf9e73c4eeba9fa385c07a44d9f324a41270f8",
+      "commit": "13f6f9709f9c79e1a24adb10755b2b8eae10b461",
+      "releaseRun": 51576017042,
+      "pullRequest": 16,
+      "assets": {
+        "constitution-governance-v0.1.6.spdx.json": "sha256:470e8fb614141b6947492ee62f4185cde2d914b10bfaa7f57032deb79638322d",
+        "constitution-governance-v0.1.6.zip": "sha256:164baf5235fc1cb432059af37c57907dea6f96d2705c39bfa34887a3489a07f3",
+        "SHA256SUMS": "sha256:57a5c1a812c035584f33243793f23f30be1cb67b8d1818a9cf924dbaea9078bd"
+      },
+      "attestation": "VerifiedWithGitHubCLI",
+      "allFilesMatchCommit": 28
+    },
+    "agentSurfaceParityTests": 9,
+    "verifiedPresets": 15,
+    "priority": 5,
+    "remoteChecks": "macOS, Windows, Ubuntu, CodeQL passed for PR 16. Main and release workflows passed."
+  }
+}

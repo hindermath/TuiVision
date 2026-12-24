@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "1.0",
+  "operation": "AdoptLegacy",
+  "result": "Pass",
+  "installedVersion": "0.1.6",
+  "issues": [],
+  "changedPaths": [],
+  "contextSha256": "12902879f6bc1caada3316458171c8bd4a85e1552a1bbd488f22452d48c7bbbd",
+  "rootSha256": "2e88572740c33f3f4df4c565c87f62a3f86f9b3459eec99d4c35eb9038221f95",
+  "memorySha256": "2e88572740c33f3f4df4c565c87f62a3f86f9b3459eec99d4c35eb9038221f95",
+  "parent": {
+    "commit": "ea76a08abbc49812f1a80e70439610906dd6cb07",
+    "sha256": "c7d4dc35bdcc65c353875733dcc66bcfbe70d466ab1b740f9b156104e6d22c43"
+  },
+  "registration": {
+    "parentRowSha256": "33cf83a92b97ee80ce066a3520fc21754783d859762f8868924ccb9061208d0a",
+    "registeredRowSha256": "188e17fe894b7b2265bfb12e4ffc43f018639da61f5e81b8fedb05d07fd7a1a9",
+    "registryCommit": "8f9de628e2c9a97d87e55e7c006728f0caaf6c68",
+    "registrySha256": "7174c1c983cee54bf0d79db982e579ce3f01dba774b8bc1bbe2c1aeff372cb4f",
+    "repositoryId": "tui-vision",
+    "validatedOrigin": "https://github.com/hindermath/TuiVision.git",
+    "validatedParentOrigin": "https://github.com/hindermath/rider-baseline.git"
+  },
+  "approvalSha256": "fb99b9dcab2f2f710e67be477d5bde4760a640c9dbbcc681b0e67e06fe8cc732",
+  "approved": false,
+  "applied": false,
+  "legacyCommit": "35455b3ef7999d03fa50794a08eda526f2df489f",
+  "documentType": "ConstitutionPreviewEvidence",
+  "submittedCandidateSha256": "a379878f4cd01983b806689eca0c2eea7922e2742cac33390f6b497b252570c2",
+  "exitCode": 0,
+  "details": "constitution-adoption-preview.json",
+  "historicalPreviewV015": {
+    "schemaVersion": "1.0",
+    "documentType": "ConstitutionPreviewEvidence",
+    "operation": "UpdatePreviewOnly",
+    "result": "NeedsClarification",
+    "exitCode": 1,
+    "issues": [
+      "constitution provenance missing or drifted"
+    ],
+    "changedPaths": [],
+    "rootSha256": "2e88572740c33f3f4df4c565c87f62a3f86f9b3459eec99d4c35eb9038221f95",
+    "memorySha256": "2e88572740c33f3f4df4c565c87f62a3f86f9b3459eec99d4c35eb9038221f95",
+    "contextSha256": "12902879f6bc1caada3316458171c8bd4a85e1552a1bbd488f22452d48c7bbbd",
+    "parent": {
+      "role": "RegisteredLevel1Parent",
+      "commit": "ea76a08abbc49812f1a80e70439610906dd6cb07",
+      "sha256": "c7d4dc35bdcc65c353875733dcc66bcfbe70d466ab1b740f9b156104e6d22c43"
+    },
+    "registration": {
+      "repositoryId": "tui-vision",
+      "registryCommit": "8f9de628e2c9a97d87e55e7c006728f0caaf6c68",
+      "registrySha256": "7174c1c983cee54bf0d79db982e579ce3f01dba774b8bc1bbe2c1aeff372cb4f",
+      "validatedOrigin": "https://github.com/hindermath/TuiVision.git",
+      "validatedParentOrigin": "https://github.com/hindermath/rider-baseline.git"
+    },
+    "candidateAssessment": "NotReachedBecauseCurrentPairProvenanceIsMissingOrDrifted",
+    "approvalSha256": "NotAvailable",
+    "proofBoundary": "The existing baseline blocks official preview; no marker invented and no apply attempted.",
+    "submittedCandidateSha256": "7af5e52d4b1fabcac533bb44bc9c1eea78e0607899ecfc99d7c26fc1de54d3f4"
+  }
+}

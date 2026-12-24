@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
-  "purpose": "Verified fourteen-preset baseline plus optional Constitution Governance v0.1.4 at priority 5; no Spec Kit execution or model call.",
-  "baselineCommit": "97e62b08117763db0bfd2041539f1cf18e71dc84",
+  "purpose": "Fifteen installed presets including Constitution Governance v0.1.6 at priority 5. Installation grants no permission to modify a constitution.",
+  "baselineCommit": "35455b3ef7999d03fa50794a08eda526f2df489f",
   "hashContract": "sha256-utf8-lf-bom-or-raw-v1",
-  "registrySha256": "90b21ab714cb8e5632fc7ab436bf571a56c397006a786e65c09e33baf9efa426",
+  "registrySha256": "1b2c0cdff71da7922c3ade0cc36cd06ca36618d908245c1fc8e1b638b109680b",
   "presets": [
     {
       "id": "constitution-governance",
-      "version": "0.1.5",
+      "version": "0.1.6",
       "priority": 5,
       "enabled": true,
-      "manifest_hash": "sha256:c87403197a45600e0e7528047841dab5b6c4f1757c44e8a53bf61bd2a3c5d23f",
+      "manifest_hash": "sha256:21f44eaff80c4131fa15b96223e257905937c71a5badc19f2731d0f88a7d67b4",
       "fileCount": 28,
-      "contentSha256": "7d4108e5aa4d69e6ee2c33d00b29cba468228a28015e050b0272a7cb3b64d64e"
+      "contentSha256": "a280fb192bc33a3b13e3ca05f5919700b0af1662cae034b4fe92a51e8d38fcfa"
     },
     {
       "id": "security-governance",

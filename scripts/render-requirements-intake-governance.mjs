@@ -4,6 +4,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
+import {projectSeries, projectOrder, projectIndex} from "./requirements-intake-series.mjs";
 
 const root = process.cwd();
 const argumentsList = process.argv.slice(2);
@@ -19,6 +20,7 @@ if (argumentsList.some((argument) => !["--check", "--write"].includes(argument))
   process.exit(2);
 }
 const write = argumentsList.includes("--write");
+const project = projectSeries(root);
 const seriesRoot = "requirements/intakes/series/tui-vision-delivery";
 const seriesId = "a73dda7c-163b-4530-97f2-fd9eea5e8986";
 const seriesReceiptId = "d452f695-2189-42c4-9021-b54c436b7f65";
@@ -561,9 +563,22 @@ const outputs = [
   [`${seriesRoot}/intake-review-report.md`, report],
 ];
 
+// DE: Nach dem Wechsel sind alle alten Nachweise ausschließlich Prüfeingaben.
+// EN: After switching series, all historical evidence becomes read-only input.
+const views = new Set(["Lastenheft_Abarbeitungsreihenfolge.md", "Pflichtenheft.md"]);
+if (project) {
+  orderDocuments[0][1] = projectOrder(project, orderDocuments[0][1]);
+  outputs.push(["Pflichtenheft.md", projectIndex(project, fs.readFileSync("Pflichtenheft.md","utf8"))]);
+  outputs.sort(([a],[b]) => Number(views.has(a)) - Number(views.has(b)));
+}
 for (const [relativePath, content] of outputs) {
   const fullPath = path.join(root, relativePath);
-  if (write) {
+  if (write && project && views.has(relativePath)) {
+    if (!fs.lstatSync(fullPath).isFile()) throw new Error("Expected regular root index");
+    const temporary = fullPath + "." + crypto.randomUUID();
+    fs.writeFileSync(temporary, content, {flag:"wx"});
+    fs.renameSync(temporary,fullPath);
+  } else if (write && !project) {
     fs.mkdirSync(path.dirname(fullPath), {recursive: true});
     fs.writeFileSync(fullPath, content);
   } else if (!fs.existsSync(fullPath) ||
@@ -573,4 +588,6 @@ for (const [relativePath, content] of outputs) {
   }
 }
 
-console.log(`requirements intake governance PASS (${members.length} series targets, ${manifest.dependencies.length} dependencies)`);
+console.log(project?.pending ? "requirements intake governance PASS (8 drafts, 0 executable series targets, 10 historical targets)" :
+  project ? "requirements intake governance PASS (8 priority targets, 10 historical targets)" :
+  `requirements intake governance PASS (${members.length} series targets, ${manifest.dependencies.length} dependencies)`);

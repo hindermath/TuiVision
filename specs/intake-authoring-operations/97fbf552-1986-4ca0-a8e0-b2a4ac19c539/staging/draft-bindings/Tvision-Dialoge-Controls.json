@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1.0",
+  "documentType": "IntakeDraftBinding",
+  "status": "DraftForApproval",
+  "intakeId": "0dc67322-b03f-406b-8234-100000000005",
+  "stage": 5,
+  "stagedPath": "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/staging/intakes/Lastenheft_Tvision-Dialoge-Controls.md",
+  "intendedTarget": "requirements/intakes/active/Lastenheft_Tvision-Dialoge-Controls.md",
+  "normalizedSha256": "7b234404257349462006ff818dffe71348c9dbab50b186903c6f3296a42a9cf0",
+  "sourceDecisions": "IAD001-IAD015",
+  "sourcePath": "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/approved-decisions.md",
+  "promptState": "Blocked",
+  "publicationApproved": false,
+  "proofBoundary": "Draft metadata; not an IntakeReceipt or active intake approval",
+  "previousDraft": {
+    "path": "specs/intake-authoring-operations/0dc67322-b03f-406b-8234-4ac8a6fd6f32/staging/intakes/Lastenheft_Tvision-Dialoge-Controls.md",
+    "normalizedSha256": "7a6a2283150fe06f2d62e4f759fa8b1dbeb63bd123b54180b4f7ef222233e9b3"
+  }
+}

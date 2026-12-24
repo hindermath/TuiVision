@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0",
+  "level": 2,
+  "repositoryMode": "ManagedHierarchy",
+  "projectName": "TuiVision",
+  "purpose": "tvision-aligned C# desktop terminal framework",
+  "audience": "Maintainers and first-year IT apprentices",
+  "ratified": "2026-03-31",
+  "parent": {
+    "path": "__PARENT_PATH__",
+    "sha256": "c7d4dc35bdcc65c353875733dcc66bcfbe70d466ab1b740f9b156104e6d22c43",
+    "commit": "ea76a08abbc49812f1a80e70439610906dd6cb07"
+  },
+  "projectFacts": {
+    "runtime": ".NET 11 / C# 15, SDK 11.0.101",
+    "build": "dotnet build TuiVision.sln --configuration Release",
+    "test": "dotnet test TuiVision.sln --configuration Release; five assembly coverage gates",
+    "documentationAndA11y": "German-first/English-second; DocFX plus Playwright/axe; WCAG 2.2 AA where applicable",
+    "security": "NIST SSDF, CWE Top 25; STRIDE/CAPEC; applicable supply-chain and interop evidence",
+    "agentSurfaces": "AGENTS.md, CLAUDE.md, GEMINI.md, .github/copilot-instructions.md, .github/agents/copilot-instructions.md"
+  }
+}

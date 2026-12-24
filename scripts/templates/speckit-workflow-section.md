@@ -31,7 +31,7 @@ Workspace-Familie ist:
 
 | Preset-ID | Name | Version | Priorität |
 |---|---|---:|---:|
-| `constitution-governance` | Constitution Governance | `v0.1.5` | `5` |
+| `constitution-governance` | Constitution Governance | `v0.1.6` | `5` |
 | `security-governance` | Security Governance | `v0.7.5` | `10` |
 | `secure-development-assurance-governance` | Secure Development Assurance Governance | `v0.1.11` | `15` |
 | `architecture-governance` | Architecture Governance | `v0.6.6` | `20` |
@@ -200,7 +200,7 @@ zero-write values. A partial proof is not a full regression pass.
 
 | Preset ID | Name | Version | Priority |
 |---|---|---:|---:|
-| `constitution-governance` | Constitution Governance | `v0.1.5` | `5` |
+| `constitution-governance` | Constitution Governance | `v0.1.6` | `5` |
 | `security-governance` | Security Governance | `v0.7.5` | `10` |
 | `secure-development-assurance-governance` | Secure Development Assurance Governance | `v0.1.11` | `15` |
 | `architecture-governance` | Architecture Governance | `v0.6.6` | `20` |

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0",
+  "documentType": "ModuleSelectionApproval",
+  "decisionId": "IAD016",
+  "version": "TVR-3",
+  "status": "Approved",
+  "approvedBy": "Projektverantwortlicher / Project owner",
+  "approvalDate": "2026-12-24",
+  "evidence": {
+    "type": "UserAnnotation",
+    "id": "a8bec2ec-a7bd-4188-ab19-dd0e9eec28a1",
+    "statement": "Ist von meiner Seite abgenommen."
+  },
+  "source": {
+    "path": "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/modules.md",
+    "normalizedSha256": "33dbd34a6c1bb44db8e71ddaed49aefd61f3123eac0257a88f102bd3b61c8429"
+  },
+  "scope": "ModuleSelectionOnly",
+  "seriesActivationApproved": false,
+  "implementationAuthorized": false,
+  "seriesId": "0dc67322-b03f-406b-8234-200000000001",
+  "presentation": {
+    "path": "requirements/intakes/series/tvision-realignment/modules.md",
+    "normalizedSha256": "02aa1ff6a840e72700ff473421092133c9bfef812b43cce399d325401dc225e9"
+  }
+}

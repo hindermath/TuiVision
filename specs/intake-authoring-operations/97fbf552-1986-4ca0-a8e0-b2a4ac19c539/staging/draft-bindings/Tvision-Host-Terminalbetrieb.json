@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1.0",
+  "documentType": "IntakeDraftBinding",
+  "status": "DraftForApproval",
+  "intakeId": "0dc67322-b03f-406b-8234-100000000002",
+  "stage": 2,
+  "stagedPath": "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/staging/intakes/Lastenheft_Tvision-Host-Terminalbetrieb.md",
+  "intendedTarget": "requirements/intakes/active/Lastenheft_Tvision-Host-Terminalbetrieb.md",
+  "normalizedSha256": "67b61414c555e9a87f87f0db4aac4a99c2a15802188288f2ce32f3a09ad02d6a",
+  "sourceDecisions": "IAD001-IAD015",
+  "sourcePath": "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/approved-decisions.md",
+  "promptState": "Blocked",
+  "publicationApproved": false,
+  "proofBoundary": "Draft metadata; not an IntakeReceipt or active intake approval",
+  "previousDraft": {
+    "path": "specs/intake-authoring-operations/0dc67322-b03f-406b-8234-4ac8a6fd6f32/staging/intakes/Lastenheft_Tvision-Host-Terminalbetrieb.md",
+    "normalizedSha256": "19ceb112482a860c22ce98876db1ad96c238c92bfae445ad6472e9a16d247d92"
+  }
+}

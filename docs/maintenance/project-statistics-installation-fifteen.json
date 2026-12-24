@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "repository": "hindermath/TuiVision",
-  "baselineCommit": "97e62b08117763db0bfd2041539f1cf18e71dc84",
-  "observedOn": "2026-12-18",
+  "baselineCommit": "110d5963c68e5e8e934e56969d950bf1e1a07397",
+  "observedOn": "2026-12-24",
   "profile": "constitution-fifteen-governance-presets",
-  "matrixSourceCommit": "1ceb3d9827233762c94ceb8c18f6b77093536bc2",
-  "matrixSha256": "9aa7bff15b7260d052a385b19a2be845b9b14d1ba36215bcd8f6ceebf646d2f3",
+  "matrixSourceCommit": "b23537be2182e80ddee892fcde45a1d7ec15aed7",
+  "matrixSha256": "3c441da7dfdd31a6d684e767d1f44592ef9425d864831fbc7340948230dcf14b",
   "preset": {
     "id": "project-statistics-governance",
     "version": "0.1.5",
@@ -493,6 +493,6 @@
       "sha256": "27c377df287a7e77b71019d73f2cc6bc79e28f9d8af5bd0895a0998f8fdda705"
     }
   ],
-  "decision": "Existing statistics package and fifteen-preset matrix verified. CI and human acceptance are separate.",
+  "decision": "Reverified the unchanged statistics payload and all 15 registry entries after the Constitution Governance v0.1.6 update. Prior matrix evidence remains in the baseline commit.",
   "supersedes": "docs/maintenance/project-statistics-installation-2026-12-18.json"
 }

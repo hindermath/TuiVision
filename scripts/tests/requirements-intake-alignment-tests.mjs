@@ -6,8 +6,9 @@ import os from "node:os";
 import path from "node:path";
 import process from "node:process";
 import {validate} from "../validate-requirements-intake-alignment.mjs";
+import {projectSeries, series} from "../requirements-intake-series.mjs";
 
-const root = process.cwd();
+let root = process.cwd();
 const manifestSource = "requirements/intakes/series/tui-vision-delivery/manifest.json";
 const coverageSource = "specs/requirements-reconciliation-20260726/requirements-coverage.json";
 const temp = fs.mkdtempSync(path.join(os.tmpdir(), "tuivision-requirements-"));
@@ -136,7 +137,45 @@ function awaitDigest(value) {
   return crypto.createHash("sha256").update(value.replace(/\r\n?/g, "\n")).digest("hex");
 }
 
-if (validate({root}).length !== 0) throw new Error("positive fixture failed");
+expectSuccess("current repository", {});
+
+// DE: Die aktive Reihe erlaubt nur den vereinbarten Einzelauftrag. Die alten
+// Positivfälle benötigen den früheren Bestand in einem eigenen Testverzeichnis.
+// EN: The live series allows only its declared follow-up. Run the legacy
+// positive cases against their own temporary inventory.
+const project = projectSeries(root);
+if (project && !project.pending) {
+  expectFailure("undeclared intake during realignment",
+    pendingIntakeFixture("unexpected-live-intake"), /active inventory drift/);
+  const historical = path.join(temp, "historical");
+  const configPath = "requirements/intake-governance-config.json";
+  const config = JSON.parse(fs.readFileSync(path.join(root, configPath), "utf8"));
+  const members = new Set(project.members.map(member => member.path));
+  const ids = new Set(project.members.map(member => member.id));
+  for (const name of ["requirements", "specs/intake-authoring-receipts",
+    "specs/intake-review-history", "specs/intake-review-result.json",
+    "specs/requirements-reconciliation-20260726", "scripts/tests/linked-intake-evidence",
+    "Lastenheft_Abarbeitungsreihenfolge.md", "Pflichtenheft.md", ".specify/feature.json",
+    ...fs.readdirSync("specs").filter(n => /^0(3[7-9]|4[0-7])-/.test(n)).map(n => "specs/" + n)]) {
+    if (!fs.existsSync(name)) continue;
+    fs.cpSync(name, path.join(historical, name), {recursive: true, filter(file) {
+      const rel = path.relative(root, file).split(path.sep).join("/");
+      if (rel === series || members.has(rel)) return false;
+      if (fs.lstatSync(file).isSymbolicLink()) throw new Error("Linked fixture input");
+      return !/^specs\/intake-authoring-receipts\/[^/]+\.json$/.test(rel) ||
+        !ids.has(JSON.parse(fs.readFileSync(file, "utf8")).intakeId);
+    }});
+  }
+  config.collections.seriesManifest = manifestSource;
+  for (const key of ["projectSchemaVersion", "historicalSeriesManifests", "openFollowUpIntakes", "priorityPolicy"]) {
+    delete config[key];
+  }
+  fs.writeFileSync(path.join(historical, configPath), JSON.stringify(config));
+  fs.writeFileSync(path.join(historical, ".specify/feature.json"),
+    JSON.stringify({feature_directory: "specs/047-evidence-quality-audit"}));
+  root = historical;
+  expectSuccess("isolated historical inventory", {});
+}
 
 const pending = pendingIntakeFixture("valid-pending");
 expectSuccess("valid authored pending intake", pending);

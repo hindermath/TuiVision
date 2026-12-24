@@ -2,45 +2,146 @@
   "fixtures": [
     {
       "name": "unknown-schema-version",
-      "path": ["schemaVersion"],
-      "value": "2.0",
+      "path": [
+        "schemaVersion"
+      ],
+      "value": "99.0",
       "expectedCode": "SRP002"
     },
     {
       "name": "wrong-magiblot-pin",
-      "path": ["magiblot", "commit"],
+      "path": [
+        "magiblot",
+        "commit"
+      ],
       "value": "0000000000000000000000000000000000000000",
       "expectedCode": "SRP004"
     },
     {
       "name": "moving-branch-enabled",
-      "path": ["magiblot", "movingBranchesAllowed"],
+      "path": [
+        "magiblot",
+        "movingBranchesAllowed"
+      ],
       "value": true,
       "expectedCode": "SRP009"
     },
     {
       "name": "missing-disposition",
-      "path": ["dispositions"],
-      "value": ["AdoptModernization", "PreserveHistoricalIntent", "IntentionalTuiVisionDeviation"],
+      "path": [
+        "dispositions"
+      ],
+      "value": [
+        "AdoptModernization",
+        "PreserveHistoricalIntent",
+        "IntentionalTuiVisionDeviation"
+      ],
       "expectedCode": "SRP005"
     },
     {
       "name": "retroactive-mode",
-      "path": ["effectiveMode"],
+      "path": [
+        "effectiveMode"
+      ],
       "value": "Retroactive",
       "expectedCode": "SRP006"
     },
     {
       "name": "source-copy-enabled",
-      "path": ["provenance", "allowSourceCopy"],
+      "path": [
+        "provenance",
+        "allowSourceCopy"
+      ],
       "value": true,
       "expectedCode": "SRP007"
     },
     {
       "name": "unknown-root-key",
-      "path": ["unexpected"],
+      "path": [
+        "unexpected"
+      ],
       "value": "rejected",
       "expectedCode": "SRP010"
+    },
+    {
+      "name": "wrong-product-profile-binding",
+      "path": [
+        "productConformanceProfile"
+      ],
+      "value": "requirements/unapproved-profile.json",
+      "expectedCode": "SRP011"
+    },
+    {
+      "name": "terminal-gui-tag",
+      "path": [
+        "terminalGui",
+        "tag"
+      ],
+      "value": "v1.9.0",
+      "expectedCode": "SRP012"
+    },
+    {
+      "name": "terminal-gui-tagObject",
+      "path": [
+        "terminalGui",
+        "tagObject"
+      ],
+      "value": "0000000000000000000000000000000000000000",
+      "expectedCode": "SRP012"
+    },
+    {
+      "name": "terminal-gui-commit",
+      "path": [
+        "terminalGui",
+        "commit"
+      ],
+      "value": "develop",
+      "expectedCode": "SRP012"
+    },
+    {
+      "name": "terminal-gui-tree",
+      "path": [
+        "terminalGui",
+        "tree"
+      ],
+      "value": "54d17f6848523c81c0225273e05324f6a201095c",
+      "expectedCode": "SRP012"
+    },
+    {
+      "name": "terminal-gui-role",
+      "path": [
+        "terminalGui",
+        "role"
+      ],
+      "value": "ProductNorm",
+      "expectedCode": "SRP012"
+    },
+    {
+      "name": "terminal-gui-normative",
+      "path": [
+        "terminalGui",
+        "normative"
+      ],
+      "value": true,
+      "expectedCode": "SRP012"
+    },
+    {
+      "name": "terminal-gui-runtimeDependency",
+      "path": [
+        "terminalGui",
+        "runtimeDependency"
+      ],
+      "value": true,
+      "expectedCode": "SRP012"
+    },
+    {
+      "name": "terminal-gui-movingBranchesAllowed",
+      "path": [
+        "terminalGui",
+        "movingBranchesAllowed"
+      ],
+      "value": true,
+      "expectedCode": "SRP012"
     }
   ]
 }

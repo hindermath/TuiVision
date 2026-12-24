@@ -7,8 +7,23 @@ set -euo pipefail
 # EN: Include only tracked content, without credentials or local output.
 stage="$(mktemp -d)"
 trap 'rm -rf -- "$stage"' EXIT
-git archive --format=tar HEAD | tar -xf - -C "$stage"
+revision="$(git rev-parse --verify HEAD)"
+git archive --format=tar "$revision" | tar -xf - -C "$stage"
 cd "$stage"
+
+# DE: Die Berichte verweisen auf Belege außerhalb der DocFX-Site. Nur im Export
+# auf den gleichen Git-Stand verlinken. Lokale Dokumentationslinks bleiben lokal.
+# EN: Link evidence outside the DocFX site to the same revision in the export
+# only. Keep links between documentation pages local.
+repo_url="https://github.com/hindermath/TuiVision/blob/$revision"
+for page in docs/maintenance/tvision-draft-review{,-v3}/intake-review-report.md; do
+  sed -e "s|](\.\./\.\./\.\./|]($repo_url/|g" \
+      -e "s|](intake-review-|]($repo_url/${page%/*}/intake-review-|g" "$page" > "$page.tmp"
+  mv "$page.tmp" "$page"
+done
+page=docs/maintenance/tvision-governance-adoption.md
+sed -e "s|](\.\./\.\./|]($repo_url/|g" "$page" > "$page.tmp"
+mv "$page.tmp" "$page"
 
 # DE: DocFX braucht Dateiziele. Der Sammelband verlinkt alle zwölf Checklisten.
 # EN: DocFX needs file targets. The compendium links all twelve checklists.

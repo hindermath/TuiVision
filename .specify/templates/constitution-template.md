@@ -56,8 +56,8 @@ the criteria are applicable.
 
 Aktuelle Produktvertraege sind normativ. Bei historisch beruehrten Aenderungen
 wird `magiblot/tvision` zuerst als moderne, nicht normative Designreferenz am
-Commit `57b6f56b38e0ee75240a80a10ee0e11470c24693` und Tree
-`96dd03873955689ff0a79f6c8107a8148fe1ebd6` geprueft; danach folgen die
+Commit `af3a4295a88502aef39fc7e2b238c7d078d34688` und Tree
+`54d17f6848523c81c0225273e05324f6a201095c` geprueft; danach folgen die
 historischen Quellen und bei materieller Relevanz Vergleichs- und Consumer-
 Evidence. Genau eine Entscheidung wird dokumentiert: `AdoptModernization`,
 `PreserveHistoricalIntent`, `IntentionalTuiVisionDeviation` oder `N/A`.
@@ -72,6 +72,28 @@ Branches sind keine Evidence.
 *Current product contracts are normative. Review the exact Magiblot pin first
 for modern design, preserve historical and consumer roles, record one closed
 disposition, and enforce the prospective no-copy provenance boundary.*
+
+### TuiVision-Konformitätsprofil / TuiVision conformance profile
+
+Das Profil `requirements/tvision-conformance-profile.json` überführt ausgewählte
+Verhaltens-, Komponenten- und API-Verträge des freigegebenen Pins in eigene
+TuiVision-Anforderungen. Der externe Quellbestand bleibt als Ganzes nicht normativ.
+Geänderte Produktverträge lösen eine Neubewertung bisher akzeptierter Abweichungen
+im betroffenen Umfang aus. Begründete C#-Anpassungen bleiben möglich.
+
+The profile imports selected pinned behavior, component, and API contracts as
+TuiVision requirements without making all upstream source normative. Changed
+product contracts trigger reassessment of earlier deviations in the affected
+scope. Justified C# adaptations remain possible.
+
+DE: Terminal.Gui v2.6.0 (Commit `5cc059119ba9d2c8d8d8db3bb2f7980d7cea6118`,
+Tree `15570a1bea3ac58f7d97ea0cba977bcca15e29c5`) dient dem technischen Vergleich der
+.NET-Plattformanbindung. Treiberwahl und Größenwechsel am Zielhost belegen.
+Audit 029 zu v1.9.0 bleibt historisch. Keine Übernahme als Produkt-API oder Laufzeitabhängigkeit.
+
+EN: Use the pinned Terminal.Gui v2.6.0 revision for .NET platform comparison.
+Verify driver selection and resize on each target host. Keep audit 029 on v1.9.0
+as history. This does not import a product API or a runtime dependency.
 <!-- source-reference-policy:end -->
 
 ## Governance

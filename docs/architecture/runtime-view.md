@@ -1,4 +1,37 @@
-# Laufzeitsicht Welle 2 / Runtime View Wave 2
+# Laufzeit der Tvision-Angleichung / Tvision alignment runtime
+
+Start erfasst Hostfähigkeiten und vorherigen Terminalzustand. Die Anwendung
+initialisiert Komponenten, verarbeitet validierte Events und zeichnet über
+Hostadapter. Normalende, Teilinitialisierung und kontrollierte Ausnahme führen
+zur Wiederherstellung temporärer Modi und eigener Ressourcen.
+
+Startup records host capabilities and prior state. The application initializes
+components, processes validated events, and draws through host adapters. Normal
+exit, partial initialization, and controlled exceptions restore temporary modes
+and owned resources.
+
+```mermaid
+stateDiagram-v2
+  [*] --> Capture
+  Capture --> Initialize
+  Initialize --> Run
+  Initialize --> Cleanup: Fehler / Failure
+  Run --> Cleanup: Ende oder Ausnahme / Exit or exception
+  Cleanup --> [*]
+```
+
+Textalternative: Zustand erfassen, initialisieren und laufen. Fehler und Ende
+führen zur Bereinigung.
+Text alternative: Capture state, initialize, and run. Failures and exit lead to cleanup.
+
+macOS ist primär; natives Windows und WSL2/Ubuntu sind sekundär.
+TerminalSession-Emulation ist kein Host-Cleanup-Nachweis.
+macOS is primary; native Windows and WSL2/Ubuntu are secondary.
+TerminalSession emulation is not host cleanup proof.
+
+## Historische Laufzeitaufzeichnungen / Historical runtime records
+
+### Laufzeitsicht Welle 2 / Runtime View Wave 2
 
 ## Normaler Start
 

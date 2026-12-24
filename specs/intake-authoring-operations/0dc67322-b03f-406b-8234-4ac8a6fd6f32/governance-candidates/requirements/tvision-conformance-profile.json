@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "1.0",
+  "profileId": "tvision-desktop-alignment-v1",
+  "effectiveMode": "Prospective",
+  "productNorm": "AcceptedTuiVisionContracts",
+  "importMode": "SelectedPinnedContractsAsTuiVisionRequirements",
+  "reference": {
+    "repository": "https://github.com/magiblot/tvision.git",
+    "commit": "af3a4295a88502aef39fc7e2b238c7d078d34688",
+    "tree": "54d17f6848523c81c0225273e05324f6a201095c",
+    "sourceRole": "PinnedConformanceReferenceNotBlanketUpstreamAuthority"
+  },
+  "axes": [
+    "Interaction",
+    "Components",
+    "PublicApi"
+  ],
+  "scope": "RelevantDesktopFrameworkInStages",
+  "implementation": {
+    "language": "C#",
+    "runtime": ".NET 11",
+    "languageVersion": "15.0",
+    "nativeOsCallsAllowed": true,
+    "interopBoundary": "EncapsulatedPlatformAdapters",
+    "nativeTvisionDependencyAllowed": false,
+    "sourceCopyAllowed": false
+  },
+  "platformPolicy": {
+    "primary": "macOS",
+    "secondary": [
+      "NativeWindows",
+      "WSL2Ubuntu"
+    ],
+    "standaloneLinuxAcceptanceImplied": false
+  },
+  "compatibility": {
+    "targetedApiBreaksAllowed": true,
+    "targetedFormatBreaksAllowed": true,
+    "migrationScope": "ActuallyNeededLegacyFiles",
+    "historicalEvidence": "PreserveUnchanged"
+  },
+  "delivery": {
+    "firstAcceptance": "BoundedTvdemoCore",
+    "firstModules": [
+      "Menu",
+      "StatusLine",
+      "Desktop",
+      "About",
+      "Calendar",
+      "EventViewer"
+    ],
+    "pilotAcceptanceBeforeBroadAlignment": true,
+    "priorityOverEvidenceFollowUp": true,
+    "evidenceFollowUpState": "Open"
+  },
+  "inventoryPath": "requirements/tvision-conformance-inventory.json",
+  "quality": {
+    "solution": "TuiVision.sln",
+    "lineCoveragePerGateAssembly": 70,
+    "accessibility": "WCAG22AAWhereApplicable",
+    "docfxRequiresA11y": true
+  },
+  "authority": "RequirementsOnlyNoImplicitExecution",
+  "terminalGui": {
+    "repository": "https://github.com/tui-cs/Terminal.Gui.git",
+    "tag": "v2.6.0",
+    "tagObject": "6c107fd9334e02f21f1b44d78dc1a64b857a6908",
+    "commit": "5cc059119ba9d2c8d8d8db3bb2f7980d7cea6118",
+    "tree": "15570a1bea3ac58f7d97ea0cba977bcca15e29c5",
+    "role": "IndependentDotNetPlatformComparison",
+    "normative": false,
+    "runtimeDependency": false,
+    "movingBranchesAllowed": false
+  },
+  "inventorySha256": "1b19dfe4a86769980e0fc238206d0aede5bf9e4e767bbb54ae82301d7090b27f",
+  "hostEvidence": [
+    "SelectedDriver",
+    "InputPath",
+    "SizeDetection",
+    "Fallback",
+    "RestoredModes"
+  ]
+}

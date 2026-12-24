@@ -1,0 +1,109 @@
+{
+  "schemaVersion": "1.0",
+  "documentType": "IntakeOperation",
+  "operationId": "d79a0724-5aa9-451e-9d5c-4520ba354a9f",
+  "type": "CreateSeries",
+  "status": "Completed",
+  "createdAt": "2026-12-24T16:04:33Z",
+  "authorityEvidence": "Explicit user instruction for SHA-256 14a2218b00dae8e18f5ace38f53ea9149fdfd875b0ea8f0a47cf3fcf222a552a: Ich gebe die lokale Aktivierung der acht Lastenhefte TVR01–TVR08 gemäß Vorschlag SHA-256 14a2218b00dae8e18f5ace38f53ea9149fdfd875b0ea8f0a47cf3fcf222a552a frei. Bitte gemeinsam aktivieren und anschließend prüfen. Noch keinen Featurelauf starten.",
+  "proposalPath": "specs/intake-authoring-operations/d79a0724-5aa9-451e-9d5c-4520ba354a9f/proposal.json",
+  "proposalNormalizedSha256": "14a2218b00dae8e18f5ace38f53ea9149fdfd875b0ea8f0a47cf3fcf222a552a",
+  "approval": {
+    "approved": true,
+    "approvedBy": "Projektverantwortlicher / Project owner",
+    "approvedAt": "2026-12-24T16:14:12Z",
+    "evidence": "Explicit user instruction for SHA-256 14a2218b00dae8e18f5ace38f53ea9149fdfd875b0ea8f0a47cf3fcf222a552a: Ich gebe die lokale Aktivierung der acht Lastenhefte TVR01–TVR08 gemäß Vorschlag SHA-256 14a2218b00dae8e18f5ace38f53ea9149fdfd875b0ea8f0a47cf3fcf222a552a frei. Bitte gemeinsam aktivieren und anschließend prüfen. Noch keinen Featurelauf starten."
+  },
+  "stagingDirectory": "specs/intake-authoring-operations/d79a0724-5aa9-451e-9d5c-4520ba354a9f/staging",
+  "intendedTargets": [
+    "requirements/intakes/active/Lastenheft_Tvision-Konformitaetsprofil.md",
+    "requirements/intakes/active/Lastenheft_Tvision-Host-Terminalbetrieb.md",
+    "requirements/intakes/active/Lastenheft_Tvision-Tvdemo-Kern.md",
+    "requirements/intakes/active/Lastenheft_Tvision-Views-Desktop-Darstellung.md",
+    "requirements/intakes/active/Lastenheft_Tvision-Dialoge-Controls.md",
+    "requirements/intakes/active/Lastenheft_Tvision-Editor-Dateien.md",
+    "requirements/intakes/active/Lastenheft_Tvision-Ressourcen-Hilfe.md",
+    "requirements/intakes/active/Lastenheft_Tvision-Gesamtabnahme.md"
+  ],
+  "validatedTargets": [
+    "requirements/intakes/active/Lastenheft_Tvision-Konformitaetsprofil.md",
+    "requirements/intakes/active/Lastenheft_Tvision-Host-Terminalbetrieb.md",
+    "requirements/intakes/active/Lastenheft_Tvision-Tvdemo-Kern.md",
+    "requirements/intakes/active/Lastenheft_Tvision-Views-Desktop-Darstellung.md",
+    "requirements/intakes/active/Lastenheft_Tvision-Dialoge-Controls.md",
+    "requirements/intakes/active/Lastenheft_Tvision-Editor-Dateien.md",
+    "requirements/intakes/active/Lastenheft_Tvision-Ressourcen-Hilfe.md",
+    "requirements/intakes/active/Lastenheft_Tvision-Gesamtabnahme.md"
+  ],
+  "publishedTargets": [
+    "requirements/intakes/active/Lastenheft_Tvision-Konformitaetsprofil.md",
+    "requirements/intakes/active/Lastenheft_Tvision-Host-Terminalbetrieb.md",
+    "requirements/intakes/active/Lastenheft_Tvision-Tvdemo-Kern.md",
+    "requirements/intakes/active/Lastenheft_Tvision-Views-Desktop-Darstellung.md",
+    "requirements/intakes/active/Lastenheft_Tvision-Dialoge-Controls.md",
+    "requirements/intakes/active/Lastenheft_Tvision-Editor-Dateien.md",
+    "requirements/intakes/active/Lastenheft_Tvision-Ressourcen-Hilfe.md",
+    "requirements/intakes/active/Lastenheft_Tvision-Gesamtabnahme.md"
+  ],
+  "rollbackBoundary": "No active target changes before all validations pass",
+  "failure": {
+    "class": "N/A",
+    "message": "N/A"
+  },
+  "nextAction": "Wait for a separate explicit instruction for TVR01. No feature start authorized.",
+  "validationScope": "IsolatedCheckoutAndLocalPublication",
+  "publishedAt": "2026-12-24T16:14:14Z",
+  "publishedPaths": [
+    ".specify/intake-review-policy.json",
+    "Lastenheft_Abarbeitungsreihenfolge.md",
+    "Pflichtenheft.md",
+    "requirements/intake-governance-config.json",
+    "requirements/intakes/active/Lastenheft_Tvision-Dialoge-Controls.md",
+    "requirements/intakes/active/Lastenheft_Tvision-Editor-Dateien.md",
+    "requirements/intakes/active/Lastenheft_Tvision-Gesamtabnahme.md",
+    "requirements/intakes/active/Lastenheft_Tvision-Host-Terminalbetrieb.md",
+    "requirements/intakes/active/Lastenheft_Tvision-Konformitaetsprofil.md",
+    "requirements/intakes/active/Lastenheft_Tvision-Ressourcen-Hilfe.md",
+    "requirements/intakes/active/Lastenheft_Tvision-Tvdemo-Kern.md",
+    "requirements/intakes/active/Lastenheft_Tvision-Views-Desktop-Darstellung.md",
+    "requirements/intakes/series/tvision-realignment/approved-decisions.md",
+    "requirements/intakes/series/tvision-realignment/common-contract.md",
+    "requirements/intakes/series/tvision-realignment/dependency-map.md",
+    "requirements/intakes/series/tvision-realignment/intake-review-request.json",
+    "requirements/intakes/series/tvision-realignment/manifest.json",
+    "requirements/intakes/series/tvision-realignment/module-approval.json",
+    "requirements/intakes/series/tvision-realignment/modules.md",
+    "requirements/intakes/series/tvision-realignment/receipt.json",
+    "requirements/intakes/series/tvision-realignment/reference-review.md",
+    "requirements/intakes/series/tvision-realignment/terms.md",
+    "requirements/tvision-conformance-inventory.json",
+    "requirements/tvision-conformance-profile.json",
+    "specs/intake-authoring-receipts/Lastenheft_Tvision-Dialoge-Controls.json",
+    "specs/intake-authoring-receipts/Lastenheft_Tvision-Editor-Dateien.json",
+    "specs/intake-authoring-receipts/Lastenheft_Tvision-Gesamtabnahme.json",
+    "specs/intake-authoring-receipts/Lastenheft_Tvision-Host-Terminalbetrieb.json",
+    "specs/intake-authoring-receipts/Lastenheft_Tvision-Konformitaetsprofil.json",
+    "specs/intake-authoring-receipts/Lastenheft_Tvision-Ressourcen-Hilfe.json",
+    "specs/intake-authoring-receipts/Lastenheft_Tvision-Tvdemo-Kern.json",
+    "specs/intake-authoring-receipts/Lastenheft_Tvision-Views-Desktop-Darstellung.json"
+  ],
+  "reviewEvidence": {
+    "path": "requirements/intakes/series/tvision-realignment/intake-review-result.json",
+    "normalizedSha256": "49f8a1d646c2e5acbc13bb8e6e92740dc2a34562e23549dee9ca52fc3808d766",
+    "reportPath": "requirements/intakes/series/tvision-realignment/intake-review-report.md",
+    "reportNormalizedSha256": "436d45e6319e775476513deacff5c5cff5a150da3b4e279f65aa84f9cc1fdb7b",
+    "status": "Ready"
+  },
+  "postReviewViews": [
+    {
+      "path": "Lastenheft_Abarbeitungsreihenfolge.md",
+      "publishedSha256": "5a8eed4cc48f27f3c8d54d85c7abaf818289737f90d920b4a89e5f8b6a984f55",
+      "reviewedSha256": "5838fde7cc0d0db826c4134b27f25de08aff820c64c6300546cbef2e081580f3"
+    },
+    {
+      "path": "Pflichtenheft.md",
+      "publishedSha256": "ffb20f76592aa8c89b2e2ba1091a7b8a43bf6c889e4fef68ea21078fc65697dc",
+      "reviewedSha256": "741134eab683a2e14c1361328b54b2ef77794c67665aa381e655aecebe1e08a5"
+    }
+  ]
+}

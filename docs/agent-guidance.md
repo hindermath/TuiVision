@@ -113,7 +113,7 @@ Einstiege / Entry files: `AGENTS.md`, `.github/copilot-instructions.md`
 - The Multi-Mac setup on `MacBook Air M2` and `Mac mini M4 Pro` is the primary development and day-to-day test workflow.
 - Keep `gh`, `specify`, `codex`, `claude`, `copilot`, and `agy` installed on both Macs; before Spec-Kit work or Spec-Kit updates, run `specify check` to confirm the required toolchain is available.
 - After every `/speckit-plan` run or equivalent plan refresh that changes active technologies, project structure, or agent context, run `.specify/scripts/bash/update-agent-context.sh` for `codex`, `claude`, `agy`, and `copilot` in the same work item by default. This repository treats that multi-agent context refresh as pre-approved maintenance and does not require a separate user prompt.
-- Linux and Windows are additional compatibility-validation environments; on Windows, prefer WSL with a current Ubuntu release, currently `Ubuntu 24.04`.
+- macOS is primary. Native Windows and WSL2/Ubuntu are separate secondary compatibility environments; record their exact versions and proof boundaries.
 - When changes affect runtime behavior, build reliability, terminal behavior, or portability, include Linux and Windows/WSL compatibility checks where practical and reflect them in CI or equivalent validation evidence when feasible.
 
 ## Gemeinsame Governance-Ergaenzung / Shared Governance Addendum
@@ -300,7 +300,7 @@ Einstiege / Entry files: `AGENTS.md`, `GEMINI.md`
 
 Einstiege / Entry files: `CLAUDE.md`
 
-TuiVision is a C#/.NET 10 port of the Turbo Vision 2.0.3 TUI framework (originally C/C++). The original source lives in `tv203s/` as the conceptual reference; the C# port is a managed, modernized interpretation — not a line-for-line translation.
+TuiVision is a C#/.NET 11 port of the Turbo Vision 2.0.3 TUI framework (originally C/C++). The original source lives in `tv203s/` as the conceptual reference; the C# port is a managed, modernized interpretation — not a line-for-line translation.
 
 ## Architecture
 
@@ -326,7 +326,7 @@ Einstiege / Entry files: `CLAUDE.md`
 
 ### Global Build Settings (`Directory.Build.props`)
 
-All projects share: `net10.0`, `LangVersion: latest`, `Nullable: enable`, `ImplicitUsings: enable`.
+All projects share: `net11.0`, `LangVersion: latest`, `Nullable: enable`, `ImplicitUsings: enable`.
 
 **Repo Version Scheme** — `Directory.Build.props` carries the repo-wide `Version`, `AssemblyVersion`, and `FileVersion` values for all projects and follows `Major.Minor.Patch.Build`:
 - `Minor` = current Spec-Kit feature/branch number, interpreted numerically as the canonical PR number for versioning (`007` -> `7`) and used immediately even before a GitHub PR exists
@@ -402,7 +402,7 @@ Einstiege / Entry files: `CLAUDE.md`
 - The Multi-Mac setup on `MacBook Air M2` and `Mac mini M4 Pro` is the primary development and day-to-day test workflow.
 - Keep `gh`, `specify`, `codex`, `claude`, `copilot`, and `agy` installed on both Macs; before Spec-Kit work or Spec-Kit updates, run `specify check` to confirm the required toolchain is available.
 - After every `/speckit-plan` run or equivalent plan refresh that changes active technologies, project structure, or agent context, run `.specify/scripts/bash/update-agent-context.sh` for `codex`, `claude`, `agy`, and `copilot` in the same work item by default. Treat this multi-agent context refresh as routine maintenance that does not need a separate user prompt.
-- Linux and Windows are additional compatibility-validation environments; on Windows, prefer WSL with a current Ubuntu release, currently `Ubuntu 24.04`.
+- macOS is primary. Native Windows and WSL2/Ubuntu are separate secondary compatibility environments; record their exact versions and proof boundaries.
 - When changes affect runtime behavior, build reliability, terminal behavior, or portability, include Linux and Windows/WSL compatibility checks where practical and reflect them in CI or equivalent validation evidence when feasible.
 
 ## Shared Parent Guidance
@@ -468,9 +468,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Einstiege / Entry files: `GEMINI.md`
 
-*   **Zweck:** Portierung des Turbo Vision Frameworks (C/C++) in ein modernes, rein verwaltetes (managed) .NET 10 Framework.
+*   **Zweck:** Portierung des Turbo Vision Frameworks (C/C++) in ein modernes, C#/.NET-11-Framework mit gekapselten, begründeten OS-Aufrufen.
 *   **Zielgruppe:** Fachinformatiker (Anwendungsentwicklung), dient als Lern- und Referenzprojekt für Agentic-AI-Workflows.
-*   **Technologiestack:** C# 14, .NET 10 (`net10.0`), MSTest, docfx.
+*   **Technologiestack:** C# 15, .NET 11 (`net11.0`), MSTest, docfx.
 *   **Leitprinzipien:** Didaktisch wertvolle Dokumentation, keine nativen Abhängigkeiten, plattformübergreifend (macOS, Linux, Windows).
 
 ## 🏗️ Architektur & Projektstruktur
@@ -604,7 +604,7 @@ Einstiege / Entry files: `GEMINI.md`
 *   Der Multi-Mac-Aufbau auf `MacBook Air M2` und `Mac mini M4 Pro` ist der primaere Entwicklungs- und Alltagstest-Workflow.
 *   Auf beiden Macs muessen `gh`, `specify`, `codex`, `claude`, `copilot` und `agy` installiert sein; vor Spec-Kit-Arbeiten oder Spec-Kit-Updates ist `specify check` auszufuehren, damit die benoetigte Werkzeugkette bestaetigt ist.
 *   Nach jedem `/speckit-plan`-Lauf oder einer gleichwertigen Plan-Aktualisierung, die aktive Technologien, Projektstruktur oder Agent-Kontext aendert, ist `.specify/scripts/bash/update-agent-context.sh` standardmaessig fuer `codex`, `claude`, `agy` und `copilot` im selben Arbeitsgang auszufuehren. Diese Multi-Agenten-Kontextaktualisierung gilt in diesem Repository als vorab freigegebene Wartungsroutine und braucht keine gesonderte Rueckfrage.
-*   Linux und Windows dienen zusaetzlich als Kompatibilitaets- und Validierungsumgebungen; unter Windows ist WSL mit einer aktuellen Ubuntu-Version, derzeit bevorzugt `Ubuntu 24.04`, der empfohlene Weg.
+*   Natives Windows und WSL2/Ubuntu dienen als getrennte sekundaere Kompatibilitaetsumgebungen; macOS bleibt primaer.
 *   Wenn Aenderungen Laufzeitverhalten, Build-Stabilitaet, Terminalverhalten oder Portabilitaet betreffen, sollen Linux- und Windows/WSL-Kompatibilitaetschecks nach Moeglichkeit mitgefuehrt und in CI oder gleichwertigen Nachweisen sichtbar gemacht werden.
 
 ## ▶ Pflichtenheft-Marker fuer den naechsten Schritt
@@ -773,13 +773,13 @@ Für Aktivitätsbewertungen `pushedAt` statt `updatedAt` verwenden, weil `update
 
 Einstiege / Entry files: `GEMINI.md`
 
-Dieses Dokument dient als zentraler Kontext für die Arbeit an **TuiVision**, einer Portierung von Turbo Vision 2.0.3 nach C#/.NET 10.
+Dieses Dokument dient als zentraler Kontext für die Arbeit an **TuiVision**, einer Portierung von Turbo Vision 2.0.3 nach C#/.NET 11.
 
 ## Architecture
 
 Einstiege / Entry files: `.github/copilot-instructions.md`
 
-All projects target `net10.0` with `Nullable: enable`, `ImplicitUsings: enable`, and `LangVersion: latest` via `Directory.Build.props`.
+All projects target `net11.0` with `Nullable: enable`, `ImplicitUsings: enable`, and `LangVersion: latest` via `Directory.Build.props`.
 
 `Directory.Build.props` also carries the repo-wide `Version`, `AssemblyVersion`, and `FileVersion` values for all projects using `Major.Minor.Patch.Build`:
 - `Minor` = current Spec-Kit feature/branch number, interpreted numerically as the canonical PR number for versioning (`007` -> `7`) and used immediately even before a GitHub PR exists
@@ -895,13 +895,13 @@ Diese Regeln gelten für alle Repositories in diesem Workspace. Projektspezifisc
 
 Einstiege / Entry files: `.github/copilot-instructions.md`
 
-TuiVision is a C#/.NET 10 port of the Turbo Vision 2.0.3 TUI framework (originally C/C++). It is a managed, modernized interpretation — not a line-for-line translation.
+TuiVision is a C#/.NET 11 port of the Turbo Vision 2.0.3 TUI framework (originally C/C++). It is a managed, modernized interpretation — not a line-for-line translation.
 
 ## Code Style
 
 Einstiege / Entry files: `.github/agents/copilot-instructions.md`
 
-C# `latest` on .NET 10 (`net10.0`): Follow standard conventions. All XML docs and explanatory comments must be bilingual: German first, English second, CEFR-B2 readability. Large normative documents such as `Pflichtenheft*.md` and `Lastenheft*.md` may use a synchronized English sidecar with suffix `.EN.md` instead of an oversized inline-bilingual file; the German version remains canonical unless explicitly marked otherwise. Follow `Programmierung #include<everyone>`: guides, statistics, examples, and generated API docs must stay usable in text-first assistive setups such as Braille displays, screen readers, and text browsers. Generated HTML documentation should target WCAG 2.2 conformance level AA. Keep the Playwright + `@axe-core/playwright` smoke checks in `tests/web-a11y/` aligned with the current DocFX structure and use `lynx` as an extra text-browser spot check when available. Every successful `docfx docfx.json` regeneration must be followed by the matching `tests/web-a11y/` A11y smoke check in the same work item. Treat bilingual CEFR-B2 delivery plus the documented A11Y proof path as formal completion criteria for learner-facing documentation and active requirement artifacts. New or changed non-trivial logic must be reviewed for didactic inline-comment value when it affects learner understanding or maintainability, especially central framework flows and smoke-test helpers. Inline comments explain why a decision, trade-off, constraint, historical deviation, or proof boundary exists; do not add comments that merely restate obvious code. Keep inline-comment intensity moderate: normally 1-3 lines before a non-trivial block, with German-first/English-second CEFR-B2 text for didactic explanation blocks.
+C# `latest` on .NET 11 (`net11.0`): Follow standard conventions. All XML docs and explanatory comments must be bilingual: German first, English second, CEFR-B2 readability. Large normative documents such as `Pflichtenheft*.md` and `Lastenheft*.md` may use a synchronized English sidecar with suffix `.EN.md` instead of an oversized inline-bilingual file; the German version remains canonical unless explicitly marked otherwise. Follow `Programmierung #include<everyone>`: guides, statistics, examples, and generated API docs must stay usable in text-first assistive setups such as Braille displays, screen readers, and text browsers. Generated HTML documentation should target WCAG 2.2 conformance level AA. Keep the Playwright + `@axe-core/playwright` smoke checks in `tests/web-a11y/` aligned with the current DocFX structure and use `lynx` as an extra text-browser spot check when available. Every successful `docfx docfx.json` regeneration must be followed by the matching `tests/web-a11y/` A11y smoke check in the same work item. Treat bilingual CEFR-B2 delivery plus the documented A11Y proof path as formal completion criteria for learner-facing documentation and active requirement artifacts. New or changed non-trivial logic must be reviewed for didactic inline-comment value when it affects learner understanding or maintainability, especially central framework flows and smoke-test helpers. Inline comments explain why a decision, trade-off, constraint, historical deviation, or proof boundary exists; do not add comments that merely restate obvious code. Keep inline-comment intensity moderate: normally 1-3 lines before a non-trivial block, with German-first/English-second CEFR-B2 text for didactic explanation blocks.
 
 GitHub Pages is published from `.github/workflows/pages.yml`: build root `docfx.json`, run the `tests/web-a11y/` Playwright + axe smoke path, upload `_site/` as a Pages artifact, and keep `_site/` plus generated `api/*.yml` files out of Git.
 
@@ -941,3 +941,47 @@ Einstiege / Entry files: `.github/agents/copilot-instructions.md`
 Einstiege / Entry files: `.github/agents/copilot-instructions.md`
 
 Auto-generated from all feature plans. Last updated: 2026-07-17
+
+<!-- tvision-alignment:begin -->
+## Tvision-Angleichung / Tvision alignment
+
+DE: Das TuiVision-Konformitätsprofil unter `requirements/tvision-conformance-profile.json`
+überführt ausgewählte Bedien-, Komponenten- und API-Verträge des freigegebenen
+tvision-Pins in neue TuiVision-Produktanforderungen. C#-Anpassungen und gezielte
+API-/Formatbrüche benötigen Begründung und Migrationshinweise. macOS ist primär;
+natives Windows und WSL2/Ubuntu sind sekundäre Kompatibilitätsumgebungen.
+Gezielte OS-Aufrufe werden in C#-Plattformadaptern gekapselt; keine native
+tvision-Pflichtbibliothek. Der tvdemo-Kern wird vor der breiten Angleichung
+abgenommen. Die neue Reihe hat Vorrang, der Evidence-Folgeauftrag bleibt offen.
+
+EN: The TuiVision conformance profile imports selected interaction, component,
+and API contracts from the approved tvision pin as new TuiVision requirements.
+Justify C# adaptations and targeted API/format breaks and document migration.
+macOS is primary; native Windows and WSL2/Ubuntu provide secondary compatibility.
+Encapsulate targeted OS calls in C# platform adapters without a required native
+tvision library. Accept the tvdemo core before broad alignment. The new series
+takes priority while the evidence follow-up remains open.
+
+DE: Historische Serien, Receipts und Nachweise bleiben unverändert. Jede neue
+Etappe prüft relevante offene Findings und verwendet TuiVision.sln, die fünf
+70-Prozent-Coverage-Gates sowie die anwendbare WCAG-2.2-AA-/DocFX-A11Y-Prüfbasis.
+Keine Aktivierung, Implementierung, Statistikmessung oder Remote-Aktion wird
+allein durch diese Guidance autorisiert.
+
+EN: Preserve historical series, receipts, and evidence. Each new stage checks
+relevant open findings and uses TuiVision.sln, five 70-percent coverage gates,
+and applicable WCAG 2.2 AA/DocFX checks. Guidance alone grants no activation,
+implementation, statistics measurement, or remote authority.
+
+DE: Bedienung und API folgen den ausgewählten Verträgen von `af3a4295a88502aef39fc7e2b238c7d078d34688`.
+EN: The selected interaction and API contracts use this tvision revision.
+
+DE: Terminal.Gui v2.6.0 (Commit `5cc059119ba9d2c8d8d8db3bb2f7980d7cea6118`,
+Tree `15570a1bea3ac58f7d97ea0cba977bcca15e29c5`) dient dem technischen Vergleich der
+.NET-Plattformanbindung. Treiberwahl und Größenwechsel am Zielhost belegen.
+Audit 029 zu v1.9.0 bleibt historisch. Keine Übernahme als Produkt-API oder Laufzeitabhängigkeit.
+
+EN: Use the pinned Terminal.Gui v2.6.0 revision for .NET platform comparison.
+Verify driver selection and resize on each target host. Keep audit 029 on v1.9.0
+as history. This does not import a product API or a runtime dependency.
+<!-- tvision-alignment:end -->

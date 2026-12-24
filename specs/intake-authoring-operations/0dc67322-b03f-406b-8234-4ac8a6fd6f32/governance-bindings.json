@@ -1,0 +1,184 @@
+{
+  "schemaVersion": "1.0",
+  "documentType": "GovernanceCandidateBindings",
+  "status": "DraftForApproval",
+  "baseCommit": "35455b3ef7999d03fa50794a08eda526f2df489f",
+  "constitutionVersionRationale": "MINOR 1.21.0 adds local conformance/platform obligations without removing global principles",
+  "candidates": [
+    {
+      "target": ".github/agents/copilot-instructions.md",
+      "candidate": "governance-candidates/.github/agents/copilot-instructions.md",
+      "baselineExists": true,
+      "baselineSha256": "9457325132e6bf30513fc1184e2ce14977a2969fbda6df1e3595b6abfbc77c77",
+      "candidateSha256": "6a5b89fcd1d5a740aa3584ba3b732721d33fbde3d32a233130f11b0e652408d3"
+    },
+    {
+      "target": ".github/copilot-instructions.md",
+      "candidate": "governance-candidates/.github/copilot-instructions.md",
+      "baselineExists": true,
+      "baselineSha256": "ded2b315db215fccb341b7c0f557d6f44594f44ce900bec9cbdcb02408e02a2a",
+      "candidateSha256": "c115726bf9d9eba7c882ec5715f7af60ff8299db07cb31bdedbb54d478c60c75"
+    },
+    {
+      "target": ".specify/memory/constitution.md",
+      "candidate": "governance-candidates/.specify/memory/constitution.md",
+      "baselineExists": true,
+      "baselineSha256": "2e88572740c33f3f4df4c565c87f62a3f86f9b3459eec99d4c35eb9038221f95",
+      "candidateSha256": "a379878f4cd01983b806689eca0c2eea7922e2742cac33390f6b497b252570c2"
+    },
+    {
+      "target": ".specify/templates/commands/plan.md",
+      "candidate": "governance-candidates/.specify/templates/commands/plan.md",
+      "baselineExists": true,
+      "baselineSha256": "a53b88b479d2c756af7c251ad7a556ecdd3d4e88f9e64f8eea0fc288f597b05f",
+      "candidateSha256": "a7d1de55f10c559ffb49657be587f017d256295a01af65d4502fa4efa918fca9"
+    },
+    {
+      "target": ".specify/templates/constitution-template.md",
+      "candidate": "governance-candidates/.specify/templates/constitution-template.md",
+      "baselineExists": true,
+      "baselineSha256": "e40f8fb8d891428291c2aa71675e10a648a8a9840423a36d964e3b65a2cc3c1f",
+      "candidateSha256": "4b302ab92718f3e633397ff974039ce73abca63fea551b8e7241bca0a5fe3c7e"
+    },
+    {
+      "target": ".specify/templates/plan-template.md",
+      "candidate": "governance-candidates/.specify/templates/plan-template.md",
+      "baselineExists": true,
+      "baselineSha256": "97f6476263ceea970824111fe0b81607668c894e5d24edc83a052cfa33b17dd8",
+      "candidateSha256": "805124c3ee6e9bf4b87aca1333d991ac0756bd64981782aca87b12171d5e089b"
+    },
+    {
+      "target": ".specify/templates/spec-template.md",
+      "candidate": "governance-candidates/.specify/templates/spec-template.md",
+      "baselineExists": true,
+      "baselineSha256": "1ed4ba8d5a593bbe6d7e0e2cc1950c38699a06ba2d2175cf72a1b6d73bc50a5c",
+      "candidateSha256": "e63e0f0edd126783b1a7410e253d2fb86578e21cad53555164d2282e8f4deb62"
+    },
+    {
+      "target": ".specify/templates/tasks-template.md",
+      "candidate": "governance-candidates/.specify/templates/tasks-template.md",
+      "baselineExists": true,
+      "baselineSha256": "fb76f7875101a0f73cca8f332ede0263b00171c1b60689bcd0e13b654bc83467",
+      "candidateSha256": "9b9775ed1ebc74b5471c26859d4989163913390226d68d5958c2b6791e674247"
+    },
+    {
+      "target": "AGENTS.md",
+      "candidate": "governance-candidates/AGENTS.md",
+      "baselineExists": true,
+      "baselineSha256": "7ca50bf9cd553516523b8649c9fa952950895cb9d6b8f0e633a07b5c8cbbc346",
+      "candidateSha256": "bb09eb08b05e13b4cc1ccbfb4f0080c83f18653ba7a89494123441204fc72df7"
+    },
+    {
+      "target": "CLAUDE.md",
+      "candidate": "governance-candidates/CLAUDE.md",
+      "baselineExists": true,
+      "baselineSha256": "4f5945385d5af3b74dfcc688df7079ac6a0f5a20d0cd9e46e99c3a90b56acc3c",
+      "candidateSha256": "be78a328bebd5a3abfdb7cb4f0813cc78849b01b49aa4f4088b356872c3d9136"
+    },
+    {
+      "target": "constitution.md",
+      "candidate": "governance-candidates/constitution.md",
+      "baselineExists": true,
+      "baselineSha256": "2e88572740c33f3f4df4c565c87f62a3f86f9b3459eec99d4c35eb9038221f95",
+      "candidateSha256": "a379878f4cd01983b806689eca0c2eea7922e2742cac33390f6b497b252570c2"
+    },
+    {
+      "target": "docs/agent-guidance.md",
+      "candidate": "governance-candidates/docs/agent-guidance.md",
+      "baselineExists": true,
+      "baselineSha256": "010c8a376093a01bdea1193d4b88d74c899a983737dd6f32088697e2515fe1b6",
+      "candidateSha256": "dcfbf1c66029797f47269d6dbffd57394a05595f109315ca72d51f6c443e4900"
+    },
+    {
+      "target": "docs/architecture/architecture-vision.md",
+      "candidate": "governance-candidates/docs/architecture/architecture-vision.md",
+      "baselineExists": true,
+      "baselineSha256": "0efd1395be32070829e1682e544cfa7672d995a9a41b7f7f3f9fe3807481c7f1",
+      "candidateSha256": "810f21d931ca8c5f07a12dc00ee8bc709f4cb3776949fdb601f40f765615abd1"
+    },
+    {
+      "target": "docs/architecture/runtime-view.md",
+      "candidate": "governance-candidates/docs/architecture/runtime-view.md",
+      "baselineExists": true,
+      "baselineSha256": "9ae59f8b4d12b9e04d515a0979edd4d79c0efa420d8c35d2511f2099d25f7c1a",
+      "candidateSha256": "5d3fc20fe064e635547c55f7027b09842a5b6b7b6c4a0fa01045c6fa22660373"
+    },
+    {
+      "target": "docs/architecture/tvision-conformance-profile.md",
+      "candidate": "governance-candidates/docs/architecture/tvision-conformance-profile.md",
+      "baselineExists": false,
+      "baselineSha256": null,
+      "candidateSha256": "7764626d8e537daed55071293855f4820d5ffa566dae492c8282249fb55253d7"
+    },
+    {
+      "target": "docs/source-reference-policy.md",
+      "candidate": "governance-candidates/docs/source-reference-policy.md",
+      "baselineExists": true,
+      "baselineSha256": "2392a22814d61623f31a4ca9c7daa84e6abbd992aa830393566cf288be36da4d",
+      "candidateSha256": "2d9d4247bfb25457b71ab728652e7e547c7d7572cec6e5962577ec28ecb6c43c"
+    },
+    {
+      "target": "GEMINI.md",
+      "candidate": "governance-candidates/GEMINI.md",
+      "baselineExists": true,
+      "baselineSha256": "828bd52eb7455c5c4e146e46e53164f0efd4fc30c52fbef326fd80d7b38ca5ef",
+      "candidateSha256": "c20af2bdcad8d59427a47c35a4e0eb8f8b6c5925aa0d815cb264e5ae484e5e7c"
+    },
+    {
+      "target": "Lastenheft_Abarbeitungsreihenfolge.md",
+      "candidate": "governance-candidates/Lastenheft_Abarbeitungsreihenfolge.md",
+      "baselineExists": true,
+      "baselineSha256": "a15bf0b1c89f21f64299df33dc2390f5fedd231910b9c583db73572c417e6dc8",
+      "candidateSha256": "a941f99009efd711448732ad4c4177b8b84c72aca4b027ea48d62dda1d4ff3b5"
+    },
+    {
+      "target": "Pflichtenheft.md",
+      "candidate": "governance-candidates/Pflichtenheft.candidate.md",
+      "baselineExists": true,
+      "baselineSha256": "75a605a2978b2bce2cbaf939743c11ed709500862e902bbc8a7b7869e3b04e92",
+      "candidateSha256": "0d71f449ccbc05d9054dfb4be6858db8f930466d711af6993fd46e5a10f53971"
+    },
+    {
+      "target": "requirements/intake-governance-config.json",
+      "candidate": "governance-candidates/requirements/intake-governance-config.json",
+      "baselineExists": true,
+      "baselineSha256": "30dd5de95555fe5bfc23b1808b18205e4b5c3dc2784c4d92ab6aa4fbf5c9c9e3",
+      "candidateSha256": "6e98f782c86b9ff2b1bb970b807a1ebc1fda847d277f63a0e349af861cfd7357"
+    },
+    {
+      "target": "requirements/source-reference-policy.json",
+      "candidate": "governance-candidates/requirements/source-reference-policy.json",
+      "baselineExists": true,
+      "baselineSha256": "111944d23076ab7dc93e7c396d76aff291b6f52c153c3c495bbca70a1f6a70e7",
+      "candidateSha256": "0a79c48e82ff62da920dcab7486c595bb2482a4dbd81941c81f519d50f9fea05"
+    },
+    {
+      "target": "requirements/tvision-conformance-inventory.json",
+      "candidate": "governance-candidates/requirements/tvision-conformance-inventory.json",
+      "baselineExists": false,
+      "baselineSha256": null,
+      "candidateSha256": "1b19dfe4a86769980e0fc238206d0aede5bf9e4e767bbb54ae82301d7090b27f"
+    },
+    {
+      "target": "requirements/tvision-conformance-profile.json",
+      "candidate": "governance-candidates/requirements/tvision-conformance-profile.json",
+      "baselineExists": false,
+      "baselineSha256": null,
+      "candidateSha256": "4a9ee3c3be210488e3de559e048ede2d5514eccb4ddc89b78575a65720bf048e"
+    },
+    {
+      "target": "scripts/tests/source-reference-policy/fixtures.json",
+      "candidate": "governance-candidates/scripts/tests/source-reference-policy/fixtures.json",
+      "baselineExists": true,
+      "baselineSha256": "e18074a9c335fc5501543e0d36828eb30aa9895dc005703d61a31c4b1e84e2bd",
+      "candidateSha256": "d963da788679ca8eb589e524ab6a47d3ad74c32c84870b687c9e7772187aaf01"
+    },
+    {
+      "target": "scripts/validate-source-reference-policy.py",
+      "candidate": "governance-candidates/scripts/validate-source-reference-policy.py.txt",
+      "baselineExists": true,
+      "baselineSha256": "366c744fe10e85bf840e5c3813d673f1f447fceb05307ced6b8bffb38539dfb0",
+      "candidateSha256": "6c9b7a382a0d37718bd36c8f3230a5246259680b84fca2d39a5929bc4711e20c"
+    }
+  ]
+}

@@ -380,13 +380,13 @@ gate reviews. [Integration, usage and evidence boundaries](docs/maintenance/secu
 
 ## Reproduzierbare Projekttransparenz / Reproducible Project Transparency
 
-Das aktuelle 15-Preset-Profil umfasst Statistik v0.1.5 bei Prioritaet 90 und Constitution Governance v0.1.5 bei Prioritaet 5.
+Das aktuelle 15-Preset-Profil umfasst Statistik v0.1.5 bei Prioritaet 90 und Constitution Governance v0.1.6 bei Prioritaet 5.
 Der [getrennte Statistik-Kontext](docs/project-statistics/README.md) erfasst
 Git-getrackten Text und sichtbare Aktivitaet. Profil 2 bleibt kanonisch;
 Referenzmodelle im neuen UTC-Kontext bleiben aus. Zahlen belegen weder
 Qualitaet, Sicherheit, Lernleistung noch KI-Produktivitaet.
 
-*The current fifteen-preset profile includes statistics v0.1.5 at priority 90 and Constitution Governance v0.1.5 at priority 5.
+*The current fifteen-preset profile includes statistics v0.1.5 at priority 90 and Constitution Governance v0.1.6 at priority 5.
 The separate context reports tracked text and visible activity. Keep Profile 2
 authoritative and disable reference models in the UTC context. These numbers
 do not prove quality, security, learning or AI productivity.*

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "1.0",
+  "documentType": "IntakeSeriesOperation",
+  "operationId": "c4c60380-f7df-5663-9d1e-e8ea3672a246",
+  "seriesId": "0dc67322-b03f-406b-8234-200000000001",
+  "type": "Create",
+  "status": "Prepared",
+  "authorityEvidence": "Prepare eight final candidates and receipts for activation approval only. No publication, implementation, automatic run or remote actions.",
+  "proposalNormalizedSha256": "14a2218b00dae8e18f5ace38f53ea9149fdfd875b0ea8f0a47cf3fcf222a552a",
+  "preparedPaths": [
+    "specs/intake-authoring-operations/d79a0724-5aa9-451e-9d5c-4520ba354a9f/staging/requirements/intakes/series/tvision-realignment/manifest.json",
+    "specs/intake-authoring-operations/d79a0724-5aa9-451e-9d5c-4520ba354a9f/staging/requirements/intakes/series/tvision-realignment/receipt.json",
+    "specs/intake-authoring-operations/d79a0724-5aa9-451e-9d5c-4520ba354a9f/staging/requirements/intakes/series/tvision-realignment/dependency-map.md",
+    "specs/intake-authoring-operations/d79a0724-5aa9-451e-9d5c-4520ba354a9f/staging/requirements/intakes/series/tvision-realignment/intake-review-request.json"
+  ],
+  "validation": {
+    "bash": "Passed",
+    "powerShell": "Passed"
+  },
+  "publication": {
+    "status": "NotPublished",
+    "publishedPaths": []
+  },
+  "validationScope": "IsolatedCheckoutOnly"
+}
