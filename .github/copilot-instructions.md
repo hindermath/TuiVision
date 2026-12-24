@@ -170,8 +170,8 @@ mandatory. Release and validation evidence:
 
 - Aktuelle TuiVision-Vertraege sind die Produktnorm. `magiblot/tvision` wird
   zuerst als moderne, nicht normative Designreferenz am Commit
-  `57b6f56b38e0ee75240a80a10ee0e11470c24693` und Tree
-  `96dd03873955689ff0a79f6c8107a8148fe1ebd6` geprueft; Borland und `tv203s/`
+  `af3a4295a88502aef39fc7e2b238c7d078d34688` und Tree
+  `54d17f6848523c81c0225273e05324f6a201095c` geprueft; Borland und `tv203s/`
   bestimmen historische Absicht. Die Abschlussentscheidung ist genau eine von
   `AdoptModernization`, `PreserveHistoricalIntent`,
   `IntentionalTuiVisionDeviation` oder `N/A`.
@@ -184,6 +184,28 @@ mandatory. Release and validation evidence:
 
 *Current contracts are normative; the pinned Magiblot revision is reviewed
 first for modern design without replacing historical or consumer evidence.*
+
+### TuiVision-Konformitätsprofil / TuiVision conformance profile
+
+Das Profil `requirements/tvision-conformance-profile.json` überführt ausgewählte
+Verhaltens-, Komponenten- und API-Verträge des freigegebenen Pins in eigene
+TuiVision-Anforderungen. Der externe Quellbestand bleibt als Ganzes nicht normativ.
+Geänderte Produktverträge lösen eine Neubewertung bisher akzeptierter Abweichungen
+im betroffenen Umfang aus. Begründete C#-Anpassungen bleiben möglich.
+
+The profile imports selected pinned behavior, component, and API contracts as
+TuiVision requirements without making all upstream source normative. Changed
+product contracts trigger reassessment of earlier deviations in the affected
+scope. Justified C# adaptations remain possible.
+
+DE: Terminal.Gui v2.6.0 (Commit `5cc059119ba9d2c8d8d8db3bb2f7980d7cea6118`,
+Tree `15570a1bea3ac58f7d97ea0cba977bcca15e29c5`) dient dem technischen Vergleich der
+.NET-Plattformanbindung. Treiberwahl und Größenwechsel am Zielhost belegen.
+Audit 029 zu v1.9.0 bleibt historisch. Keine Übernahme als Produkt-API oder Laufzeitabhängigkeit.
+
+EN: Use the pinned Terminal.Gui v2.6.0 revision for .NET platform comparison.
+Verify driver selection and resize on each target host. Keep audit 029 on v1.9.0
+as history. This does not import a product API or a runtime dependency.
 <!-- source-reference-policy:end -->
 
 <!-- statistics-profile-2-guidance:begin -->
@@ -290,7 +312,7 @@ DE: Level 0 und alle kanonischen Level-1/2-Ziele verwenden
 `constitution-fifteen-governance-presets`. Die 15 Presets enthalten
 `secure-development-assurance-governance` v0.1.11 (Priorität 15),
 `project-statistics-governance` v0.1.5 (90) und
-`constitution-governance` v0.1.5 (5). Die Quellrepos der Klasse
+`constitution-governance` v0.1.6 (5). Die Quellrepos der Klasse
 `preset` bleiben ausgeschlossen. Für Verfassungsbefehle auf Level 1/2
 eine vertrauenswürdige Level-0-Quelle wählen. Installation ändert keine
 Verfassung und startet weder Messung noch Rollout. Die bestehende Statistik
@@ -300,7 +322,7 @@ EN: Level 0 and all canonical Level 1/2 targets use
 `constitution-fifteen-governance-presets`. The 15 presets include
 `secure-development-assurance-governance` v0.1.11 (priority 15),
 `project-statistics-governance` v0.1.5 (90) and
-`constitution-governance` v0.1.5 (5). Source repositories in the
+`constitution-governance` v0.1.6 (5). Source repositories in the
 `preset` class stay excluded. Select a trusted Level 0 source for
 constitution commands on Levels 1/2. Installation does not change a
 constitution or start measurement or rollout. Existing statistics stay
@@ -318,3 +340,35 @@ EN: Read `constitution.md` and the relevant project row before planning.
 Apply NIST SSDF and CWE Top 25 at Level 2. Under XVI–XIX assess supply
 chains, threats, trust boundaries and obligations. Record reasons and evidence.
 <!-- /fleet-security-2026-12 -->
+
+<!-- tvision-alignment:begin -->
+## Tvision-Angleichung / Tvision alignment
+
+DE: Das TuiVision-Konformitätsprofil unter `requirements/tvision-conformance-profile.json`
+überführt ausgewählte Bedien-, Komponenten- und API-Verträge des freigegebenen
+tvision-Pins in neue TuiVision-Produktanforderungen. C#-Anpassungen und gezielte
+API-/Formatbrüche benötigen Begründung und Migrationshinweise. macOS ist primär;
+natives Windows und WSL2/Ubuntu sind sekundäre Kompatibilitätsumgebungen.
+Gezielte OS-Aufrufe werden in C#-Plattformadaptern gekapselt; keine native
+tvision-Pflichtbibliothek. Der tvdemo-Kern wird vor der breiten Angleichung
+abgenommen. Die neue Reihe hat Vorrang, der Evidence-Folgeauftrag bleibt offen.
+
+EN: The TuiVision conformance profile imports selected interaction, component,
+and API contracts from the approved tvision pin as new TuiVision requirements.
+Justify C# adaptations and targeted API/format breaks and document migration.
+macOS is primary; native Windows and WSL2/Ubuntu provide secondary compatibility.
+Encapsulate targeted OS calls in C# platform adapters without a required native
+tvision library. Accept the tvdemo core before broad alignment. The new series
+takes priority while the evidence follow-up remains open.
+
+DE: Historische Serien, Receipts und Nachweise bleiben unverändert. Jede neue
+Etappe prüft relevante offene Findings und verwendet TuiVision.sln, die fünf
+70-Prozent-Coverage-Gates sowie die anwendbare WCAG-2.2-AA-/DocFX-A11Y-Prüfbasis.
+Keine Aktivierung, Implementierung, Statistikmessung oder Remote-Aktion wird
+allein durch diese Guidance autorisiert.
+
+EN: Preserve historical series, receipts, and evidence. Each new stage checks
+relevant open findings and uses TuiVision.sln, five 70-percent coverage gates,
+and applicable WCAG 2.2 AA/DocFX checks. Guidance alone grants no activation,
+implementation, statistics measurement, or remote authority.
+<!-- tvision-alignment:end -->

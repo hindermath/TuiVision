@@ -3,3 +3,6 @@ docs/security/secure-development/2026-08-30-gsdb-spec-kit-intensive-review/*.md 
 tests/TuiVision.Drivers.Tests/Fixtures/GsdbSpecKitIntensiveReview/*.json text eol=lf
 scripts/config/spec-kit-constitution-governance-presets.json text eol=lf
 .specify/presets/constitution-governance/** text eol=lf
+specs/intake-authoring-operations/0dc67322-b03f-406b-8234-4ac8a6fd6f32/** text eol=lf
+specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/** text eol=lf
+requirements/tvision-conformance-inventory.json text eol=lf

@@ -1,0 +1,72 @@
+{
+  "scope": "ContentOnlyNoPreviewOrApproval",
+  "status": "Pass",
+  "currentPairEqual": true,
+  "currentVersion": "1.20.0",
+  "candidateVersion": "1.21.0",
+  "candidateSha256": "a379878f4cd01983b806689eca0c2eea7922e2742cac33390f6b497b252570c2",
+  "parentRequiredLines": 169,
+  "missingParentBefore": 8,
+  "missingParentAfter": 0,
+  "missingAddendaAfter": 0,
+  "addenda": [
+    {
+      "presetId": "a11y-governance",
+      "manifestSha256": "6d95e3a0a7932226030403d23c5a1e61f2864dc66bf42d033a4a8907594e7d2e",
+      "file": "templates/constitution-addendum.md",
+      "sha256": "685a8d7ca35e465cc6b714ce4167167eb8254dac881e9a0499dd34dc99131976",
+      "missingBefore": 7
+    },
+    {
+      "presetId": "agent-parity-governance",
+      "manifestSha256": "0e8ca0a24c608d7b1131e4ed5e8d78e809b82dca5c0939ba0a5730f033864bde",
+      "file": "templates/constitution-addendum.md",
+      "sha256": "b4b03714cae3e5f1b3726c8e4066f864fb8c0c50afe7257bd379dc3b0e8210e1",
+      "missingBefore": 13
+    },
+    {
+      "presetId": "architecture-governance",
+      "manifestSha256": "5b136aeaf0826185829394f8297751702b901673443d3f9c67cdd24643e93c63",
+      "file": "templates/constitution-addendum.md",
+      "sha256": "c9ebba76b2cce16bedd9d8758ca2a38ed8a2c9ed9f45285b628ec7697a96972d",
+      "missingBefore": 8
+    },
+    {
+      "presetId": "autonomous-run-governance",
+      "manifestSha256": "a49da0425f097a0d6cee192add636f60f813cfdf541c82c688e58564a0c7e418",
+      "file": "templates/constitution-addendum.md",
+      "sha256": "aad0ac1747fbc7d8aaddaa8227e453a120e45aed913440164409b42701dc6add",
+      "missingBefore": 0
+    },
+    {
+      "presetId": "cross-platform-governance",
+      "manifestSha256": "0d2ffe805229bfa2c43eefb20531c9da19b978842195e12a9e2c645e106be8e1",
+      "file": "templates/constitution-addendum.md",
+      "sha256": "403c4942711baff5321617225870fb8cc53f6c8f13f8f5554382556a96dbc094",
+      "missingBefore": 9
+    },
+    {
+      "presetId": "isaqb-architecture-governance",
+      "manifestSha256": "aa4192f29ec90df9c289836e54515cd776094eee2c74f70c21dd60fa4828b9f1",
+      "file": "templates/constitution-addendum.md",
+      "sha256": "d82697f814c6a917485a08b7c285cb097b0243eb5dcdbd7169f8dd2837639edf",
+      "missingBefore": 6
+    },
+    {
+      "presetId": "project-statistics-governance",
+      "manifestSha256": "146039ad8113b8d348acb4197ead383419fd8f2b4db310ccdc8ea3eab4917362",
+      "file": "templates/constitution-addendum.md",
+      "sha256": "53e954d5eeaae301f5c8bb10f43646cc7262524f870f93185f69ef86bb8ad6df",
+      "missingBefore": 0
+    },
+    {
+      "presetId": "security-governance",
+      "manifestSha256": "eba1e48539ff3cbe1d0710bd7db1fdb17d29c18ce63e77edb0c26d556ea5e2aa",
+      "file": "templates/constitution-addendum.md",
+      "sha256": "9f7e9f36ddb436e8d31f9e7d302a0932e21beec4904b82a2f5b4693fc7f69872",
+      "missingBefore": 14
+    }
+  ],
+  "migrationRequired": true,
+  "installedVersion": "0.1.6"
+}

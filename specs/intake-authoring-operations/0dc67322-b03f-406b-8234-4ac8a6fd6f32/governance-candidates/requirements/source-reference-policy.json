@@ -1,0 +1,109 @@
+{
+  "schemaVersion": "2.0",
+  "policyId": "tuivision-source-reference-v2",
+  "effectiveMode": "Prospective",
+  "sourceRoles": [
+    {
+      "order": 1,
+      "id": "TuiVisionProductContract",
+      "normative": true,
+      "purpose": "CurrentProductSemantics"
+    },
+    {
+      "order": 2,
+      "id": "MagiblotModernDesignReference",
+      "normative": false,
+      "purpose": "ModernArchitectureAndImplementationIdeas"
+    },
+    {
+      "order": 3,
+      "id": "BorlandTv203HistoricalIntent",
+      "normative": false,
+      "purpose": "HistoricalIntentAndCompatibilityBoundary"
+    },
+    {
+      "order": 4,
+      "id": "IndependentComparison",
+      "normative": false,
+      "purpose": "FreeVisionAndTerminalGuiComparison"
+    },
+    {
+      "order": 5,
+      "id": "ConsumerEvidence",
+      "normative": false,
+      "purpose": "TvDemosTvFmAndTuiVisionExamples"
+    }
+  ],
+  "magiblot": {
+    "repository": "https://github.com/magiblot/tvision.git",
+    "commit": "af3a4295a88502aef39fc7e2b238c7d078d34688",
+    "tree": "54d17f6848523c81c0225273e05324f6a201095c",
+    "copyrightSha256": "66220baeb9761b723fba913b74cf8257621a65c38cadb941fbb5bc181104b548",
+    "movingBranchesAllowed": false,
+    "pinUpdateMode": "SeparateReadOnlyProvenanceAndDeltaReview"
+  },
+  "workflow": [
+    "ReadCurrentTuiVisionContract",
+    "ReviewRelevantMagiblotFilesAtApprovedPin",
+    "ReviewRelevantTv203ImplementationAndHeaders",
+    "ReviewConsumersAndIndependentImplementationsWhenMaterial",
+    "RecordExactlyOneDisposition"
+  ],
+  "dispositions": [
+    "AdoptModernization",
+    "PreserveHistoricalIntent",
+    "IntentionalTuiVisionDeviation",
+    "N/A"
+  ],
+  "conflictRules": [
+    "ExistingTuiVisionContractRemainsBindingUntilApprovedChange",
+    "SourceRankAloneNeverResolvesConflict",
+    "MagiblotDoesNotRequireCppInheritanceMemoryLayoutOrSourceForm",
+    "MaterialHistoricalDeviationRequiresVisibleRationale"
+  ],
+  "provenance": {
+    "externalCheckout": "OutsideTrackedRepository",
+    "allowSourceCopy": false,
+    "allowedStoredEvidence": [
+      "Pin",
+      "Tree",
+      "ReviewedPaths",
+      "Hashes",
+      "OriginalShortSummaries",
+      "Permalinks"
+    ],
+    "licenseRepresentation": "MultipartNotRepositoryWideMIT"
+  },
+  "reevaluationTriggers": [
+    "ChangedTuiVisionProductContract",
+    "NewApprovedMagiblotPin",
+    "MateriallyNewConsumerEvidence"
+  ],
+  "requiredSurfaces": [
+    "docs/source-reference-policy.md",
+    ".specify/memory/constitution.md",
+    ".specify/templates/constitution-template.md",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "GEMINI.md",
+    ".github/copilot-instructions.md",
+    ".github/agents/copilot-instructions.md",
+    "Pflichtenheft.md",
+    ".specify/templates/spec-template.md",
+    ".specify/templates/plan-template.md",
+    ".specify/templates/tasks-template.md",
+    ".specify/templates/commands/plan.md"
+  ],
+  "productConformanceProfile": "requirements/tvision-conformance-profile.json",
+  "terminalGui": {
+    "repository": "https://github.com/tui-cs/Terminal.Gui.git",
+    "tag": "v2.6.0",
+    "tagObject": "6c107fd9334e02f21f1b44d78dc1a64b857a6908",
+    "commit": "5cc059119ba9d2c8d8d8db3bb2f7980d7cea6118",
+    "tree": "15570a1bea3ac58f7d97ea0cba977bcca15e29c5",
+    "role": "IndependentDotNetPlatformComparison",
+    "normative": false,
+    "runtimeDependency": false,
+    "movingBranchesAllowed": false
+  }
+}

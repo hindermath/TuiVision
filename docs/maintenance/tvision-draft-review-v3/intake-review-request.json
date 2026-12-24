@@ -1,0 +1,191 @@
+{
+  "schemaVersion": "1.1",
+  "reviewId": "b77b5ddb-f993-43f5-8932-bf2a990b98d6",
+  "mode": "Series",
+  "policy": "level2-lastenheft",
+  "targets": [
+    {
+      "path": "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/staging/intakes/Lastenheft_Tvision-Konformitaetsprofil.md",
+      "role": "Root"
+    },
+    {
+      "path": "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/staging/intakes/Lastenheft_Tvision-Host-Terminalbetrieb.md",
+      "role": "Foundation"
+    },
+    {
+      "path": "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/staging/intakes/Lastenheft_Tvision-Tvdemo-Kern.md",
+      "role": "Pilot"
+    },
+    {
+      "path": "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/staging/intakes/Lastenheft_Tvision-Views-Desktop-Darstellung.md",
+      "role": "Framework"
+    },
+    {
+      "path": "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/staging/intakes/Lastenheft_Tvision-Dialoge-Controls.md",
+      "role": "Framework"
+    },
+    {
+      "path": "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/staging/intakes/Lastenheft_Tvision-Editor-Dateien.md",
+      "role": "Framework"
+    },
+    {
+      "path": "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/staging/intakes/Lastenheft_Tvision-Ressourcen-Hilfe.md",
+      "role": "Framework"
+    },
+    {
+      "path": "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/staging/intakes/Lastenheft_Tvision-Gesamtabnahme.md",
+      "role": "Closure"
+    }
+  ],
+  "series": {
+    "orderedTargetPaths": [
+      "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/staging/intakes/Lastenheft_Tvision-Konformitaetsprofil.md",
+      "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/staging/intakes/Lastenheft_Tvision-Host-Terminalbetrieb.md",
+      "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/staging/intakes/Lastenheft_Tvision-Tvdemo-Kern.md",
+      "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/staging/intakes/Lastenheft_Tvision-Views-Desktop-Darstellung.md",
+      "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/staging/intakes/Lastenheft_Tvision-Dialoge-Controls.md",
+      "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/staging/intakes/Lastenheft_Tvision-Editor-Dateien.md",
+      "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/staging/intakes/Lastenheft_Tvision-Ressourcen-Hilfe.md",
+      "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/staging/intakes/Lastenheft_Tvision-Gesamtabnahme.md"
+    ],
+    "roots": [
+      "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/staging/intakes/Lastenheft_Tvision-Konformitaetsprofil.md"
+    ],
+    "dependencies": [
+      {
+        "kind": "HardCompletionGate",
+        "from": "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/staging/intakes/Lastenheft_Tvision-Konformitaetsprofil.md",
+        "to": "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/staging/intakes/Lastenheft_Tvision-Host-Terminalbetrieb.md"
+      },
+      {
+        "kind": "HardCompletionGate",
+        "from": "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/staging/intakes/Lastenheft_Tvision-Host-Terminalbetrieb.md",
+        "to": "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/staging/intakes/Lastenheft_Tvision-Tvdemo-Kern.md"
+      },
+      {
+        "kind": "HardCompletionGate",
+        "from": "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/staging/intakes/Lastenheft_Tvision-Tvdemo-Kern.md",
+        "to": "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/staging/intakes/Lastenheft_Tvision-Views-Desktop-Darstellung.md"
+      },
+      {
+        "kind": "HardCompletionGate",
+        "from": "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/staging/intakes/Lastenheft_Tvision-Views-Desktop-Darstellung.md",
+        "to": "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/staging/intakes/Lastenheft_Tvision-Dialoge-Controls.md"
+      },
+      {
+        "kind": "HardCompletionGate",
+        "from": "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/staging/intakes/Lastenheft_Tvision-Dialoge-Controls.md",
+        "to": "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/staging/intakes/Lastenheft_Tvision-Editor-Dateien.md"
+      },
+      {
+        "kind": "HardCompletionGate",
+        "from": "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/staging/intakes/Lastenheft_Tvision-Dialoge-Controls.md",
+        "to": "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/staging/intakes/Lastenheft_Tvision-Ressourcen-Hilfe.md"
+      },
+      {
+        "kind": "HardCompletionGate",
+        "from": "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/staging/intakes/Lastenheft_Tvision-Editor-Dateien.md",
+        "to": "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/staging/intakes/Lastenheft_Tvision-Gesamtabnahme.md"
+      },
+      {
+        "kind": "HardCompletionGate",
+        "from": "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/staging/intakes/Lastenheft_Tvision-Ressourcen-Hilfe.md",
+        "to": "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/staging/intakes/Lastenheft_Tvision-Gesamtabnahme.md"
+      },
+      {
+        "kind": "PreferredSerialOrder",
+        "from": "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/staging/intakes/Lastenheft_Tvision-Editor-Dateien.md",
+        "to": "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/staging/intakes/Lastenheft_Tvision-Ressourcen-Hilfe.md"
+      }
+    ]
+  },
+  "campaign": {
+    "manifestPath": "N/A",
+    "workers": [],
+    "operatorExceptions": []
+  },
+  "scope": "DraftContentOnly",
+  "authorization": {
+    "activation": false,
+    "implementation": false
+  },
+  "seriesId": "0dc67322-b03f-406b-8234-200000000001",
+  "context": [
+    {
+      "path": "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/operation.json",
+      "normalizedSha256": "78c9d5fed608f33b8e1dfb04421ae01895ef5ad0b9a9545bbc0625f6f6f2cfd7"
+    },
+    {
+      "path": "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/proposal.json",
+      "normalizedSha256": "ade7dad26b76e5baf1e9148034e2d86ce55f891500866c9a0781195d6c4cb7e1"
+    },
+    {
+      "path": "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/modules.md",
+      "normalizedSha256": "33dbd34a6c1bb44db8e71ddaed49aefd61f3123eac0257a88f102bd3b61c8429"
+    },
+    {
+      "path": "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/terms.md",
+      "normalizedSha256": "e6fc930760bd3c77c2d8911148a90e37b2859d5672729cd22b0fb2b3d21d151a"
+    },
+    {
+      "path": "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/README.md",
+      "normalizedSha256": "3d3cbd2abd6fa14af231eead460c565646f54eec13ae00021573745e72542fdb"
+    },
+    {
+      "path": "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/approved-decisions.md",
+      "normalizedSha256": "5dd315c2abf44e6b945a9eb1b4b7e2e26c7b52c0aef4fd34975d71319ba78746"
+    },
+    {
+      "path": "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/common-contract.md",
+      "normalizedSha256": "394c2da95123860be5c8e31c55d397d99688d09068543cd30274d89c5a9584c7"
+    },
+    {
+      "path": "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/reference-review.md",
+      "normalizedSha256": "b724bcdefb07556d6bb785446a14f5c17126fb2254fe968c2d20e3863d47cceb"
+    },
+    {
+      "path": "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/dependency-map.md",
+      "normalizedSha256": "a871a230ee48ff5594d78b2d29edb9bab4c310343e2f09696217c178b17089ed"
+    },
+    {
+      "path": "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/conformance-inventory.json",
+      "normalizedSha256": "769d75ccac52f0185047cb01cb19b186bd59281f6c6f349020795e4639e40288"
+    },
+    {
+      "path": "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/conformance-inventory.md",
+      "normalizedSha256": "6a5e7281c609749f7b219bb8118635b516f5b6e1934ae81ea106b63e5f6c6f4f"
+    },
+    {
+      "path": "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/series-proposal.json",
+      "normalizedSha256": "27875ea587524c61d5b7ec610131ecfd09ced90cd0e8a365d59023735c4a91e5"
+    },
+    {
+      "path": "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/staging/intake-review-handoff.md",
+      "normalizedSha256": "0f03c345a31439bf025f9e7ef3404d2b9d3200bcc0764f87a44efe5ba2ea605b"
+    },
+    {
+      "path": "requirements/intake-governance-config.json",
+      "normalizedSha256": "1b4034c498c957c579f757103e37594a04428695d4c0e75a5d20b55f6960b42e"
+    },
+    {
+      "path": "requirements/tvision-conformance-profile.json",
+      "normalizedSha256": "4a9ee3c3be210488e3de559e048ede2d5514eccb4ddc89b78575a65720bf048e"
+    },
+    {
+      "path": "requirements/tvision-conformance-inventory.json",
+      "normalizedSha256": "1b19dfe4a86769980e0fc238206d0aede5bf9e4e767bbb54ae82301d7090b27f"
+    },
+    {
+      "path": ".specify/intake-review-policy.json",
+      "normalizedSha256": "e6da05fc6873e49cc540d08f66b63327d1f5b80b8ceb1b0935bc9aa2aa3900aa"
+    },
+    {
+      "path": "constitution.md",
+      "normalizedSha256": "c74a565ae08576dd8de4c0199d3394b0b60406a15cf70847eb4f34496e52d085"
+    },
+    {
+      "path": ".specify/memory/constitution.md",
+      "normalizedSha256": "c74a565ae08576dd8de4c0199d3394b0b60406a15cf70847eb4f34496e52d085"
+    }
+  ]
+}

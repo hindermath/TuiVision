@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "1.0",
+  "documentType": "IntakeOperation",
+  "operationId": "97fbf552-1986-4ca0-a8e0-b2a4ac19c539",
+  "type": "CreateSeries",
+  "status": "Proposed",
+  "createdAt": "2026-12-24T15:09:55Z",
+  "authorityEvidence": "IAD011–IAD015. Draft revision and content review only. No activation or implementation.",
+  "proposalPath": "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/proposal.json",
+  "proposalNormalizedSha256": "ade7dad26b76e5baf1e9148034e2d86ce55f891500866c9a0781195d6c4cb7e1",
+  "approval": {
+    "approved": false,
+    "approvedBy": "N/A",
+    "approvedAt": "N/A",
+    "evidence": "N/A"
+  },
+  "stagingDirectory": "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/staging",
+  "intendedTargets": [
+    "requirements/intakes/active/Lastenheft_Tvision-Konformitaetsprofil.md",
+    "requirements/intakes/active/Lastenheft_Tvision-Host-Terminalbetrieb.md",
+    "requirements/intakes/active/Lastenheft_Tvision-Tvdemo-Kern.md",
+    "requirements/intakes/active/Lastenheft_Tvision-Views-Desktop-Darstellung.md",
+    "requirements/intakes/active/Lastenheft_Tvision-Dialoge-Controls.md",
+    "requirements/intakes/active/Lastenheft_Tvision-Editor-Dateien.md",
+    "requirements/intakes/active/Lastenheft_Tvision-Ressourcen-Hilfe.md",
+    "requirements/intakes/active/Lastenheft_Tvision-Gesamtabnahme.md"
+  ],
+  "validatedTargets": [],
+  "publishedTargets": [],
+  "rollbackBoundary": "Only new draft bundle files; no active target changes before final validations and exact approvals",
+  "failure": {
+    "class": "N/A",
+    "message": "N/A"
+  },
+  "nextAction": "Review draft 3. No publication authorized."
+}

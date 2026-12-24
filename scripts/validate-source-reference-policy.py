@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import copy
 import json
+import hashlib
 import re
 import sys
 from pathlib import Path, PurePosixPath
@@ -14,10 +15,12 @@ from pathlib import Path, PurePosixPath
 MAX_BYTES = 65_536
 EXPECTED_ROOT_KEYS = {
     "schemaVersion",
+    "productConformanceProfile",
     "policyId",
     "effectiveMode",
     "sourceRoles",
     "magiblot",
+    "terminalGui",
     "workflow",
     "dispositions",
     "conflictRules",
@@ -71,8 +74,19 @@ EXPECTED_SURFACES = [
     ".specify/templates/tasks-template.md",
     ".specify/templates/commands/plan.md",
 ]
-EXPECTED_PIN = "57b6f56b38e0ee75240a80a10ee0e11470c24693"
-EXPECTED_TREE = "96dd03873955689ff0a79f6c8107a8148fe1ebd6"
+EXPECTED_GUI = {
+    "repository": "https://github.com/tui-cs/Terminal.Gui.git",
+    "tag": "v2.6.0",
+    "tagObject": "6c107fd9334e02f21f1b44d78dc1a64b857a6908",
+    "commit": "5cc059119ba9d2c8d8d8db3bb2f7980d7cea6118",
+    "tree": "15570a1bea3ac58f7d97ea0cba977bcca15e29c5",
+    "role": "IndependentDotNetPlatformComparison",
+    "normative": False,
+    "runtimeDependency": False,
+    "movingBranchesAllowed": False
+}
+EXPECTED_PIN = "af3a4295a88502aef39fc7e2b238c7d078d34688"
+EXPECTED_TREE = "54d17f6848523c81c0225273e05324f6a201095c"
 EXPECTED_COPYRIGHT = "66220baeb9761b723fba913b74cf8257621a65c38cadb941fbb5bc181104b548"
 
 
@@ -100,8 +114,8 @@ def validate_policy(data: dict, repo: Path, check_surfaces: bool) -> list[tuple[
 
     if set(data) != EXPECTED_ROOT_KEYS:
         add(errors, "SRP010", "root keys must match the closed policy schema")
-    if data.get("schemaVersion") != "1.0" or data.get("policyId") != "tuivision-source-reference-v1":
-        add(errors, "SRP002", "schemaVersion and policyId must match version 1")
+    if data.get("schemaVersion") != "2.0" or data.get("policyId") != "tuivision-source-reference-v2":
+        add(errors, "SRP002", "schemaVersion and policyId must match version 2")
 
     actual_roles = []
     for role in data.get("sourceRoles", []) if isinstance(data.get("sourceRoles"), list) else []:
@@ -123,6 +137,11 @@ def validate_policy(data: dict, repo: Path, check_surfaces: bool) -> list[tuple[
         add(errors, "SRP004", "Magiblot repository, pin, tree, copyright hash, or update mode drifted")
     if magiblot.get("movingBranchesAllowed") is not False:
         add(errors, "SRP009", "moving branches must never be accepted as evidence")
+
+    if data.get("terminalGui") != EXPECTED_GUI or any(
+        data["terminalGui"][k] is not False for k in ("normative", "runtimeDependency", "movingBranchesAllowed")
+    ):
+        add(errors, "SRP012", "Terminal.Gui tag, revision, role or dependency boundary drifted")
 
     if data.get("workflow") != EXPECTED_WORKFLOW:
         add(errors, "SRP003", "source-review workflow differs from the required order")
@@ -152,6 +171,9 @@ def validate_policy(data: dict, repo: Path, check_surfaces: bool) -> list[tuple[
             "<!-- source-reference-policy:end -->",
             EXPECTED_PIN,
             EXPECTED_TREE,
+            "Terminal.Gui v2.6.0",
+            EXPECTED_GUI["commit"],
+            EXPECTED_GUI["tree"],
             "AdoptModernization",
             "PreserveHistoricalIntent",
             "IntentionalTuiVisionDeviation",
@@ -175,9 +197,73 @@ def validate_policy(data: dict, repo: Path, check_surfaces: bool) -> list[tuple[
             if content.count(tokens[0]) != 1 or content.count(tokens[1]) != 1:
                 add(errors, "SRP008", f"required marker pair is missing or duplicated in {relative}")
                 continue
-            missing = [token for token in tokens[2:] if token not in content]
+            block = content.split(tokens[0], 1)[1].split(tokens[1], 1)[0]
+            missing = [token for token in tokens[2:] if token not in block]
             if missing:
                 add(errors, "SRP008", f"required policy tokens are missing in {relative}")
+
+    # DE: Festes lokales Profil pruefen, ohne Laufrechte zu erteilen.
+    # EN: Check the fixed local profile without granting execution.
+    profile_relative = "requirements/tvision-conformance-profile.json"
+    if data.get("productConformanceProfile") != profile_relative:
+        add(errors, "SRP011", "product conformance profile binding drifted")
+    else:
+        try:
+            profile_path = repo / profile_relative
+            if any(part.is_symlink() for part in [profile_path, profile_path.parent]):
+                raise ValueError("profile symlink is not allowed")
+            if not profile_path.resolve().is_relative_to(repo.resolve()):
+                raise ValueError("profile resolves outside repository")
+            profile = read_json(profile_path)
+            # DE: Inventar nur lokal und begrenzt lesen. EN: Limit local inventory reads.
+            relative = "requirements/tvision-conformance-inventory.json"
+            inventory_path = repo / relative
+            if (profile.get("inventoryPath") != relative or inventory_path.is_symlink()
+                or inventory_path.stat().st_size > 2_000_000):
+                raise ValueError("invalid inventory path or size")
+            raw = inventory_path.read_bytes()
+            inventory = json.loads(raw.decode("utf-8"))
+            if (hashlib.sha256(raw).hexdigest() != profile.get("inventorySha256")
+                or inventory.get("reference", {}).get("commit") != EXPECTED_PIN
+                or inventory.get("reference", {}).get("tree") != EXPECTED_TREE
+                or inventory.get("terminalGui") != EXPECTED_GUI
+                or profile.get("terminalGui") != EXPECTED_GUI
+                or any(profile["terminalGui"][k] is not False for k in ("normative", "runtimeDependency", "movingBranchesAllowed"))
+                or profile.get("hostEvidence") != ["SelectedDriver", "InputPath", "SizeDetection", "Fallback", "RestoredModes"]):
+                raise ValueError("inventory, source or host evidence binding drifted")
+            if (profile.get("schemaVersion") != "1.0"
+                or profile.get("profileId") != "tvision-desktop-alignment-v1"
+                or profile.get("scope") != "RelevantDesktopFrameworkInStages"
+                or profile.get("productNorm") != "AcceptedTuiVisionContracts"
+                or profile.get("effectiveMode") != "Prospective"
+                or profile.get("importMode") != "SelectedPinnedContractsAsTuiVisionRequirements"
+                or profile.get("reference", {}).get("commit") != EXPECTED_PIN
+                or profile.get("reference", {}).get("tree") != EXPECTED_TREE
+                or profile.get("reference", {}).get("repository") != "https://github.com/magiblot/tvision.git"
+                or profile.get("axes") != ["Interaction", "Components", "PublicApi"]
+                or profile.get("platformPolicy", {}).get("primary") != "macOS"
+                or profile.get("platformPolicy", {}).get("secondary") != ["NativeWindows", "WSL2Ubuntu"]
+                or profile.get("platformPolicy", {}).get("standaloneLinuxAcceptanceImplied") is not False
+                or profile.get("implementation", {}).get("nativeOsCallsAllowed") is not True
+                or profile.get("implementation", {}).get("language") != "C#"
+                or profile.get("implementation", {}).get("runtime") != ".NET 11"
+                or profile.get("implementation", {}).get("interopBoundary") != "EncapsulatedPlatformAdapters"
+                or profile.get("implementation", {}).get("nativeTvisionDependencyAllowed") is not False
+                or profile.get("implementation", {}).get("sourceCopyAllowed") is not False
+                or profile.get("delivery", {}).get("pilotAcceptanceBeforeBroadAlignment") is not True
+                or profile.get("delivery", {}).get("firstAcceptance") != "BoundedTvdemoCore"
+                or profile.get("delivery", {}).get("priorityOverEvidenceFollowUp") is not True
+                or profile.get("compatibility", {}).get("targetedApiBreaksAllowed") is not True
+                or profile.get("compatibility", {}).get("targetedFormatBreaksAllowed") is not True
+                or profile.get("compatibility", {}).get("historicalEvidence") != "PreserveUnchanged"
+                or profile.get("quality", {}).get("solution") != "TuiVision.sln"
+                or profile.get("quality", {}).get("lineCoveragePerGateAssembly") != 70
+                or profile.get("quality", {}).get("accessibility") != "WCAG22AAWhereApplicable"
+                or profile.get("quality", {}).get("docfxRequiresA11y") is not True
+                or profile.get("authority") != "RequirementsOnlyNoImplicitExecution"):
+                raise ValueError("conformance profile violates approved product boundaries")
+        except (OSError, UnicodeError, ValueError, AttributeError) as exc:
+            add(errors, "SRP011", str(exc))
 
     return errors
 

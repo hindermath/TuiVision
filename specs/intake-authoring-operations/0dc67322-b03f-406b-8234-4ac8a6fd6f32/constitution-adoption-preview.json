@@ -1,0 +1,105 @@
+{
+  "approvalSha256": "fb99b9dcab2f2f710e67be477d5bde4760a640c9dbbcc681b0e67e06fe8cc732",
+  "candidateSha256": "a379878f4cd01983b806689eca0c2eea7922e2742cac33390f6b497b252570c2",
+  "changedPaths": [],
+  "contextSha256": "12902879f6bc1caada3316458171c8bd4a85e1552a1bbd488f22452d48c7bbbd",
+  "installedAddenda": [
+    {
+      "file": "templates/constitution-addendum.md",
+      "manifestSha256": "6d95e3a0a7932226030403d23c5a1e61f2864dc66bf42d033a4a8907594e7d2e",
+      "presetId": "a11y-governance",
+      "sha256": "685a8d7ca35e465cc6b714ce4167167eb8254dac881e9a0499dd34dc99131976"
+    },
+    {
+      "file": "templates/constitution-addendum.md",
+      "manifestSha256": "0e8ca0a24c608d7b1131e4ed5e8d78e809b82dca5c0939ba0a5730f033864bde",
+      "presetId": "agent-parity-governance",
+      "sha256": "b4b03714cae3e5f1b3726c8e4066f864fb8c0c50afe7257bd379dc3b0e8210e1"
+    },
+    {
+      "file": "templates/constitution-addendum.md",
+      "manifestSha256": "5b136aeaf0826185829394f8297751702b901673443d3f9c67cdd24643e93c63",
+      "presetId": "architecture-governance",
+      "sha256": "c9ebba76b2cce16bedd9d8758ca2a38ed8a2c9ed9f45285b628ec7697a96972d"
+    },
+    {
+      "file": "templates/constitution-addendum.md",
+      "manifestSha256": "a49da0425f097a0d6cee192add636f60f813cfdf541c82c688e58564a0c7e418",
+      "presetId": "autonomous-run-governance",
+      "sha256": "aad0ac1747fbc7d8aaddaa8227e453a120e45aed913440164409b42701dc6add"
+    },
+    {
+      "file": "templates/constitution-addendum.md",
+      "manifestSha256": "0d2ffe805229bfa2c43eefb20531c9da19b978842195e12a9e2c645e106be8e1",
+      "presetId": "cross-platform-governance",
+      "sha256": "403c4942711baff5321617225870fb8cc53f6c8f13f8f5554382556a96dbc094"
+    },
+    {
+      "file": "templates/constitution-addendum.md",
+      "manifestSha256": "aa4192f29ec90df9c289836e54515cd776094eee2c74f70c21dd60fa4828b9f1",
+      "presetId": "isaqb-architecture-governance",
+      "sha256": "d82697f814c6a917485a08b7c285cb097b0243eb5dcdbd7169f8dd2837639edf"
+    },
+    {
+      "file": "templates/constitution-addendum.md",
+      "manifestSha256": "146039ad8113b8d348acb4197ead383419fd8f2b4db310ccdc8ea3eab4917362",
+      "presetId": "project-statistics-governance",
+      "sha256": "53e954d5eeaae301f5c8bb10f43646cc7262524f870f93185f69ef86bb8ad6df"
+    },
+    {
+      "file": "templates/constitution-addendum.md",
+      "manifestSha256": "eba1e48539ff3cbe1d0710bd7db1fdb17d29c18ce63e77edb0c26d556ea5e2aa",
+      "presetId": "security-governance",
+      "sha256": "9f7e9f36ddb436e8d31f9e7d302a0932e21beec4904b82a2f5b4693fc7f69872"
+    }
+  ],
+  "issues": [],
+  "legacyCommit": "35455b3ef7999d03fa50794a08eda526f2df489f",
+  "level": 2,
+  "memorySha256": "2e88572740c33f3f4df4c565c87f62a3f86f9b3459eec99d4c35eb9038221f95",
+  "operation": "AdoptLegacy",
+  "parent": {
+    "commit": "ea76a08abbc49812f1a80e70439610906dd6cb07",
+    "sha256": "c7d4dc35bdcc65c353875733dcc66bcfbe70d466ab1b740f9b156104e6d22c43"
+  },
+  "plannedPaths": [
+    "constitution.md",
+    ".specify/memory/constitution.md"
+  ],
+  "registration": {
+    "parentRowSha256": "33cf83a92b97ee80ce066a3520fc21754783d859762f8868924ccb9061208d0a",
+    "registeredRowSha256": "188e17fe894b7b2265bfb12e4ffc43f018639da61f5e81b8fedb05d07fd7a1a9",
+    "registryCommit": "8f9de628e2c9a97d87e55e7c006728f0caaf6c68",
+    "registrySha256": "7174c1c983cee54bf0d79db982e579ce3f01dba774b8bc1bbe2c1aeff372cb4f",
+    "repositoryId": "tui-vision",
+    "validatedOrigin": "https://github.com/hindermath/TuiVision.git",
+    "validatedParentOrigin": "https://github.com/hindermath/rider-baseline.git"
+  },
+  "repositoryMode": "ManagedHierarchy",
+  "result": "Pass",
+  "rootSha256": "2e88572740c33f3f4df4c565c87f62a3f86f9b3459eec99d4c35eb9038221f95",
+  "schemaVersion": "1.0",
+  "scope": "InstalledPresetPreviewOnly",
+  "entryPoints": [
+    "PowerShell",
+    "Bash"
+  ],
+  "installedVersion": "0.1.6",
+  "approved": false,
+  "applied": false,
+  "proofBoundary": "Selected fields from identical shell output. Machine-specific paths and identifiers omitted. Repeat the preview on the same host before applying.",
+  "release": {
+    "url": "https://github.com/hindermath/spec-kit-preset-constitution-governance/releases/tag/v0.1.6",
+    "tagObject": "dccf9e73c4eeba9fa385c07a44d9f324a41270f8",
+    "commit": "13f6f9709f9c79e1a24adb10755b2b8eae10b461",
+    "releaseRun": 51576017042,
+    "pullRequest": 16,
+    "assets": {
+      "constitution-governance-v0.1.6.spdx.json": "sha256:470e8fb614141b6947492ee62f4185cde2d914b10bfaa7f57032deb79638322d",
+      "constitution-governance-v0.1.6.zip": "sha256:164baf5235fc1cb432059af37c57907dea6f96d2705c39bfa34887a3489a07f3",
+      "SHA256SUMS": "sha256:57a5c1a812c035584f33243793f23f30be1cb67b8d1818a9cf924dbaea9078bd"
+    },
+    "attestation": "VerifiedWithGitHubCLI",
+    "allFilesMatchCommit": 28
+  }
+}

@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "1.0",
-  "policyId": "tuivision-source-reference-v1",
+  "schemaVersion": "2.0",
+  "policyId": "tuivision-source-reference-v2",
   "effectiveMode": "Prospective",
   "sourceRoles": [
     {
@@ -36,8 +36,8 @@
   ],
   "magiblot": {
     "repository": "https://github.com/magiblot/tvision.git",
-    "commit": "57b6f56b38e0ee75240a80a10ee0e11470c24693",
-    "tree": "96dd03873955689ff0a79f6c8107a8148fe1ebd6",
+    "commit": "af3a4295a88502aef39fc7e2b238c7d078d34688",
+    "tree": "54d17f6848523c81c0225273e05324f6a201095c",
     "copyrightSha256": "66220baeb9761b723fba913b74cf8257621a65c38cadb941fbb5bc181104b548",
     "movingBranchesAllowed": false,
     "pinUpdateMode": "SeparateReadOnlyProvenanceAndDeltaReview"
@@ -93,5 +93,17 @@
     ".specify/templates/plan-template.md",
     ".specify/templates/tasks-template.md",
     ".specify/templates/commands/plan.md"
-  ]
+  ],
+  "productConformanceProfile": "requirements/tvision-conformance-profile.json",
+  "terminalGui": {
+    "repository": "https://github.com/tui-cs/Terminal.Gui.git",
+    "tag": "v2.6.0",
+    "tagObject": "6c107fd9334e02f21f1b44d78dc1a64b857a6908",
+    "commit": "5cc059119ba9d2c8d8d8db3bb2f7980d7cea6118",
+    "tree": "15570a1bea3ac58f7d97ea0cba977bcca15e29c5",
+    "role": "IndependentDotNetPlatformComparison",
+    "normative": false,
+    "runtimeDependency": false,
+    "movingBranchesAllowed": false
+  }
 }

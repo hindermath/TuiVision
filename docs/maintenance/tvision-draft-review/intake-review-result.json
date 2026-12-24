@@ -1,0 +1,200 @@
+{
+  "schemaVersion": "1.1",
+  "reviewId": "3a068377-250c-4ff9-b877-08d4489d5b23",
+  "mode": "Series",
+  "policy": "level2-lastenheft",
+  "status": "NeedsRemediation",
+  "reviewedAt": "2026-12-24T14:55:56Z",
+  "scope": "DraftContentOnly",
+  "repository": {
+    "root": ".",
+    "head": "35455b3ef7999d03fa50794a08eda526f2df489f"
+  },
+  "requestEvidence": {
+    "path": "docs/maintenance/tvision-draft-review/intake-review-request.json",
+    "normalizedSha256": "9247dbfb60c5f808f1264a60f0018e600162a83c047de84a9d5cb74256d4efef"
+  },
+  "targets": [
+    {
+      "path": "specs/intake-authoring-operations/0dc67322-b03f-406b-8234-4ac8a6fd6f32/staging/intakes/Lastenheft_Tvision-Konformitaetsprofil.md",
+      "role": "Root",
+      "gitBlob": "N/A",
+      "normalizedSha256": "73e3245b7116085aa4cfd212d57c77f702debe69aa49d50f0cabcc08a4ce90c3",
+      "intakeId": "0dc67322-b03f-406b-8234-100000000001"
+    },
+    {
+      "path": "specs/intake-authoring-operations/0dc67322-b03f-406b-8234-4ac8a6fd6f32/staging/intakes/Lastenheft_Tvision-Host-Terminalbetrieb.md",
+      "role": "Foundation",
+      "gitBlob": "N/A",
+      "normalizedSha256": "19ceb112482a860c22ce98876db1ad96c238c92bfae445ad6472e9a16d247d92",
+      "intakeId": "0dc67322-b03f-406b-8234-100000000002"
+    },
+    {
+      "path": "specs/intake-authoring-operations/0dc67322-b03f-406b-8234-4ac8a6fd6f32/staging/intakes/Lastenheft_Tvision-Tvdemo-Kern.md",
+      "role": "Pilot",
+      "gitBlob": "N/A",
+      "normalizedSha256": "d616c2598e723321f58d44917b55089567e86af9a01a92d21cbbe5b03f678f42",
+      "intakeId": "0dc67322-b03f-406b-8234-100000000003"
+    },
+    {
+      "path": "specs/intake-authoring-operations/0dc67322-b03f-406b-8234-4ac8a6fd6f32/staging/intakes/Lastenheft_Tvision-Views-Desktop-Darstellung.md",
+      "role": "Framework",
+      "gitBlob": "N/A",
+      "normalizedSha256": "4239ca4fd123f581e878ce420a40b6c5fc508e5d370268d38683aa88456f2b70",
+      "intakeId": "0dc67322-b03f-406b-8234-100000000004"
+    },
+    {
+      "path": "specs/intake-authoring-operations/0dc67322-b03f-406b-8234-4ac8a6fd6f32/staging/intakes/Lastenheft_Tvision-Dialoge-Controls.md",
+      "role": "Framework",
+      "gitBlob": "N/A",
+      "normalizedSha256": "7a6a2283150fe06f2d62e4f759fa8b1dbeb63bd123b54180b4f7ef222233e9b3",
+      "intakeId": "0dc67322-b03f-406b-8234-100000000005"
+    },
+    {
+      "path": "specs/intake-authoring-operations/0dc67322-b03f-406b-8234-4ac8a6fd6f32/staging/intakes/Lastenheft_Tvision-Editor-Dateien.md",
+      "role": "Framework",
+      "gitBlob": "N/A",
+      "normalizedSha256": "df23c9acde251cab427e8793a1788e0d778923b38ccb9480b3dff9e1b40f2500",
+      "intakeId": "0dc67322-b03f-406b-8234-100000000006"
+    },
+    {
+      "path": "specs/intake-authoring-operations/0dc67322-b03f-406b-8234-4ac8a6fd6f32/staging/intakes/Lastenheft_Tvision-Ressourcen-Hilfe.md",
+      "role": "Framework",
+      "gitBlob": "N/A",
+      "normalizedSha256": "f068430acb7d37153ac2b6e60cb912c5c887bf078d7963ba94eea74b2201dec3",
+      "intakeId": "0dc67322-b03f-406b-8234-100000000007"
+    },
+    {
+      "path": "specs/intake-authoring-operations/0dc67322-b03f-406b-8234-4ac8a6fd6f32/staging/intakes/Lastenheft_Tvision-Gesamtabnahme.md",
+      "role": "Closure",
+      "gitBlob": "N/A",
+      "normalizedSha256": "fbc668ddde46479c5e06af1e0e5a7fbf22f19b86781564c2b680cf503d30522d",
+      "intakeId": "0dc67322-b03f-406b-8234-100000000008"
+    }
+  ],
+  "coverage": {
+    "individual": [
+      "specs/intake-authoring-operations/0dc67322-b03f-406b-8234-4ac8a6fd6f32/staging/intakes/Lastenheft_Tvision-Konformitaetsprofil.md",
+      "specs/intake-authoring-operations/0dc67322-b03f-406b-8234-4ac8a6fd6f32/staging/intakes/Lastenheft_Tvision-Host-Terminalbetrieb.md",
+      "specs/intake-authoring-operations/0dc67322-b03f-406b-8234-4ac8a6fd6f32/staging/intakes/Lastenheft_Tvision-Tvdemo-Kern.md",
+      "specs/intake-authoring-operations/0dc67322-b03f-406b-8234-4ac8a6fd6f32/staging/intakes/Lastenheft_Tvision-Views-Desktop-Darstellung.md",
+      "specs/intake-authoring-operations/0dc67322-b03f-406b-8234-4ac8a6fd6f32/staging/intakes/Lastenheft_Tvision-Dialoge-Controls.md",
+      "specs/intake-authoring-operations/0dc67322-b03f-406b-8234-4ac8a6fd6f32/staging/intakes/Lastenheft_Tvision-Editor-Dateien.md",
+      "specs/intake-authoring-operations/0dc67322-b03f-406b-8234-4ac8a6fd6f32/staging/intakes/Lastenheft_Tvision-Ressourcen-Hilfe.md",
+      "specs/intake-authoring-operations/0dc67322-b03f-406b-8234-4ac8a6fd6f32/staging/intakes/Lastenheft_Tvision-Gesamtabnahme.md"
+    ],
+    "series": [
+      "IdentityAndOrder",
+      "HardAndPreferredDependencies",
+      "ScopeAndHandoffs",
+      "AcceptanceAndEvidence",
+      "ReferencesAndMigration",
+      "SecurityPrivacyAccessibility",
+      "AuthorityAndBlockedPrompts"
+    ],
+    "workers": []
+  },
+  "findings": [
+    {
+      "id": "IR001",
+      "severity": "High",
+      "category": "Acceptance",
+      "target": "specs/intake-authoring-operations/0dc67322-b03f-406b-8234-4ac8a6fd6f32/staging/intakes/Lastenheft_Tvision-Tvdemo-Kern.md",
+      "disposition": "Open",
+      "owner": "Pilotverantwortung / Pilot owner",
+      "evidence": "TVR03 FR-007, AC-004/005; TVR08 AC-003/005; delivery.pilotAcceptanceBeforeBroadAlignment",
+      "descriptionDe": "Offene Pflichtprüfungen sind kein Erfolg. Festlegen, welche Nachweise die Pilotabnahme sperren.",
+      "descriptionEn": "Define which missing results block pilot acceptance. Recording a gap cannot pass a required check.",
+      "reevaluationTrigger": "Explicit pass, fail and pending outcomes before TVR04 and at TVR08"
+    },
+    {
+      "id": "IR002",
+      "severity": "High",
+      "category": "Data integrity",
+      "target": "specs/intake-authoring-operations/0dc67322-b03f-406b-8234-4ac8a6fd6f32/staging/intakes/Lastenheft_Tvision-Editor-Dateien.md",
+      "disposition": "Open",
+      "owner": "Editorverantwortung / Editor owner",
+      "evidence": "TVR06 FR-002/004/006, AC-002; C023/C024; src/TuiVision.Controls/TFileEditor.cs:139-179",
+      "descriptionDe": "AC-002 schützt nur fremde Originaldateien. Ziel, ungespeicherte Änderungen und Konflikte getrennt prüfen.",
+      "descriptionEn": "AC-002 only protects unrelated originals. Cover the actual target, unsaved edits and conflicts.",
+      "reevaluationTrigger": "Cancellation, external changes, partial write and close with failed save have observable outcomes"
+    },
+    {
+      "id": "IR003",
+      "severity": "High",
+      "category": "Scope",
+      "target": "specs/intake-authoring-operations/0dc67322-b03f-406b-8234-4ac8a6fd6f32/staging/intakes/Lastenheft_Tvision-Gesamtabnahme.md",
+      "disposition": "Open",
+      "owner": "Produktverantwortung / Product owner",
+      "evidence": "TVR08 FR-002, AC-001/005; F16; delivery.firstModules",
+      "descriptionDe": "Die zusätzlich zu liefernden Module sind unbestimmt. Auswahl und prüfbare Liste verbindlich festlegen.",
+      "descriptionEn": "Additional modules are unspecified. Bind selection and an acceptance list.",
+      "reevaluationTrigger": "Approved scope or mandatory TVR01 decision with named outputs, owner and handoff to TVR08"
+    },
+    {
+      "id": "IR004",
+      "severity": "Medium",
+      "category": "Reference behavior",
+      "target": "specs/intake-authoring-operations/0dc67322-b03f-406b-8234-4ac8a6fd6f32/staging/intakes/Lastenheft_Tvision-Tvdemo-Kern.md",
+      "disposition": "Open",
+      "owner": "Pilotverantwortung / Pilot owner",
+      "evidence": "TVR03 FR-002/003/008, AC-001/002/006; pilotSources; examples/tvdemo/calendar.cpp:205-231,267-279, tvdemo2.cpp:203-217, tvdemo3.cpp:122-148, evntview.cpp:60-99",
+      "descriptionDe": "Fensterfunktionen, Mausziele und Verhalten des Event Viewer sind nicht eindeutig abnehmbar.",
+      "descriptionEn": "Specify per-window capabilities, mouse targets and observable Event Viewer behavior.",
+      "reevaluationTrigger": "Pinned viewer sources and tests for disabled commands, toggle, month input and window operations"
+    },
+    {
+      "id": "IR005",
+      "severity": "Medium",
+      "category": "Language parity",
+      "target": "specs/intake-authoring-operations/0dc67322-b03f-406b-8234-4ac8a6fd6f32/staging/intakes/Lastenheft_Tvision-Host-Terminalbetrieb.md",
+      "disposition": "Open",
+      "owner": "Plattformverantwortung / Platform owner",
+      "evidence": "TVR02 FR-007; implementation.interopBoundary; common-contract.md",
+      "descriptionDe": "Die deutsche Empfehlung für den Anwendungscode steht einem englischen Verbot direkter Betriebssystemaufrufe gegenüber.",
+      "descriptionEn": "The German recommendation differs from the English prohibition on direct OS calls in application code.",
+      "reevaluationTrigger": "Both versions require isolated platform adapters and a boundary check"
+    },
+    {
+      "id": "IR006",
+      "severity": "Medium",
+      "category": "Ownership",
+      "target": "specs/intake-authoring-operations/0dc67322-b03f-406b-8234-4ac8a6fd6f32/staging/intakes/Lastenheft_Tvision-Views-Desktop-Darstellung.md",
+      "disposition": "Open",
+      "owner": "Serienredaktion / Series editor",
+      "evidence": "TVR01 FR-002/003, AC-003; TVR04 FR-007; related contracts of TVR04/06/07/08; legacyContracts",
+      "descriptionDe": "TVR04 begrenzen und die Verweise auf die Vertragszuständigkeiten in TVR04, 06, 07 und 08 abstimmen.",
+      "descriptionEn": "Bound TVR04 and align contract references for stages 04, 06, 07 and 08 with inventory ownership.",
+      "reevaluationTrigger": "Each C001-C048 row has one accountable stage and cross-stage references show their purpose"
+    },
+    {
+      "id": "IR007",
+      "severity": "Medium",
+      "category": "Learner accessibility",
+      "target": "specs/intake-authoring-operations/0dc67322-b03f-406b-8234-4ac8a6fd6f32/staging/intakes/Lastenheft_Tvision-Konformitaetsprofil.md",
+      "disposition": "Open",
+      "owner": "Dokumentationsverantwortung / Documentation owner",
+      "evidence": "TVR01–TVR08 headers, evidence and prompts; common-contract.md, learner guidance",
+      "descriptionDe": "Ein Einführungsweg für Fachbegriffe, Werkzeuge und Status fehlt vor dem ersten Gebrauch.",
+      "descriptionEn": "Provide a first-use reading path for technical terms, tools and states.",
+      "reevaluationTrigger": "All eight drafts introduce key terms before use and retain equivalent bilingual guidance"
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q01",
+      "owner": "Produktverantwortung / Product owner",
+      "status": "Open",
+      "question": "Welche weiteren tvdemo-Module sind verbindlich oder soll TVR01 die Auswahl zur Freigabe vorlegen? / Which additional modules are mandatory, or should TVR01 submit the selection for approval?"
+    }
+  ],
+  "acceptedRisks": [],
+  "operatorExceptions": [],
+  "summary": {
+    "critical": 0,
+    "high": 3,
+    "medium": 4,
+    "low": 0
+  },
+  "supersedes": "N/A"
+}

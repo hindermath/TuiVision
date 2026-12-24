@@ -1,0 +1,189 @@
+{
+  "schemaVersion": "1.1",
+  "reviewId": "b77b5ddb-f993-43f5-8932-bf2a990b98d6",
+  "mode": "Series",
+  "policy": "level2-lastenheft",
+  "status": "Ready",
+  "reviewedAt": "2026-12-24T15:16:52Z",
+  "scope": "DraftContentOnly",
+  "authorization": {
+    "activation": false,
+    "implementation": false
+  },
+  "moduleListApproved": false,
+  "repository": {
+    "root": ".",
+    "head": "35455b3ef7999d03fa50794a08eda526f2df489f"
+  },
+  "requestEvidence": {
+    "path": "docs/maintenance/tvision-draft-review-v3/intake-review-request.json",
+    "normalizedSha256": "2752c2156bb085fa2a43d35dd831dd8fa08812f8ba5a7a68aeaa55b153e1b6cf"
+  },
+  "targets": [
+    {
+      "path": "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/staging/intakes/Lastenheft_Tvision-Konformitaetsprofil.md",
+      "role": "Root",
+      "gitBlob": "N/A",
+      "normalizedSha256": "af5c1526906f379a2afe6e885d9242b5f22961a892458f240b82a0026cd36dd9",
+      "intakeId": "0dc67322-b03f-406b-8234-100000000001",
+      "requirements": 10,
+      "acceptanceCriteria": 7
+    },
+    {
+      "path": "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/staging/intakes/Lastenheft_Tvision-Host-Terminalbetrieb.md",
+      "role": "Foundation",
+      "gitBlob": "N/A",
+      "normalizedSha256": "67b61414c555e9a87f87f0db4aac4a99c2a15802188288f2ce32f3a09ad02d6a",
+      "intakeId": "0dc67322-b03f-406b-8234-100000000002",
+      "requirements": 9,
+      "acceptanceCriteria": 6
+    },
+    {
+      "path": "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/staging/intakes/Lastenheft_Tvision-Tvdemo-Kern.md",
+      "role": "Pilot",
+      "gitBlob": "N/A",
+      "normalizedSha256": "f822278018f5df2a0dc3546580974573b3c1ed318543be0ebdf7520cd4e5fc17",
+      "intakeId": "0dc67322-b03f-406b-8234-100000000003",
+      "requirements": 9,
+      "acceptanceCriteria": 8
+    },
+    {
+      "path": "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/staging/intakes/Lastenheft_Tvision-Views-Desktop-Darstellung.md",
+      "role": "Framework",
+      "gitBlob": "N/A",
+      "normalizedSha256": "fc9b13a6b72bc76c7384561a14679d09c57972c98a2dd49743bf60751835de61",
+      "intakeId": "0dc67322-b03f-406b-8234-100000000004",
+      "requirements": 8,
+      "acceptanceCriteria": 6
+    },
+    {
+      "path": "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/staging/intakes/Lastenheft_Tvision-Dialoge-Controls.md",
+      "role": "Framework",
+      "gitBlob": "N/A",
+      "normalizedSha256": "7b234404257349462006ff818dffe71348c9dbab50b186903c6f3296a42a9cf0",
+      "intakeId": "0dc67322-b03f-406b-8234-100000000005",
+      "requirements": 7,
+      "acceptanceCriteria": 5
+    },
+    {
+      "path": "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/staging/intakes/Lastenheft_Tvision-Editor-Dateien.md",
+      "role": "Framework",
+      "gitBlob": "N/A",
+      "normalizedSha256": "b9437c1f92acd2e5fa760bb6b2125209e31ee48037c6a4c2a2f6919b8ae4cc7d",
+      "intakeId": "0dc67322-b03f-406b-8234-100000000006",
+      "requirements": 9,
+      "acceptanceCriteria": 8
+    },
+    {
+      "path": "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/staging/intakes/Lastenheft_Tvision-Ressourcen-Hilfe.md",
+      "role": "Framework",
+      "gitBlob": "N/A",
+      "normalizedSha256": "2bc7394d18a74149e0167f2f356721691c7d0bee60833c36240d8dd72580f332",
+      "intakeId": "0dc67322-b03f-406b-8234-100000000007",
+      "requirements": 8,
+      "acceptanceCriteria": 5
+    },
+    {
+      "path": "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/staging/intakes/Lastenheft_Tvision-Gesamtabnahme.md",
+      "role": "Closure",
+      "gitBlob": "N/A",
+      "normalizedSha256": "1fe3a2a852674bfc875ff532d0caefdb7d921b9f029c59d88ff5c253a95ab9ff",
+      "intakeId": "0dc67322-b03f-406b-8234-100000000008",
+      "requirements": 9,
+      "acceptanceCriteria": 8
+    }
+  ],
+  "coverage": {
+    "individual": [
+      "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/staging/intakes/Lastenheft_Tvision-Konformitaetsprofil.md",
+      "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/staging/intakes/Lastenheft_Tvision-Host-Terminalbetrieb.md",
+      "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/staging/intakes/Lastenheft_Tvision-Tvdemo-Kern.md",
+      "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/staging/intakes/Lastenheft_Tvision-Views-Desktop-Darstellung.md",
+      "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/staging/intakes/Lastenheft_Tvision-Dialoge-Controls.md",
+      "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/staging/intakes/Lastenheft_Tvision-Editor-Dateien.md",
+      "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/staging/intakes/Lastenheft_Tvision-Ressourcen-Hilfe.md",
+      "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/staging/intakes/Lastenheft_Tvision-Gesamtabnahme.md"
+    ],
+    "series": [
+      "IdentityAndOrder",
+      "HardAndPreferredDependencies",
+      "ScopeAndHandoffs",
+      "AcceptanceAndEvidence",
+      "ReferencesAndMigration",
+      "SecurityPrivacyAccessibility",
+      "AuthorityAndBlockedPrompts"
+    ],
+    "workers": []
+  },
+  "findings": [],
+  "priorFindings": [
+    {
+      "id": "IR001",
+      "priorSeverity": "High",
+      "category": "Acceptance",
+      "disposition": "Remediated",
+      "evidence": "TVR03 AC-004/005, TVR08 AC-003/005, common-contract.md"
+    },
+    {
+      "id": "IR002",
+      "priorSeverity": "High",
+      "category": "Data integrity",
+      "disposition": "Remediated",
+      "evidence": "TVR06 FR-004/008, AC-002/006/007"
+    },
+    {
+      "id": "IR003",
+      "priorSeverity": "High",
+      "category": "Scope",
+      "disposition": "Remediated",
+      "evidence": "TVR01 FR-010, AC-006, TVR08 FR-002/009, AC-006/008, modules.md"
+    },
+    {
+      "id": "IR004",
+      "priorSeverity": "Medium",
+      "category": "Reference behavior",
+      "disposition": "Remediated",
+      "evidence": "TVR03 FR-003/009, AC-002/006/008, TVR04 AC-006, TVR08 AC-007, pilotSources"
+    },
+    {
+      "id": "IR005",
+      "priorSeverity": "Medium",
+      "category": "Language parity",
+      "disposition": "Remediated",
+      "evidence": "TVR02 FR-007, AC-006"
+    },
+    {
+      "id": "IR006",
+      "priorSeverity": "Medium",
+      "category": "Ownership",
+      "disposition": "Remediated",
+      "evidence": "TVR01 AC-003/007, TVR04 FR-007, Ownership TVR02–08"
+    },
+    {
+      "id": "IR007",
+      "priorSeverity": "Medium",
+      "category": "Learner accessibility",
+      "disposition": "Remediated",
+      "evidence": "TVR01–08 Einstieg / Getting started, terms.md"
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q01",
+      "owner": "Produktverantwortung / Product owner",
+      "question": "Welche weiteren tvdemo-Module sind verbindlich oder soll TVR01 die Auswahl zur Freigabe vorlegen? / Which additional modules are mandatory, or should TVR01 submit the selection for approval?",
+      "status": "Answered",
+      "answer": "IAD012 and IAD015. TVR01 submits the full list for approval. The shell is already agreed. No approval of the list is implied.",
+      "evidence": "specs/intake-authoring-operations/97fbf552-1986-4ca0-a8e0-b2a4ac19c539/approved-decisions.md"
+    }
+  ],
+  "acceptedRisks": [],
+  "operatorExceptions": [],
+  "summary": {
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 0
+  },
+  "supersedes": "3a068377-250c-4ff9-b877-08d4489d5b23"
+}
