@@ -238,6 +238,7 @@ def git_value(repo, *args):
         ("rev-parse", "--show-toplevel"),
         ("rev-parse", "--is-inside-work-tree"),
         ("rev-parse", "HEAD"),
+        ("rev-parse", "--is-shallow-repository"),
         ("remote", "get-url", "origin"),
         ("remote", "get-url", "upstream"),
     }
@@ -252,7 +253,7 @@ def git_value(repo, *args):
 
 def committed_bytes(repo, relative, commit="HEAD", limit=MAX_FILE):
     if (commit != "HEAD" and not COMMIT.fullmatch(commit)) or relative not in (
-            "constitution.md", "scripts/config/agentic-workspace-fleet.json"):
+            "constitution.md", MIRROR.as_posix(), "scripts/config/agentic-workspace-fleet.json"):
         fail("unapproved committed source reference", "NeedsClarification")
     if not Path(repo).is_absolute() or has_link_component(Path(repo)):
         fail("unapproved committed source repository", "NeedsClarification")
@@ -587,7 +588,34 @@ def context_from(path, repo, level0_root, workspace_root=None):
     return obj
 
 
-def validate_candidate(data, ctx):
+def legacy_commit(repo, root, ctx):
+    """Only a registered, committed pair with no prior marker can be adopted."""
+    if ctx["level"] != 2 or not ctx.get("verifiedRegistration"):
+        fail("adoption requires a registered Level 2 repository")
+    if re.search(rb"<!--[ \t]*constitution-governance", root, re.I):
+        fail("existing provenance cannot be adopted", "NeedsClarification")
+    if git_value(repo, "rev-parse", "--is-shallow-repository") != "false":
+        fail("adoption requires full local history", "NeedsClarification")
+    head = git_value(repo, "rev-parse", "HEAD")
+    if not COMMIT.fullmatch(head) or any(
+            not matches_committed(root, committed_bytes(repo, name, head))
+            for name in (ROOT.as_posix(), MIRROR.as_posix())):
+        fail("legacy pair differs from committed source", "NeedsClarification")
+    # Inspect only the two fixed paths. Do not follow replacement objects or diff helpers.
+    try:
+        log = subprocess.run([git_executable(), "--no-replace-objects", "-C", str(repo), "log",
+                              "--no-textconv", "--no-ext-diff", "--full-history", "--format=%H",
+                              "-1", "-G<!--[[:blank:]]*constitution-governance", "-i", head,
+                              "--", ROOT.as_posix(), MIRROR.as_posix()],
+                             capture_output=True, check=True, timeout=30)
+    except (OSError, subprocess.SubprocessError):
+        fail("legacy history unavailable", "NeedsClarification")
+    if log.stdout.strip():
+        fail("prior provenance in legacy history", "NeedsClarification")
+    return head
+
+
+def validate_structure(data, ctx):
     if len(data) > MIB:
         fail("candidate size exceeds limit")
     try:
@@ -611,7 +639,11 @@ def validate_candidate(data, ctx):
         fail("invalid constitution date")
     if dates[0].isoformat() != ctx["ratified"] or dates[1] < dates[0]:
         fail("constitution dates conflict with context")
-    active_lines = set(lines)
+    return tuple(int(x) for x in match.groups()[:3]), set(lines)
+
+
+def validate_candidate(data, ctx):
+    version, active_lines = validate_structure(data, ctx)
     if ctx["level"] > 0:
         required = ctx["_parentMustRules"]
         missing = [line for line in required if line not in active_lines]
@@ -620,7 +652,7 @@ def validate_candidate(data, ctx):
     for addendum in ctx.get("addenda", []):
         if any(line not in active_lines for line in addendum["mustRules"]):
             fail(f"candidate omits MUST rules from {addendum['presetId']}", "NeedsClarification")
-    return tuple(int(x) for x in match.groups()[:3])
+    return version
 
 
 def marker(ctx):
@@ -1272,7 +1304,7 @@ def apply_pair(repo, data, current, preflight=None, expected_identity=None):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("operation", choices=("create", "review", "update", "status"))
     parser.add_argument("--repo", required=True, type=Path)
     parser.add_argument("--context", required=True, type=Path)
@@ -1281,6 +1313,8 @@ def main():
     parser.add_argument("--workspace-root", type=Path,
                         help="Operator-selected trusted workspace root, required for levels 1 and 2")
     parser.add_argument("--candidate", type=Path)
+    parser.add_argument("--adopt-legacy", action="store_true",
+                        help="Explicit update of an unmarked, committed Level 2 pair")
     parser.add_argument("--apply", action="store_true")
     parser.add_argument("--approved-sha256")
     parser.add_argument("--approved-preview-sha256")
@@ -1290,6 +1324,8 @@ def main():
               "changedPaths": [], "plannedPaths": [], "issues": []}
     pinned_roots = []
     try:
+        if args.adopt_legacy and args.operation != "update":
+            fail("--adopt-legacy requires update")
         if not args.repo.is_absolute() or has_link_component(args.repo):
             fail("absolute, non-symlink repository path required")
         repo = args.repo
@@ -1320,9 +1356,17 @@ def main():
         if root is not None:
             if root != memory:
                 fail("constitution mirrors differ", "NeedsClarification")
-            if not root.endswith(marker(ctx)):
-                fail("constitution provenance missing or drifted", "NeedsClarification")
-            validate_candidate(root[:-len(marker(ctx))], ctx)
+            if args.adopt_legacy:
+                if args.expected_sha256 != digest(root):
+                    fail("legacy adoption requires the current constitution hash")
+                result["legacyCommit"] = legacy_commit(repo, root, ctx)
+                # The unmarked baseline predates parent/addendum enforcement. Only the
+                # replacement is eligible for a marker and must pass all current rules.
+                old_version, _ = validate_structure(root, ctx)
+            else:
+                if not root.endswith(marker(ctx)):
+                    fail("constitution provenance missing or drifted", "NeedsClarification")
+                old_version = validate_candidate(root[:-len(marker(ctx))], ctx)
         if args.operation in ("create", "update"):
             if not args.candidate:
                 fail("candidate required")
@@ -1331,11 +1375,17 @@ def main():
                 fail("candidate missing")
             new_version = validate_candidate(candidate, ctx)
             if args.operation == "update":
-                old_version = validate_candidate(root[:-len(marker(ctx))], ctx)
+                if args.adopt_legacy and not set(normative_must_rules(root)).issubset(
+                        active_markdown_lines(candidate)):
+                    fail("adoption omits existing MUST rules", "NeedsClarification")
                 if new_version <= old_version:
                     fail("version must increase")
+            operation = args.operation
+            if args.adopt_legacy:
+                result["operation"] = "AdoptLegacy"
+                operation = "adopt-legacy:" + result["legacyCommit"]
             result["candidateSha256"] = digest(candidate)
-            result["approvalSha256"] = approval_digest(repo, args.operation, ctx, candidate, root, memory)
+            result["approvalSha256"] = approval_digest(repo, operation, ctx, candidate, root, memory)
             result["plannedPaths"] = [str(ROOT), str(MIRROR)]
             if args.apply:
                 if not SHA.fullmatch(args.approved_sha256 or "") or args.approved_sha256 != digest(candidate):
@@ -1355,7 +1405,9 @@ def main():
                     if installed_addenda(repo) != ctx["addenda"]:
                         fail("installed addenda changed during apply")
                     observed["addenda"] = ctx["addenda"]
-                    if approval_digest(repo, args.operation, observed, candidate, root, memory) != args.approved_preview_sha256:
+                    if args.adopt_legacy and legacy_commit(repo, root, observed) != result["legacyCommit"]:
+                        fail("legacy source changed during apply")
+                    if approval_digest(repo, operation, observed, candidate, root, memory) != args.approved_preview_sha256:
                         fail("approved target or state changed during apply")
                 apply_pair(repo, payload, (root, memory), preflight, ctx["_repoIdentity"])
                 result["changedPaths"] = result["plannedPaths"]

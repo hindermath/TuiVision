@@ -1,4 +1,4 @@
-.TH CONSTITUTION-GOVERNANCE 1 "2026-12-18" "v0.1.5" "Constitution Governance"
+.TH CONSTITUTION-GOVERNANCE 1 "2026-12-24" "v0.1.6" "Constitution Governance"
 .SH NAME
 constitution-governance \- create, review, update and inspect a bound constitution pair
 .SH SYNOPSIS
@@ -13,7 +13,18 @@ constitution-governance \- create, review, update and inspect a bound constituti
 .RI [ --candidate " MARKDOWN_PATH" ]
 .RI [ --apply " --approved-sha256 HASH --approved-preview-sha256 HASH" ]
 .RI [ --expected-sha256 " HASH" ]
+.RI [ --adopt-legacy ]
 .SH DESCRIPTION
+DE: Ab v0.1.6. Nur update mit --adopt-legacy und
+--expected-sha256 kann ein registriertes Level-2-Paar ohne bisherigen
+Vermerk übernehmen. Beide Dateien und ihre volle Git-Historie werden
+geprüft. Kandidat und Commit-gebundene Vorschau separat freigeben.
+.PP
+EN: Since v0.1.6. Only update with --adopt-legacy and
+--expected-sha256 can adopt a registered Level 2 pair with no prior marker.
+Both files and their full Git history are checked. Approve the candidate
+and commit-bound preview separately.
+.PP
 DE: Create und Update zeigen zuerst eine schreibfreie Vorschau. Apply erfordert
 den freigegebenen SHA-256 des Kandidaten. Level 1/2 benoetigen einen separat
 gewaehlten Level-0-Quellklon mit committed Registry und den separat gewaehlten

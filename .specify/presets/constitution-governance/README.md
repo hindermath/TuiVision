@@ -1,13 +1,58 @@
 # Constitution Governance / Verfassungs-Governance
 
-Spec Kit Preset v0.1.5 fuer die Erstellung und Pflege von Verfassungen in
+Spec Kit Preset v0.1.6 fuer die Erstellung und Pflege von Verfassungen in
 Level-0-, Level-1- und Level-2-Repositories. Es funktioniert auch nach der
 Registrierung eines extern erstellten Git-Repositories oder Forks. Der
 vorhandene Spec-Kit-Befehl `speckit.constitution` ist keine Voraussetzung.
 
-*Spec Kit preset v0.1.5 for creating and maintaining Level 0, 1 and 2
+*Spec Kit preset v0.1.6 for creating and maintaining Level 0, 1 and 2
 constitutions, including registered external Git repositories and forks. It
 does not require the core `speckit.constitution` command.*
+
+## Bestehendes Level-2-Paar übernehmen / Adopt an existing Level 2 pair
+
+**Ab v0.1.6 · UpdateRequired.** Eine ältere Verfassung kann
+vor Einführung des Herkunftsvermerks entstanden sein. Dieser Vermerk verbindet
+beide Kopien mit der Registrierung, der Elternfassung und den installierten
+Ergänzungen. Die Übernahme ist ein eigener, ausdrücklich gewählter Update-Fall.
+Die veröffentlichte Version v0.1.5 kennt diese Option noch nicht.
+
+**Since v0.1.6 · UpdateRequired.** An older pair may predate the
+marker that ties both copies to registration, parent and installed addenda.
+Adoption is an explicit update mode. The published v0.1.5 lacks this option.
+
+1. Den registrierten Level-2-Klon mit vollständiger Historie prüfen. Beide
+   Dateien müssen gleich sein und zu ihrem Git-Stand passen. Ein aktueller
+   oder früherer Vermerk an diesen Pfaden sperrt die Übernahme.
+2. Beide Texte vergleichen. Der Ersatz muss die Version erhöhen, das
+   Ratifikationsdatum und alle aktiven lokalen `MUST`-Zeilen erhalten und
+   alle aktuellen Eltern- und Presetpflichten erfüllen. Inhaltlich prüfen,
+   ob auch anders formulierte Regeln erhalten sind.
+3. In der Vorschau `update --adopt-legacy --expected-sha256 HASH` mit den
+   üblichen Pfaden verwenden. `HASH` ist der SHA-256-Prüfwert der vorhandenen
+   Dateien. `AdoptLegacy` und `legacyCommit` kennzeichnen die Übernahme.
+4. Vor jeder Anwendung den gesamten Entwurf und die spezielle Vorschau
+   ausdrücklich freigeben lassen. Die Freigabe bindet zusätzlich den lokalen
+   Commit. Beide Freigabeparameter aus dem normalen Update sind erforderlich.
+   Danach `status` und `review` prüfen. Keine Dateien löschen oder von Hand markieren.
+
+Check the registered Level 2 repository with full history. Both copies must
+match each other and their committed sources. Current or prior markers at
+these paths block adoption. Review the full replacement for semantic changes.
+It must raise the version, keep the ratification date and active local `MUST`
+lines, and meet current inherited and preset requirements. Add `--adopt-legacy`
+and `--expected-sha256 HASH` to the usual update preview using the current pair
+digest. Review `AdoptLegacy` and `legacyCommit`. Obtain explicit approval of the
+candidate and this commit-bound preview before applying with both normal
+approval arguments. Check status and review afterwards. Never remove the
+pair or add a marker manually.
+
+```powershell
+# Schreibfreie Vorschau aus dem Quellrepo / Read-only preview from source
+pwsh -NoProfile -File scripts/constitution-governance.ps1 update --adopt-legacy `
+  --repo $Repo --context $Context --candidate $Draft --expected-sha256 $CurrentHash `
+  --level0-root $Level0 --workspace-root $Workspace
+```
 
 ## Vertrauensgrenzen / Trust boundaries (v0.1.5)
 
@@ -34,7 +79,7 @@ the script-only status command.
 ## Installation / Installation
 
 ```bash
-specify preset add --from https://github.com/hindermath/spec-kit-preset-constitution-governance/archive/refs/tags/v0.1.5.zip --priority 5
+specify preset add --from https://github.com/hindermath/spec-kit-preset-constitution-governance/archive/refs/tags/v0.1.6.zip --priority 5
 specify preset list
 specify preset info constitution-governance
 specify preset resolve constitution-governance-draft
