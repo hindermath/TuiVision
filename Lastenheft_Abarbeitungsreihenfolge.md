@@ -1,4 +1,26 @@
-# Lastenheft-Abarbeitungsreihenfolge / Requirements Processing Order
+# TuiVision · Reihenfolge / Processing order
+
+[Manifest](requirements/intakes/series/tvision-realignment/manifest.json) · Separaten Auftrag prüfen / Check separate authority · TVR01 · requirements/intakes/active/Lastenheft_Tvision-Konformitaetsprofil.md
+
+| Etappe / Stage | Lastenheft / Intake | Status | Voraussetzung / Requires |
+| --- | --- | --- | --- |
+| TVR01 | [Lastenheft_Tvision-Konformitaetsprofil.md](requirements/intakes/active/Lastenheft_Tvision-Konformitaetsprofil.md) | Eligible | — |
+| TVR02 | [Lastenheft_Tvision-Host-Terminalbetrieb.md](requirements/intakes/active/Lastenheft_Tvision-Host-Terminalbetrieb.md) | Pending | TVR01 |
+| TVR03 | [Lastenheft_Tvision-Tvdemo-Kern.md](requirements/intakes/active/Lastenheft_Tvision-Tvdemo-Kern.md) | Pending | TVR02 |
+| TVR04 | [Lastenheft_Tvision-Views-Desktop-Darstellung.md](requirements/intakes/active/Lastenheft_Tvision-Views-Desktop-Darstellung.md) | Pending | TVR03 |
+| TVR05 | [Lastenheft_Tvision-Dialoge-Controls.md](requirements/intakes/active/Lastenheft_Tvision-Dialoge-Controls.md) | Pending | TVR04 |
+| TVR06 | [Lastenheft_Tvision-Editor-Dateien.md](requirements/intakes/active/Lastenheft_Tvision-Editor-Dateien.md) | Pending | TVR05 |
+| TVR07 | [Lastenheft_Tvision-Ressourcen-Hilfe.md](requirements/intakes/active/Lastenheft_Tvision-Ressourcen-Hilfe.md) | Pending | TVR05 |
+| TVR08 | [Lastenheft_Tvision-Gesamtabnahme.md](requirements/intakes/active/Lastenheft_Tvision-Gesamtabnahme.md) | Pending | TVR06, TVR07 |
+
+TVR06 vor TVR07 ist eine Empfehlung. Diese Ansicht startet keinen Lauf.
+TVR06 before TVR07 is a preference. This view never starts a run.
+
+Offen und nachrangig / Open follow-up: [Lastenheft_25_Feature046-Evidence-Provenance-Closure.md](requirements/intakes/active/Lastenheft_25_Feature046-Evidence-Provenance-Closure.md)
+
+## Abgeschlossene Serie / Completed series
+
+### Lastenheft-Abarbeitungsreihenfolge / Requirements Processing Order
 
 Diese Ansicht wird deterministisch aus dem kanonischen Manifest [manifest.json](requirements/intakes/series/tui-vision-delivery/manifest.json)
 und dem T056-gesperrten Nachweis erzeugt. Sie startet keinen Feature-Lauf.

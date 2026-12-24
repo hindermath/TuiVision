@@ -19,8 +19,16 @@
     "archive": "requirements/intakes/archive",
     "backlog": "requirements/intakes/backlog",
     "history": "requirements/intakes/history",
-    "seriesManifest": "requirements/intakes/series/tui-vision-delivery/manifest.json"
+    "seriesManifest": "requirements/intakes/series/tvision-realignment/manifest.json"
   },
   "inventoryMode": "SeriesManifest",
-  "legacyArtifactNames": []
+  "legacyArtifactNames": [],
+  "historicalSeriesManifests": [
+    "requirements/intakes/series/tui-vision-delivery/manifest.json"
+  ],
+  "openFollowUpIntakes": [
+    "requirements/intakes/active/Lastenheft_25_Feature046-Evidence-Provenance-Closure.md"
+  ],
+  "priorityPolicy": "NewSeriesBeforeOpenEvidenceFollowUp",
+  "projectSchemaVersion": "2.1"
 }

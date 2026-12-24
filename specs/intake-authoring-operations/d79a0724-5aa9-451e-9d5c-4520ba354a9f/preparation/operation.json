@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.0",
+  "documentType": "IntakeOperation",
+  "operationId": "d79a0724-5aa9-451e-9d5c-4520ba354a9f",
+  "type": "CreateSeries",
+  "status": "Proposed",
+  "createdAt": "2026-12-24T16:04:33Z",
+  "authorityEvidence": "Prepare eight final candidates and receipts for activation approval only. No publication, implementation, automatic run or remote actions.",
+  "proposalPath": "specs/intake-authoring-operations/d79a0724-5aa9-451e-9d5c-4520ba354a9f/proposal.json",
+  "proposalNormalizedSha256": "14a2218b00dae8e18f5ace38f53ea9149fdfd875b0ea8f0a47cf3fcf222a552a",
+  "approval": {
+    "approved": false,
+    "approvedBy": "N/A",
+    "approvedAt": "N/A",
+    "evidence": "N/A"
+  },
+  "stagingDirectory": "specs/intake-authoring-operations/d79a0724-5aa9-451e-9d5c-4520ba354a9f/staging",
+  "intendedTargets": [
+    "requirements/intakes/active/Lastenheft_Tvision-Konformitaetsprofil.md",
+    "requirements/intakes/active/Lastenheft_Tvision-Host-Terminalbetrieb.md",
+    "requirements/intakes/active/Lastenheft_Tvision-Tvdemo-Kern.md",
+    "requirements/intakes/active/Lastenheft_Tvision-Views-Desktop-Darstellung.md",
+    "requirements/intakes/active/Lastenheft_Tvision-Dialoge-Controls.md",
+    "requirements/intakes/active/Lastenheft_Tvision-Editor-Dateien.md",
+    "requirements/intakes/active/Lastenheft_Tvision-Ressourcen-Hilfe.md",
+    "requirements/intakes/active/Lastenheft_Tvision-Gesamtabnahme.md"
+  ],
+  "validatedTargets": [
+    "requirements/intakes/active/Lastenheft_Tvision-Konformitaetsprofil.md",
+    "requirements/intakes/active/Lastenheft_Tvision-Host-Terminalbetrieb.md",
+    "requirements/intakes/active/Lastenheft_Tvision-Tvdemo-Kern.md",
+    "requirements/intakes/active/Lastenheft_Tvision-Views-Desktop-Darstellung.md",
+    "requirements/intakes/active/Lastenheft_Tvision-Dialoge-Controls.md",
+    "requirements/intakes/active/Lastenheft_Tvision-Editor-Dateien.md",
+    "requirements/intakes/active/Lastenheft_Tvision-Ressourcen-Hilfe.md",
+    "requirements/intakes/active/Lastenheft_Tvision-Gesamtabnahme.md"
+  ],
+  "publishedTargets": [],
+  "rollbackBoundary": "No active target changes before all validations pass",
+  "failure": {
+    "class": "N/A",
+    "message": "N/A"
+  },
+  "nextAction": "Obtain explicit approval of the SHA-256 of proposal.json for local activation of all eight intakes. Do not start a feature.",
+  "validationScope": "IsolatedCheckoutOnly"
+}

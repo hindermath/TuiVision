@@ -4,8 +4,10 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
+import {projectSeries, nextStep} from "./requirements-intake-series.mjs";
 
 const root = process.cwd();
+const project = projectSeries(root);
 const sourcePath = "Pflichtenheft.md";
 const archivedSourcePath = "requirements/baseline/Pflichtenheft.pre-intake-split.2026-07-26.md";
 const outputRoot = "specs/requirements-reconciliation-20260726";
@@ -221,8 +223,14 @@ for (const [index, line] of normalized.split("\n").entries()) {
 const rootFiles = sourceReadPath === sourcePath
   ? fs.readdirSync(root).filter((name) => /^Lastenheft.*\.md$/.test(name)).sort()
   : [
-      ...fs.readdirSync(path.join(root, "requirements/intakes/archive")),
+      // DE: Die Migration endete bei 036. Spätere Abschlüsse sind keine damaligen Eingaben.
+      // EN: The migration ended at 036. Later completions are not historical inputs.
+      ...fs.readdirSync(path.join(root, "requirements/intakes/archive"))
+        .filter(name => Number(name.match(/\.(\d{3})-/)?.[1]) <= 36),
       ...fs.readdirSync(path.join(root, "requirements/intakes/history"))
+        .filter(directory => ["lastenheft-15-post-wave6-example-portfolio-conformance-audit",
+          "lastenheft-constitution-change", "lastenheft-gsdb-spec-kit-intensivpruefung",
+          "lastenheft-rl-se-checklist-selbstpruefung", "lastenheft-sandbox-gestuetzte-secure-development-haertung"].includes(directory))
         .flatMap((directory) => fs.readdirSync(path.join(root, "requirements/intakes/history", directory))),
       "Lastenheft_Abarbeitungsreihenfolge.md",
     ].filter((name) => /^Lastenheft.*\.md$/.test(name)).sort();
@@ -377,7 +385,8 @@ const validation = `# Reconciliation Validation
 - Result: \`PASS\`
 `;
 
-if (process.argv.includes("--write")) {
+if (project) console.log(nextStep(project));
+if (process.argv.includes("--write") && !project) {
   fs.mkdirSync(path.join(root, outputRoot), {recursive: true});
   fs.writeFileSync(path.join(root, outputRoot, "requirements-coverage.json"), JSON.stringify(coverage, null, 2) + "\n");
   fs.writeFileSync(path.join(root, outputRoot, "migration-proposal.json"), JSON.stringify(proposal, null, 2) + "\n");

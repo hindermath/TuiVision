@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0",
+  "documentType": "IntakeSeriesReceipt",
+  "receiptId": "00703098-191c-5a23-9e22-8e1ac6216e96",
+  "seriesId": "0dc67322-b03f-406b-8234-200000000001",
+  "generator": {
+    "preset": "intake-sequencing-governance",
+    "version": "0.2.14"
+  },
+  "createdAt": "2026-12-24T16:04:33Z",
+  "operation": {
+    "operationId": "c4c60380-f7df-5663-9d1e-e8ea3672a246",
+    "type": "Create",
+    "authorityEvidence": "Prepare eight final candidates and receipts for activation approval only. No publication, implementation, automatic run or remote actions."
+  },
+  "status": "Ready",
+  "manifest": {
+    "path": "requirements/intakes/series/tvision-realignment/manifest.json",
+    "normalizedSha256": "bf1e82844a4243a5351805677b2fd530b33542947b7a5bfa622efa30d689187b"
+  },
+  "supersedes": {
+    "receiptPath": "N/A",
+    "receiptNormalizedSha256": "N/A",
+    "manifestArchivePath": "N/A",
+    "manifestArchiveSha256": "N/A"
+  },
+  "tombstone": {
+    "path": "N/A",
+    "normalizedSha256": "N/A"
+  },
+  "nextAction": "$speckit-intake-series-status"
+}

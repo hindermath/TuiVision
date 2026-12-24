@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0",
+  "documentType": "IntakeSeriesOperation",
+  "operationId": "c4c60380-f7df-5663-9d1e-e8ea3672a246",
+  "seriesId": "0dc67322-b03f-406b-8234-200000000001",
+  "type": "Create",
+  "status": "Published",
+  "authorityEvidence": "Explicit user instruction for SHA-256 14a2218b00dae8e18f5ace38f53ea9149fdfd875b0ea8f0a47cf3fcf222a552a: Ich gebe die lokale Aktivierung der acht Lastenhefte TVR01–TVR08 gemäß Vorschlag SHA-256 14a2218b00dae8e18f5ace38f53ea9149fdfd875b0ea8f0a47cf3fcf222a552a frei. Bitte gemeinsam aktivieren und anschließend prüfen. Noch keinen Featurelauf starten.",
+  "proposalNormalizedSha256": "14a2218b00dae8e18f5ace38f53ea9149fdfd875b0ea8f0a47cf3fcf222a552a",
+  "preparedPaths": [
+    "specs/intake-authoring-operations/d79a0724-5aa9-451e-9d5c-4520ba354a9f/staging/requirements/intakes/series/tvision-realignment/manifest.json",
+    "specs/intake-authoring-operations/d79a0724-5aa9-451e-9d5c-4520ba354a9f/staging/requirements/intakes/series/tvision-realignment/receipt.json",
+    "specs/intake-authoring-operations/d79a0724-5aa9-451e-9d5c-4520ba354a9f/staging/requirements/intakes/series/tvision-realignment/dependency-map.md",
+    "specs/intake-authoring-operations/d79a0724-5aa9-451e-9d5c-4520ba354a9f/staging/requirements/intakes/series/tvision-realignment/intake-review-request.json"
+  ],
+  "validation": {
+    "bash": "Passed",
+    "powerShell": "Passed"
+  },
+  "publication": {
+    "status": "Published",
+    "publishedAt": "2026-12-24T16:14:14Z",
+    "publishedPaths": [
+      "requirements/intakes/series/tvision-realignment/manifest.json",
+      "requirements/intakes/series/tvision-realignment/receipt.json",
+      "requirements/intakes/series/tvision-realignment/dependency-map.md",
+      "requirements/intakes/series/tvision-realignment/intake-review-request.json"
+    ]
+  },
+  "validationScope": "IsolatedCheckoutAndLocalPublication",
+  "reviewEvidence": {
+    "path": "requirements/intakes/series/tvision-realignment/intake-review-result.json",
+    "normalizedSha256": "49f8a1d646c2e5acbc13bb8e6e92740dc2a34562e23549dee9ca52fc3808d766",
+    "reportPath": "requirements/intakes/series/tvision-realignment/intake-review-report.md",
+    "reportNormalizedSha256": "436d45e6319e775476513deacff5c5cff5a150da3b4e279f65aa84f9cc1fdb7b",
+    "status": "Ready"
+  },
+  "nextAction": "Wait for a separate explicit instruction for TVR01. No feature start authorized."
+}

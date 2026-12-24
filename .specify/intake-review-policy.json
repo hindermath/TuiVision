@@ -5,7 +5,7 @@
     "Ready",
     "ReadyWithAcceptedRisks"
   ],
-  "resultPath": "requirements/intakes/series/tui-vision-delivery/intake-review-result.json",
+  "resultPath": "requirements/intakes/series/tvision-realignment/intake-review-result.json",
   "profiles": [
     "level2-lastenheft",
     "generic-markdown"

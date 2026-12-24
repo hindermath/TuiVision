@@ -1,0 +1,344 @@
+{
+  "schemaVersion": "1.0",
+  "documentType": "IntakeSeries",
+  "seriesId": "0dc67322-b03f-406b-8234-200000000001",
+  "version": 3,
+  "status": "Approved",
+  "operationId": "d79a0724-5aa9-451e-9d5c-4520ba354a9f",
+  "proposalNormalizedSha256": "14a2218b00dae8e18f5ace38f53ea9149fdfd875b0ea8f0a47cf3fcf222a552a",
+  "approval": {
+    "approved": true,
+    "approvedBy": "Projektverantwortlicher / Project owner",
+    "approvedAt": "2026-12-24T16:14:12Z",
+    "evidence": "Explicit user instruction for SHA-256 14a2218b00dae8e18f5ace38f53ea9149fdfd875b0ea8f0a47cf3fcf222a552a: Ich gebe die lokale Aktivierung der acht Lastenhefte TVR01–TVR08 gemäß Vorschlag SHA-256 14a2218b00dae8e18f5ace38f53ea9149fdfd875b0ea8f0a47cf3fcf222a552a frei. Bitte gemeinsam aktivieren und anschließend prüfen. Noch keinen Featurelauf starten."
+  },
+  "orderedIntakeIds": [
+    "0dc67322-b03f-406b-8234-100000000001",
+    "0dc67322-b03f-406b-8234-100000000002",
+    "0dc67322-b03f-406b-8234-100000000003",
+    "0dc67322-b03f-406b-8234-100000000004",
+    "0dc67322-b03f-406b-8234-100000000005",
+    "0dc67322-b03f-406b-8234-100000000006",
+    "0dc67322-b03f-406b-8234-100000000007",
+    "0dc67322-b03f-406b-8234-100000000008"
+  ],
+  "roots": [
+    "0dc67322-b03f-406b-8234-100000000001"
+  ],
+  "members": [
+    {
+      "intakeId": "0dc67322-b03f-406b-8234-100000000001",
+      "path": "specs/intake-authoring-operations/d79a0724-5aa9-451e-9d5c-4520ba354a9f/staging/requirements/intakes/active/Lastenheft_Tvision-Konformitaetsprofil.md",
+      "receiptPath": "specs/intake-authoring-operations/d79a0724-5aa9-451e-9d5c-4520ba354a9f/staging/specs/intake-authoring-receipts/Lastenheft_Tvision-Konformitaetsprofil.json",
+      "title": "Produktvertrag und tvision-Konformitätsprofil",
+      "role": "Root",
+      "order": 1,
+      "normalizedSha256": "2d18757421a5b3063448e9ea726b016ca47b3f88d0b0307963d03d9760755a5e",
+      "supersedesIntakeIds": [],
+      "intendedTarget": "requirements/intakes/active/Lastenheft_Tvision-Konformitaetsprofil.md",
+      "proofBoundary": "Prepared only. Validated at intended paths in an isolated checkout."
+    },
+    {
+      "intakeId": "0dc67322-b03f-406b-8234-100000000002",
+      "path": "specs/intake-authoring-operations/d79a0724-5aa9-451e-9d5c-4520ba354a9f/staging/requirements/intakes/active/Lastenheft_Tvision-Host-Terminalbetrieb.md",
+      "receiptPath": "specs/intake-authoring-operations/d79a0724-5aa9-451e-9d5c-4520ba354a9f/staging/specs/intake-authoring-receipts/Lastenheft_Tvision-Host-Terminalbetrieb.json",
+      "title": "Host-Terminalbetrieb und Eingabegrundlage",
+      "role": "Foundation",
+      "order": 2,
+      "normalizedSha256": "29a6a5efaf741d0e2fa0cd8d1bd0529e949543d26b985ea00a3d988367958041",
+      "supersedesIntakeIds": [],
+      "intendedTarget": "requirements/intakes/active/Lastenheft_Tvision-Host-Terminalbetrieb.md",
+      "proofBoundary": "Prepared only. Validated at intended paths in an isolated checkout."
+    },
+    {
+      "intakeId": "0dc67322-b03f-406b-8234-100000000003",
+      "path": "specs/intake-authoring-operations/d79a0724-5aa9-451e-9d5c-4520ba354a9f/staging/requirements/intakes/active/Lastenheft_Tvision-Tvdemo-Kern.md",
+      "receiptPath": "specs/intake-authoring-operations/d79a0724-5aa9-451e-9d5c-4520ba354a9f/staging/specs/intake-authoring-receipts/Lastenheft_Tvision-Tvdemo-Kern.json",
+      "title": "Interaktiver tvdemo-Kern und Framework-Kernsemantik",
+      "role": "Pilot",
+      "order": 3,
+      "normalizedSha256": "9a6691c4bfc3401c32995be7cbd1d66fe663c5c4ec06c8af61feb1ae68512183",
+      "supersedesIntakeIds": [],
+      "intendedTarget": "requirements/intakes/active/Lastenheft_Tvision-Tvdemo-Kern.md",
+      "proofBoundary": "Prepared only. Validated at intended paths in an isolated checkout."
+    },
+    {
+      "intakeId": "0dc67322-b03f-406b-8234-100000000004",
+      "path": "specs/intake-authoring-operations/d79a0724-5aa9-451e-9d5c-4520ba354a9f/staging/requirements/intakes/active/Lastenheft_Tvision-Views-Desktop-Darstellung.md",
+      "receiptPath": "specs/intake-authoring-operations/d79a0724-5aa9-451e-9d5c-4520ba354a9f/staging/specs/intake-authoring-receipts/Lastenheft_Tvision-Views-Desktop-Darstellung.json",
+      "title": "Vollständige View-, Desktop-, Menü- und Darstellungsverträge",
+      "role": "Framework",
+      "order": 4,
+      "normalizedSha256": "fda4e309543efd15a49f8217f5859ed78461c08d67761fe7ac6f254f667ece0f",
+      "supersedesIntakeIds": [],
+      "intendedTarget": "requirements/intakes/active/Lastenheft_Tvision-Views-Desktop-Darstellung.md",
+      "proofBoundary": "Prepared only. Validated at intended paths in an isolated checkout."
+    },
+    {
+      "intakeId": "0dc67322-b03f-406b-8234-100000000005",
+      "path": "specs/intake-authoring-operations/d79a0724-5aa9-451e-9d5c-4520ba354a9f/staging/requirements/intakes/active/Lastenheft_Tvision-Dialoge-Controls.md",
+      "receiptPath": "specs/intake-authoring-operations/d79a0724-5aa9-451e-9d5c-4520ba354a9f/staging/specs/intake-authoring-receipts/Lastenheft_Tvision-Dialoge-Controls.json",
+      "title": "Dialoge, Formulare und Standardcontrols",
+      "role": "Framework",
+      "order": 5,
+      "normalizedSha256": "3f339980fabd2a8c3702bae8fd01246ff78607cc9e0d532d37554d6aec15f5d7",
+      "supersedesIntakeIds": [],
+      "intendedTarget": "requirements/intakes/active/Lastenheft_Tvision-Dialoge-Controls.md",
+      "proofBoundary": "Prepared only. Validated at intended paths in an isolated checkout."
+    },
+    {
+      "intakeId": "0dc67322-b03f-406b-8234-100000000006",
+      "path": "specs/intake-authoring-operations/d79a0724-5aa9-451e-9d5c-4520ba354a9f/staging/requirements/intakes/active/Lastenheft_Tvision-Editor-Dateien.md",
+      "receiptPath": "specs/intake-authoring-operations/d79a0724-5aa9-451e-9d5c-4520ba354a9f/staging/specs/intake-authoring-receipts/Lastenheft_Tvision-Editor-Dateien.json",
+      "title": "Editor-, Datei- und Textanwendungen",
+      "role": "Framework",
+      "order": 6,
+      "normalizedSha256": "3e7fecee970d1175cc7ccc956379c5da6f713622c7203ca6e42ac92b3c679fc5",
+      "supersedesIntakeIds": [],
+      "intendedTarget": "requirements/intakes/active/Lastenheft_Tvision-Editor-Dateien.md",
+      "proofBoundary": "Prepared only. Validated at intended paths in an isolated checkout."
+    },
+    {
+      "intakeId": "0dc67322-b03f-406b-8234-100000000007",
+      "path": "specs/intake-authoring-operations/d79a0724-5aa9-451e-9d5c-4520ba354a9f/staging/requirements/intakes/active/Lastenheft_Tvision-Ressourcen-Hilfe.md",
+      "receiptPath": "specs/intake-authoring-operations/d79a0724-5aa9-451e-9d5c-4520ba354a9f/staging/specs/intake-authoring-receipts/Lastenheft_Tvision-Ressourcen-Hilfe.json",
+      "title": "Ressourcen, Hilfe und gezielte Formatmigration",
+      "role": "Framework",
+      "order": 7,
+      "normalizedSha256": "77aece3d9fe75e204a8b799fd1fd020d271d86908c1c675745d9698817217ef3",
+      "supersedesIntakeIds": [],
+      "intendedTarget": "requirements/intakes/active/Lastenheft_Tvision-Ressourcen-Hilfe.md",
+      "proofBoundary": "Prepared only. Validated at intended paths in an isolated checkout."
+    },
+    {
+      "intakeId": "0dc67322-b03f-406b-8234-100000000008",
+      "path": "specs/intake-authoring-operations/d79a0724-5aa9-451e-9d5c-4520ba354a9f/staging/requirements/intakes/active/Lastenheft_Tvision-Gesamtabnahme.md",
+      "receiptPath": "specs/intake-authoring-operations/d79a0724-5aa9-451e-9d5c-4520ba354a9f/staging/specs/intake-authoring-receipts/Lastenheft_Tvision-Gesamtabnahme.json",
+      "title": "Erweiterte Referenzanwendung und Gesamtabnahme",
+      "role": "Closure",
+      "order": 8,
+      "normalizedSha256": "3a9968eed0ecd36590130d08fbc51206f1cfa19d22a1002b6cb7b5557c9883bf",
+      "supersedesIntakeIds": [],
+      "intendedTarget": "requirements/intakes/active/Lastenheft_Tvision-Gesamtabnahme.md",
+      "proofBoundary": "Prepared only. Validated at intended paths in an isolated checkout."
+    }
+  ],
+  "edges": [
+    {
+      "from": "0dc67322-b03f-406b-8234-100000000001",
+      "to": "0dc67322-b03f-406b-8234-100000000002",
+      "kind": "HardCompletionGate",
+      "binding": true,
+      "rationale": "Accepted TVR01 output is required by TVR02."
+    },
+    {
+      "from": "0dc67322-b03f-406b-8234-100000000002",
+      "to": "0dc67322-b03f-406b-8234-100000000003",
+      "kind": "HardCompletionGate",
+      "binding": true,
+      "rationale": "Accepted TVR02 output is required by TVR03."
+    },
+    {
+      "from": "0dc67322-b03f-406b-8234-100000000003",
+      "to": "0dc67322-b03f-406b-8234-100000000004",
+      "kind": "HardCompletionGate",
+      "binding": true,
+      "rationale": "Accepted TVR03 output is required by TVR04."
+    },
+    {
+      "from": "0dc67322-b03f-406b-8234-100000000004",
+      "to": "0dc67322-b03f-406b-8234-100000000005",
+      "kind": "HardCompletionGate",
+      "binding": true,
+      "rationale": "Accepted TVR04 output is required by TVR05."
+    },
+    {
+      "from": "0dc67322-b03f-406b-8234-100000000005",
+      "to": "0dc67322-b03f-406b-8234-100000000006",
+      "kind": "HardCompletionGate",
+      "binding": true,
+      "rationale": "Accepted TVR05 output is required by TVR06."
+    },
+    {
+      "from": "0dc67322-b03f-406b-8234-100000000005",
+      "to": "0dc67322-b03f-406b-8234-100000000007",
+      "kind": "HardCompletionGate",
+      "binding": true,
+      "rationale": "Accepted TVR05 output is required by TVR07."
+    },
+    {
+      "from": "0dc67322-b03f-406b-8234-100000000006",
+      "to": "0dc67322-b03f-406b-8234-100000000008",
+      "kind": "HardCompletionGate",
+      "binding": true,
+      "rationale": "Accepted TVR06 output is required by TVR08."
+    },
+    {
+      "from": "0dc67322-b03f-406b-8234-100000000007",
+      "to": "0dc67322-b03f-406b-8234-100000000008",
+      "kind": "HardCompletionGate",
+      "binding": true,
+      "rationale": "Accepted TVR07 output is required by TVR08."
+    },
+    {
+      "from": "0dc67322-b03f-406b-8234-100000000006",
+      "to": "0dc67322-b03f-406b-8234-100000000007",
+      "kind": "PreferredSerialOrder",
+      "binding": false,
+      "rationale": "Display order only; editor and resources may proceed independently unless an explicit consumer need introduces a new approved dependency."
+    }
+  ],
+  "coverage": [
+    {
+      "sourceId": "F01",
+      "topic": "Basistypen, Geometrie, Collections / Base types, geometry, collections",
+      "intakeIds": [
+        "0dc67322-b03f-406b-8234-100000000004"
+      ],
+      "disposition": "Covered"
+    },
+    {
+      "sourceId": "F02",
+      "topic": "Views, Hierarchie, Fokus, Lebensdauer / Views, hierarchy, focus, lifetime",
+      "intakeIds": [
+        "0dc67322-b03f-406b-8234-100000000004"
+      ],
+      "disposition": "Covered"
+    },
+    {
+      "sourceId": "F03",
+      "topic": "Application, Desktop, Fenster, Modalität / Application, desktop, windows, modality",
+      "intakeIds": [
+        "0dc67322-b03f-406b-8234-100000000004"
+      ],
+      "disposition": "Covered"
+    },
+    {
+      "sourceId": "F04",
+      "topic": "Events, Befehle, Keyboard, Maus / Events, commands, keyboard, mouse",
+      "intakeIds": [
+        "0dc67322-b03f-406b-8234-100000000002"
+      ],
+      "disposition": "Covered"
+    },
+    {
+      "sourceId": "F05",
+      "topic": "Menüs und Status / Menus and status",
+      "intakeIds": [
+        "0dc67322-b03f-406b-8234-100000000004"
+      ],
+      "disposition": "Covered"
+    },
+    {
+      "sourceId": "F06",
+      "topic": "Dialoge, Datenübernahme, Standardcontrols / Dialogs, data transfer, standard controls",
+      "intakeIds": [
+        "0dc67322-b03f-406b-8234-100000000005"
+      ],
+      "disposition": "Covered"
+    },
+    {
+      "sourceId": "F07",
+      "topic": "Validierung, Listen, Baum-/Textcontrols / Validation, lists, tree/text controls",
+      "intakeIds": [
+        "0dc67322-b03f-406b-8234-100000000005"
+      ],
+      "disposition": "Covered"
+    },
+    {
+      "sourceId": "F08",
+      "topic": "Datei-/Verzeichnisdialoge / File/directory dialogs",
+      "intakeIds": [
+        "0dc67322-b03f-406b-8234-100000000005"
+      ],
+      "disposition": "Covered"
+    },
+    {
+      "sourceId": "F09",
+      "topic": "Farbauswahl und Palette / Color selection and palette",
+      "intakeIds": [
+        "0dc67322-b03f-406b-8234-100000000005"
+      ],
+      "disposition": "Covered"
+    },
+    {
+      "sourceId": "F10",
+      "topic": "Editor, Text, Undo, Clipboard / Editor, text, undo, clipboard",
+      "intakeIds": [
+        "0dc67322-b03f-406b-8234-100000000006"
+      ],
+      "disposition": "Covered"
+    },
+    {
+      "sourceId": "F11",
+      "topic": "Ressourcen, Streams, Registrierung, Lokalisierung / Resources, streams, registration, localization",
+      "intakeIds": [
+        "0dc67322-b03f-406b-8234-100000000007"
+      ],
+      "disposition": "Covered"
+    },
+    {
+      "sourceId": "F12",
+      "topic": "Hilfethemen, Compiler, Kontext / Help topics, compiler, context",
+      "intakeIds": [
+        "0dc67322-b03f-406b-8234-100000000007"
+      ],
+      "disposition": "Covered"
+    },
+    {
+      "sourceId": "F13",
+      "topic": "Darstellung, Zellen, Unicode, Flächen / Rendering, cells, Unicode, surfaces",
+      "intakeIds": [
+        "0dc67322-b03f-406b-8234-100000000004"
+      ],
+      "disposition": "Covered"
+    },
+    {
+      "sourceId": "F14",
+      "topic": "Hostbetrieb, Fähigkeiten, Fehler, Cleanup / Host lifecycle, capabilities, errors, cleanup",
+      "intakeIds": [
+        "0dc67322-b03f-406b-8234-100000000002"
+      ],
+      "disposition": "Covered"
+    },
+    {
+      "sourceId": "F15",
+      "topic": "Barrierefreiheit und Consumer-Nachweise / Accessibility and consumer proof",
+      "intakeIds": [
+        "0dc67322-b03f-406b-8234-100000000008"
+      ],
+      "disposition": "Covered"
+    },
+    {
+      "sourceId": "F16",
+      "topic": "Erweiterte Referenzanwendung und Gesamtinventar / Extended reference app and complete inventory",
+      "intakeIds": [
+        "0dc67322-b03f-406b-8234-100000000008"
+      ],
+      "disposition": "Covered"
+    }
+  ],
+  "overlapDecisions": [
+    {
+      "topic": "Pilot versus full core",
+      "decision": "Pilot implements the minimum needed contracts; stage 4 completes remaining core, without duplicating a second event loop."
+    },
+    {
+      "topic": "Editor versus resources",
+      "decision": "Shared control baseline; no hard 6-to-7 edge. Add a reviewed resource prerequisite only for a concrete consumer need."
+    },
+    {
+      "topic": "API/format migration",
+      "decision": "Each owning stage documents its breaking changes; stage 7 owns persisted-resource migration."
+    }
+  ],
+  "reviewRequestPath": "requirements/intakes/series/tvision-realignment/intake-review-request.json",
+  "nextAction": "Wait for a separate explicit instruction for TVR01. No feature start authorized.",
+  "reviewEvidence": {
+    "path": "requirements/intakes/series/tvision-realignment/intake-review-result.json",
+    "normalizedSha256": "49f8a1d646c2e5acbc13bb8e6e92740dc2a34562e23549dee9ca52fc3808d766",
+    "reportPath": "requirements/intakes/series/tvision-realignment/intake-review-report.md",
+    "reportNormalizedSha256": "436d45e6319e775476513deacff5c5cff5a150da3b4e279f65aa84f9cc1fdb7b",
+    "status": "Ready"
+  }
+}

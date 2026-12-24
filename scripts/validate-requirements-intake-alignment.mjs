@@ -5,14 +5,20 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import {fileURLToPath} from "node:url";
+import {projectSeries, projectIndex, followUp, history} from "./requirements-intake-series.mjs";
 
 const normalize = (value) => value.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
 const digest = (value) => crypto.createHash("sha256").update(normalize(value)).digest("hex");
 
 export function validate(options = {}) {
   const root = options.root ?? process.cwd();
-  const manifestPath = options.manifestPath ??
-    "requirements/intakes/series/tui-vision-delivery/manifest.json";
+  const manifestPath = options.manifestPath ?? history;
+  let project;
+  try {
+    project = projectSeries(root);
+  } catch (error) {
+    return [error.message];
+  }
   const coveragePath = options.coveragePath ??
     "specs/requirements-reconciliation-20260726/requirements-coverage.json";
   const featurePath = options.featurePath ?? ".specify/feature.json";
@@ -81,7 +87,8 @@ export function validate(options = {}) {
     errors.push(`expected ${seriesMapping.expectedActiveCount} active series targets, found ${activeSeriesTargets.length}`);
   }
   const expectedActive = active.map((name) => `requirements/intakes/active/${name}`).sort();
-  const targetSet = new Set(targetPaths);
+  const current = project?.members ?? [];
+  const targetSet = new Set([...targetPaths, ...current.map(t => t.path)]);
   const invalidLifecycleTargets = targets.filter((target) => {
     const inActive = target.path?.startsWith("requirements/intakes/active/");
     const inArchive = target.path?.startsWith("requirements/intakes/archive/");
@@ -119,9 +126,24 @@ export function validate(options = {}) {
   if (new Set(receiptTargets).size !== receiptTargets.length) {
     errors.push("intake receipt inventory contains a duplicate target path");
   }
+  if (project && !project.pending) {
+    const activePaths = [followUp, ...current.filter(t => !t.done).map(t => t.path)].sort();
+    if (JSON.stringify(activePaths) !== JSON.stringify(expectedActive)) errors.push("active inventory drift");
+    for (const member of current) {
+      const matches = receipts.filter(r => r.value.intakeId === member.id);
+      const value = matches[0]?.value;
+      if (matches.length !== 1 || value?.documentType !== "IntakeReceipt" || value.schemaVersion !== "2.0" ||
+          value.status !== "ReadyForReview" || value.series?.seriesId !== project.manifest.seriesId ||
+          value.series.manifestPath !== project.file || value.series.order !== member.position ||
+          value.target?.path !== member.original || value.target.normalizedSha256 !== member.normalizedSha256) {
+        errors.push(`invalid authoring receipt for ${member.path}`);
+      }
+    }
+  }
   let completedStandaloneReceiptCount = 0;
   for (const receipt of receipts) {
     const receiptTarget = receipt.value.target?.path;
+    if (current.some(t => t.done && t.original === receiptTarget && t.id === receipt.value.intakeId)) continue;
     const physicalReceiptTarget = receiptTarget?.startsWith("requirements/intakes/active/")
       ? path.join(activeRoot, path.basename(receiptTarget))
       : receiptTarget ? resolve(receiptTarget) : "";
@@ -155,7 +177,7 @@ export function validate(options = {}) {
   }
   const baselineStandaloneArchiveCount = seriesMapping.expectedStandaloneArchiveCount ?? 0;
   const expectedArchiveCount = seriesMapping.expectedArchiveCount +
-    completedStandaloneReceiptCount - baselineStandaloneArchiveCount;
+    completedStandaloneReceiptCount - baselineStandaloneArchiveCount + current.filter(t => t.done).length;
   if (archived.length !== expectedArchiveCount) {
     errors.push(`expected ${expectedArchiveCount} archived intakes, found ${archived.length}`);
   }
@@ -257,6 +279,13 @@ export function validate(options = {}) {
 
   const order = read("Lastenheft_Abarbeitungsreihenfolge.md");
   const index = read("Pflichtenheft.md");
+  if (project) {
+    if (!index.includes(project.file) || !index.includes(followUp) ||
+        normalize(index) !== projectIndex(project,normalize(index))) errors.push("stale priority marker");
+    for (const file of [project.file,followUp,...(project.drafts ?? current).map(t => t.path)]) {
+      if (!order.includes(file)) errors.push(`missing priority entry: ${file}`);
+    }
+  }
   for (const target of targetPaths) {
     if (!order.includes(target)) errors.push(`processing order omits series target: ${target}`);
   }
@@ -287,7 +316,8 @@ export function validate(options = {}) {
       const effectiveBindingPath = bindingPath && fs.existsSync(activeBindingFile)
         ? bindingPath
         : archivedBindingPath;
-      const bindingTarget = targets.find((target) => target.path === effectiveBindingPath);
+      const projectTarget = current.find(t => t.path === effectiveBindingPath);
+      const bindingTarget = projectTarget ?? targets.find((target) => target.path === effectiveBindingPath);
       const bindingReview = (review.targets ?? []).find((target) => target.path === effectiveBindingPath);
       const bindingArtifact = (state.acceptedArtifacts ?? []).find((artifact) =>
         artifact.path === effectiveBindingPath);
@@ -304,9 +334,11 @@ export function validate(options = {}) {
           (state.status === "Completed" ||
            (state.status === "Active" && state.deliveryMode === "MergeAndSync" &&
             ["Publish", "Review", "MergeAndSync"].includes(state.stage))));
-      const seriesAuthorizationValid = lifecycleValid && review.status === "Ready" &&
-        bindingReview?.normalizedSha256 === bindingHash &&
-        bindingArtifact?.sha256 === bindingHash;
+      const seriesAuthorizationValid = bindingArtifact?.sha256 === bindingHash && (projectTarget
+        ? project.reviewed && projectTarget.normalizedSha256 === bindingHash &&
+          (projectTarget.done ? state.status === "Completed" :
+            state.status === "Active" && ["Eligible","Active"].includes(projectTarget.status))
+        : lifecycleValid && review.status === "Ready" && bindingReview?.normalizedSha256 === bindingHash);
 
       let standaloneAuthorizationValid = false;
       const standaloneReviewFile = resolve(standaloneReviewPath);
@@ -343,6 +375,7 @@ export function validate(options = {}) {
         const standaloneArtifact = (state.acceptedArtifacts ?? []).find((artifact) =>
           artifact.path === effectiveBindingPath || artifact.path === bindingPath);
         standaloneAuthorizationValid = standaloneLifecycleValid &&
+          !((project?.pending || project?.next) && bindingPath === followUp) &&
           receipt?.schemaVersion === "2.0" && receipt?.documentType === "IntakeReceipt" &&
           receipt?.status === "ReadyForReview" && receipt?.series?.seriesId === "N/A" &&
           receipt?.series?.manifestPath === "N/A" && receipt?.series?.role === "N/A" &&
