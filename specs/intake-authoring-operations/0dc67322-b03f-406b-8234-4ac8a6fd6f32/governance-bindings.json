@@ -175,7 +175,7 @@
     },
     {
       "target": "scripts/validate-source-reference-policy.py",
-      "candidate": "governance-candidates/scripts/validate-source-reference-policy.py",
+      "candidate": "governance-candidates/scripts/validate-source-reference-policy.py.txt",
       "baselineExists": true,
       "baselineSha256": "366c744fe10e85bf840e5c3813d673f1f447fceb05307ced6b8bffb38539dfb0",
       "candidateSha256": "6c9b7a382a0d37718bd36c8f3230a5246259680b84fca2d39a5929bc4711e20c"

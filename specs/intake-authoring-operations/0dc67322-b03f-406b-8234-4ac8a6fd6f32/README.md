@@ -101,6 +101,13 @@ requirements/order, source policy/profiles, architecture, templates, and policy
 validation. Bindings record current baseline bytes. The patch is review material,
 not an instruction to apply it.
 
+Die damalige Python-Vorlage liegt als Textarchiv mit der Endung `.py.txt` vor.
+Ihr Inhalt und seine Prüfsumme sind unverändert. Für Prüfungen gilt ausschließlich
+`scripts/validate-source-reference-policy.py` im Projektstamm.
+
+The historical Python candidate is stored as a `.py.txt` text attachment. Its
+bytes and digest are unchanged. Use only the current repository validator.
+
 ## Stand vor Aktivierung / Pre-activation status
 
 Die Serienwerkzeuge bestehen die isolierte Prüfung mit acht neuen Zielen,

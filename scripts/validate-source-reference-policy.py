@@ -90,10 +90,28 @@ EXPECTED_TREE = "54d17f6848523c81c0225273e05324f6a201095c"
 EXPECTED_COPYRIGHT = "66220baeb9761b723fba913b74cf8257621a65c38cadb941fbb5bc181104b548"
 
 
-def read_json(path: Path) -> dict:
-    raw = path.read_bytes()
-    if len(raw) > MAX_BYTES:
-        raise ValueError("SRP001: policy exceeds the 65536-byte limit")
+def repository_bytes(repo: Path, path: Path, limit: int) -> bytes:
+    """Lesen nur im Projekt / Read only regular files in this checkout."""
+    relative = path.relative_to(repo)
+    if ".." in relative.parts:
+        raise ValueError("parent traversal is not allowed")
+    current = repo
+    for part in relative.parts:
+        current = current / part
+        if current.is_symlink():
+            raise ValueError("linked input is not allowed")
+    resolved = current.resolve(strict=True)
+    if not resolved.is_relative_to(repo) or not resolved.is_file():
+        raise ValueError("expected a regular repository file")
+    with resolved.open("rb") as source:
+        raw = source.read(limit + 1)
+    if len(raw) > limit:
+        raise ValueError(f"input exceeds the {limit}-byte limit")
+    return raw
+
+
+def read_json(repo: Path, path: Path) -> dict:
+    raw = repository_bytes(repo, path, MAX_BYTES)
     if raw.startswith(b"\xef\xbb\xbf"):
         raw = raw[3:]
     text = raw.decode("utf-8", errors="strict")
@@ -187,9 +205,7 @@ def validate_policy(data: dict, repo: Path, check_surfaces: bool) -> list[tuple[
                 continue
             path = repo / relative
             try:
-                raw = path.read_bytes()
-                if len(raw) > 2_000_000:
-                    raise ValueError("surface exceeds size limit")
+                raw = repository_bytes(repo, path, 2_000_000)
                 content = raw.decode("utf-8", errors="strict")
             except (OSError, UnicodeError, ValueError) as exc:
                 add(errors, "SRP008", f"cannot read required surface {relative}: {exc}")
@@ -209,19 +225,12 @@ def validate_policy(data: dict, repo: Path, check_surfaces: bool) -> list[tuple[
         add(errors, "SRP011", "product conformance profile binding drifted")
     else:
         try:
-            profile_path = repo / profile_relative
-            if any(part.is_symlink() for part in [profile_path, profile_path.parent]):
-                raise ValueError("profile symlink is not allowed")
-            if not profile_path.resolve().is_relative_to(repo.resolve()):
-                raise ValueError("profile resolves outside repository")
-            profile = read_json(profile_path)
+            profile = read_json(repo, repo / profile_relative)
             # DE: Inventar nur lokal und begrenzt lesen. EN: Limit local inventory reads.
             relative = "requirements/tvision-conformance-inventory.json"
-            inventory_path = repo / relative
-            if (profile.get("inventoryPath") != relative or inventory_path.is_symlink()
-                or inventory_path.stat().st_size > 2_000_000):
-                raise ValueError("invalid inventory path or size")
-            raw = inventory_path.read_bytes()
+            if profile.get("inventoryPath") != relative:
+                raise ValueError("invalid inventory path")
+            raw = repository_bytes(repo, repo / relative, 2_000_000)
             inventory = json.loads(raw.decode("utf-8"))
             if (hashlib.sha256(raw).hexdigest() != profile.get("inventorySha256")
                 or inventory.get("reference", {}).get("commit") != EXPECTED_PIN
@@ -280,8 +289,8 @@ def set_path(document: dict, path: list[str], value: object) -> None:
 
 
 def run_self_test(policy_path: Path, fixture_path: Path, repo: Path) -> int:
-    baseline = read_json(policy_path)
-    fixtures = read_json(fixture_path).get("fixtures", [])
+    baseline = read_json(repo, policy_path)
+    fixtures = read_json(repo, fixture_path).get("fixtures", [])
     if not isinstance(fixtures, list) or not fixtures:
         print("SRP001: fixture matrix must contain fixtures", file=sys.stderr)
         return 2
@@ -309,7 +318,14 @@ def main() -> int:
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
 
-    repo = Path(args.repo).resolve()
+    # DE: --repo bestätigt das Projekt oder den aktuellen Arbeitsordner.
+    # EN: --repo must identify this checkout or the working directory.
+    repo = Path(__file__).resolve().parents[1]
+    requested = Path(args.repo).absolute()
+    if requested != repo:
+        repo = Path.cwd().resolve()
+        if requested != repo:
+            parser.error("--repo must name the script checkout or current working directory")
     policy_path = Path(args.policy)
     if not policy_path.is_absolute():
         policy_path = repo / policy_path
@@ -319,7 +335,7 @@ def main() -> int:
             if not fixture_path.is_absolute():
                 fixture_path = repo / fixture_path
             return run_self_test(policy_path, fixture_path, repo)
-        data = read_json(policy_path)
+        data = read_json(repo, policy_path)
         errors = validate_policy(data, repo, not args.skip_surface_checks)
     except (OSError, UnicodeError, ValueError, json.JSONDecodeError) as exc:
         print(str(exc) if str(exc).startswith("SRP") else f"SRP001: {exc}", file=sys.stderr)
