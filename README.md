@@ -1,19 +1,28 @@
 # TuiVision
 
+[Deutscher Lernweg](docs/lernweg.md) · [English introduction](README.en.md)
+
+TuiVision ist eine C#-Bibliothek für Oberflächen aus Text. Sie greift Ideen von Turbo Vision auf. In der Beispielanwendung Desklogo prüfst du, wie du die Hilfe ohne Maus erreichst.
+
+**Dein Einstieg ab dem ersten Ausbildungsjahr**
+
+[Textfenster und Tastatur](docs/lernweg.md) mit Startordner, Beispiel und Fehlerhilfe.
+Weiterlesen – [Desklogo und weitere Beispiele](./docs/guides/getting-started.md).
+
 <!-- learner-a11y-baseline:start -->
 ## Lernenden- und A11Y-Basis / Learner and A11Y Baseline
 
 Dieses Lern- und Referenzprojekt richtet sich ab dem ersten Ausbildungsjahr an
-Fachinformatiker*innen, Kaufleute für IT-System-Management und Kaufleute für
-Digitalisierungsmanagement. Inhalte stehen auf Deutsch zuerst und Englisch
+Fachinformatiker*innen aller vier Fachrichtungen, IT-System-Elektroniker*innen,
+Kaufleute für IT-System-Management und Kaufleute für Digitalisierungsmanagement. Inhalte stehen auf Deutsch zuerst und Englisch
 danach, verwenden ungefähr CEFR B2, erklären Fachbegriffe beim ersten Auftreten
 und setzen keine Spec-Kit-Erfahrung voraus. Abhängigkeiten, Zustände und
 Entscheidungen bleiben ohne ausschließlich visuelle Darstellung verständlich.
 `Programmierung #include<everyone>` und WCAG 2.2 Level AA sind die Prüfbasis,
 soweit die Kriterien anwendbar sind.
 
-*This learning and reference project targets IT specialist apprentices and both
-IT management occupations from their first training year. Content is
+*This learning and reference project targets IT specialists in all four disciplines,
+IT systems electronics technicians and both IT management occupations from their first training year. Content is
 German-first/English-second at about CEFR B2, explains technical terms at first
 use, assumes no prior Spec Kit experience, and never relies on visual-only
 dependency, state, or decision information. `Programmierung #include<everyone>`
@@ -25,6 +34,12 @@ TuiVision is an example project that ports Turbo Vision concepts to C# 15 on .NE
 
 The project is intended as a learning and modernization showcase using
 Agentic-AI workflows. It is not an official Turbo Vision continuation.
+
+## Was wird portiert?
+
+TuiVision setzt Konzepte von Turbo Vision als Lernprojekt in C# 15 für .NET 11 um.
+Ein Port überträgt Ideen oder Funktionen in eine andere technische Umgebung.
+Die originale Entwicklung von Turbo Vision bleibt ein eigenes Projekt.
 
 ## Scope
 

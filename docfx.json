@@ -32,6 +32,7 @@
           "constitution.md",
           "toc.yml",
           "README.md",
+          "README.en.md",
           "AGENTS.md",
           "docs/**/*.md",
           "docs/toc.yml",
@@ -78,6 +79,13 @@
       "modern",
       "docfx-templates/accessibility-modern"
     ],
+    "fileMetadata": {
+      "_lang": {
+        "README.en.md": "en",
+        "docs/**/*.en.md": "en",
+        "docs/**/*.EN.md": "en"
+      }
+    },
     "globalMetadata": {
       "_appName": "TuiVision",
       "_appTitle": "TuiVision Documentation",

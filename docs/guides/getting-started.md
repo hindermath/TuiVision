@@ -1,5 +1,7 @@
 # Einstieg in TuiVision / Getting Started with TuiVision
 
+[Erste Übung – Textfenster und Tastatur](../lernweg.md) · [First exercise – Text windows and keyboard input](../lernweg.en.md)
+
 ## Deutsch
 
 ### Lernziel
