@@ -32,6 +32,7 @@
           "constitution.md",
           "toc.yml",
           "README.md",
+          "README.en.md",
           "AGENTS.md",
           "docs/**/*.md",
           "docs/toc.yml",
