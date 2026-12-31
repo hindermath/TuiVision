@@ -171,6 +171,15 @@ states are errors. Existing receipt targets and repository file sources undergo
 containment checks, including parent directories, before reading. A failure
 grants no repair/execution authority and changes no historical evidence.
 
+## Prüfbare Abnahmekriterien / Observable acceptance criteria
+
+DE: Beschreibe je Bedienweg die nötige Laufzeit, Eingaben, Grenzen, beobachtbare Ergebnisse, Fehler und Korrekturschritte. Benenne Übergabeprodukte und prüfbare Abnahmekriterien mit Beispielen. Frage Einheiten, Genauigkeit und Rundung nur bei fachlichem Bedarf ab. Kläre fehlende Kriterien vor Freigabe. Die Vorbereitung mehrerer Lastenhefte erlaubt keinen Umsetzungsstart.
+
+EN: For each interface specify runtime, inputs, boundaries, observable outcomes, errors and recovery steps. Name deliverables and testable acceptance criteria with examples. Ask about units, precision and rounding only when relevant. Clarify missing criteria before approval. Preparing multiple intakes does not authorize implementation.
+
+- [ ] DE: Voraussetzung · Aktion · erwartetes Ergebnis · Gegenprobe · Korrektur · Nachweis. Beispiel für einen Import mit Pflichtkennung: Eine leere Kennung ergibt einen Zeilenfehler. Nach Korrektur wird der Datensatz genau einmal übernommen.
+- [ ] EN: Precondition · action · expected outcome · negative case · recovery · evidence. For an import requiring an identifier, an empty identifier yields a row error. After correction the record is imported exactly once.
+
 ## Nutzungshilfe / Reader help
 
 DE: Einen klar begrenzten Arbeitsauftrag mit Herkunft und Änderungsrechten vorbereiten. Diese Vorlage ist ein auszufüllender Starter, kein bestandener Nachweis. Vorhandene passende Evidence weiterverwenden.

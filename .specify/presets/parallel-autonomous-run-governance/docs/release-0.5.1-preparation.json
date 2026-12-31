@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "presetId": "parallel-autonomous-run-governance",
+  "packageVersion": "0.5.1",
+  "historicalPublicationVersion": "0.2.8",
+  "candidate_status": "Prepared",
+  "release_status": "NotEstablishedAtPreparation",
+  "sourceCommit": "ea14d652c4da04575c43dc2f5f11d1caafea6794",
+  "previousReleaseVersion": "0.5.0",
+  "externalPublicationEvidence": "https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance/releases/tag/v0.5.1",
+  "runtimeChanged": false,
+  "generatorSchemaChanged": false,
+  "changeKind": "DocumentationPatch",
+  "authorizationReference": "Maintainer request for coordinated patch PRs and MergeAndSync. Publication is separate.",
+  "preparedAt": "2026-12-30T18:13:01.925265+00:00",
+  "commandsChanged": false,
+  "authorizationScope": "MergeAndSync"
+}

@@ -12,6 +12,9 @@
     isolated Git worktrees, limits concurrency to at most three workers, and
     performs stop, resume, and consolidation from evidence.
 
+    DE: Optionale lokale Serien je Worker siehe docs/worker-series.md.
+    EN: See docs/worker-series.md for optional local series per worker.
+
 .PARAMETER Action
     Validate, Start, Status, Stop, Resume oder Consolidate.
 
@@ -246,15 +249,25 @@ function Invoke-PARGit {
         [switch] $AllowFailure
     )
 
-    $output = @(& git -C $Repository @Arguments 2>&1)
-    $code = $LASTEXITCODE
-    if ($code -ne 0 -and -not $AllowFailure) {
-        throw "git -C $Repository $($Arguments -join ' ') fehlgeschlagen: $(@($output) -join [Environment]::NewLine)"
-    }
-    return @{
-        ExitCode = $code
-        Output = @($output)
-    }
+    $info = [Diagnostics.ProcessStartInfo]::new('git')
+    $info.UseShellExecute = $false
+    $info.RedirectStandardOutput = $true
+    $info.RedirectStandardError = $true
+    foreach ($arg in (@('-C', $Repository) + $Arguments)) { $info.ArgumentList.Add($arg) }
+    $process = [Diagnostics.Process]::Start($info)
+    try {
+        $stdout = $process.StandardOutput.ReadToEndAsync()
+        $stderr = $process.StandardError.ReadToEndAsync()
+        $process.WaitForExit()
+        $outText = $stdout.GetAwaiter().GetResult()
+        $errText = $stderr.GetAwaiter().GetResult()
+        if ($process.ExitCode -ne 0 -and -not $AllowFailure) {
+            throw "git -C $Repository $($Arguments -join ' ') fehlgeschlagen: $errText $outText"
+        }
+        $lines = @()
+        if ($outText.Length) { $lines = @(($outText -replace '\r?\n\z','') -split '\r?\n') }
+        return @{ ExitCode = $process.ExitCode; Output = $lines; StandardError = $errText }
+    } finally { $process.Dispose() }
 }
 
 function Invoke-PARProfileCommand {
@@ -639,7 +652,7 @@ function Test-PARAutonomousPreset {
         $registry = Read-PARJson $registryPath
         if (-not $registry.presets.ContainsKey('autonomous-run-governance')) { return $false }
         $entry = $registry.presets['autonomous-run-governance']
-        if (-not [bool] $entry.enabled -or [version] $entry.version -lt [version] '0.2.2') { return $false }
+        if ($entry.enabled -isnot [bool] -or -not $entry.enabled -or [version] $entry.version -lt [version] '0.7.0') { return $false }
         $presetRoot = Join-Path $root '.specify/presets/autonomous-run-governance'
         $physicalPresetRoot = Resolve-PARPhysicalPath $presetRoot
         if (-not $physicalPresetRoot.StartsWith($prefix, $comparison) -or
@@ -664,10 +677,9 @@ function Test-PARAutonomousPreset {
         }
         $requiredFiles = @('commands/speckit.autonomous.md',
             'scripts/validate-autonomous-run-state.ps1',
-            'scripts/validate-autonomous-run-state.sh')
-        if ([version] $entry.version -ge [version] '0.4.0') {
-            $requiredFiles += 'scripts/autonomous-evidence-core.py'
-        }
+            'scripts/validate-autonomous-run-state.sh',
+            'scripts/autonomous-evidence-core.py',
+            'scripts/documentation_impact.py')
         foreach ($required in $requiredFiles) {
             $requiredPath = Resolve-PARPhysicalPath (Join-Path $presetRoot $required)
             if (-not $requiredPath.StartsWith($presetPrefix, $comparison) -or
@@ -943,6 +955,13 @@ function Test-PARIntakeReview {
             "featureInput-Hash stimmt nicht mit Review ueberein: $($worker.workerId)"
         $script:CurrentIntakeWorkerHashes[[string] $worker.workerId] = $targetByPath[$targetPath]
         $inputText = [IO.File]::ReadAllText($featureInput, [Text.UTF8Encoding]::new($false, $true))
+        if ($worker.ContainsKey('series')) {
+            foreach ($item in $worker.series) {
+                Assert-PARCondition ($targetByPath.ContainsKey($item.featureInput) -and
+                    $targetByPath[$item.featureInput] -ceq $item.normalizedSha256) 'Ungepruefter Serienschritt.'
+                $inputText += [IO.File]::ReadAllText((Resolve-PARFeatureInput $repository $item.featureInput), [Text.UTF8Encoding]::new($false, $true))
+            }
+        }
         if ($inputText -match '(?i)container-first' -and
             [string] $Campaign.operatorInstructions -match '(?is)\bnativ(?:e|ely)?\b.*\b(?:override|overriding|ausnahme)\b') {
             $containerOverrideWorkers.Add([string] $worker.workerId)
@@ -986,6 +1005,134 @@ function Test-PARIntakeReview {
             "Container-First/native Override benoetigt eine gueltige Operator-Ausnahme: $workerId"
     }
     return [ordered]@{ required = $true; path = [string] $gate.resultPath; sha256 = Get-PARSha256 $resultPath }
+}
+
+function Assert-PARSeriesManifest {
+    param($Campaign, $ManifestDirectory)
+
+    if (-not @($Campaign.workers | Where-Object { $_.ContainsKey('series') }).Count) { return }
+    Assert-PARCondition ($Campaign.schemaVersion -ceq '1.2' -and $Campaign.requireAutonomousPreset -is [bool] -and
+        $Campaign.deliveryMode -ceq 'LocalImplementation' -and $Campaign.requireAutonomousPreset -eq $true) `
+        'Serien erfordern Schema 1.2, LocalImplementation und das aktive Autonomous-Preset.'
+    $ids = [Collections.Generic.HashSet[guid]]::new()
+    foreach ($worker in $Campaign.workers) {
+        Assert-PARCondition ($worker.workerId -cmatch '^[A-Za-z0-9][A-Za-z0-9_.-]*[A-Za-z0-9_-]$|^[A-Za-z0-9]$') 'Unsichere Worker-ID.'
+        if (-not $worker.ContainsKey('series')) {
+            Assert-PARCondition ($ids.Add([guid]$worker.runId)) 'Doppelte runId.'
+            continue
+        }
+        Assert-PARCondition ($worker.series -is [array] -and $worker.series.Count -gt 0 -and
+            $worker.series[0].runId -ceq $worker.runId -and $worker.series[0].featureInput -ceq $worker.featureInput) `
+            'Die Serie muss mit runId und featureInput des Workers beginnen.'
+        $repository = Resolve-PARRepository $worker.repository $ManifestDirectory
+        $paths = [Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+        foreach ($item in $worker.series) {
+            Assert-PARCondition ($item -is [hashtable] -and (Test-PARUuid $item.runId) -and
+                $ids.Add([guid]$item.runId)) 'Jeder Serienschritt braucht eine eigene runId.'
+            Assert-PARCondition ($item.normalizedSha256 -cmatch '^[a-f0-9]{64}$' -and
+                (Get-PARNormalizedTextSha256 (Resolve-PARFeatureInput $repository $item.featureInput)) -ceq $item.normalizedSha256) `
+                "Serieneingabe weicht ab: $($item.featureInput)"
+            if ($item.ContainsKey('resourceKey')) {
+                Assert-PARCondition ($item.resourceKey -is [string] -and $item.resourceKey -match '^[a-z0-9][a-z0-9_.-]*$') 'resourceKey ist ungueltig.'
+            }
+            if ($item.ContainsKey('handoffFiles')) {
+                Assert-PARCondition ($item.handoffFiles -is [array]) 'handoffFiles muss ein Array sein.'
+            }
+            $declared = @($item.featureInput, $item.handoffPath)
+            if ($item.ContainsKey('handoffFiles')) { $declared += $item.handoffFiles }
+            foreach ($path in $declared) {
+                Assert-PARCondition ($path -is [string] -and -not [string]::IsNullOrWhiteSpace($path) -and
+                    $path -notmatch '\\|:|(^|/)(\.\.?|\.git|)(/|$)' -and $paths.Add($path)) `
+                    "Eingaben und unveraenderliche Uebergaben brauchen eigene sichere Pfade: $path"
+            }
+        }
+    }
+}
+
+function Get-PARSeriesWorker {
+    param($Worker, $Index)
+
+    $active = @{} + $Worker
+    $active.runId = $Worker.series[$Index].runId
+    $active.featureInput = $Worker.series[$Index].featureInput
+    $active.documentationWrites = @($Worker.series[0..$Index] | ForEach-Object { $_.documentationWrites })
+    if ($Index -lt $Worker.series.Count - 1) { $active.handoffs = @() }
+    return $active
+}
+
+function Get-PARSeriesFiles {
+    param($Item, $Worktree)
+
+    $paths = @($Item.handoffPath)
+    if ($Item.ContainsKey('handoffFiles')) { $paths += $Item.handoffFiles }
+    foreach ($relative in $paths) {
+        $path = Resolve-PARHandoffPath $Worktree $relative
+        [ordered]@{ path = $relative; sha256 = Get-PARSha256 $path }
+    }
+}
+
+function Confirm-PARSeries {
+    param($Campaign, $Worker, $WorkerState, $ManifestDirectory, $RuntimePath, [switch]$VerifyResults)
+
+    Assert-PARCondition ($WorkerState.series.Count -eq $Worker.series.Count) 'Unvollstaendige Serienliste.'
+    $index = 0
+    foreach ($step in $WorkerState.series) {
+        $item = $Worker.series[$index]
+        Assert-PARCondition ($step.runId -ceq $item.runId -and $step.featureInput -ceq $item.featureInput -and
+            $step.normalizedSha256 -ceq $item.normalizedSha256 -and $step.handoffPath -ceq $item.handoffPath) 'Serienauftrag stimmt nicht.'
+        $previousId = if ($index) { $Worker.series[$index - 1].runId } else { $null }
+        Assert-PARCondition ($step.predecessorRunId -ceq $previousId) 'Serienvorgaenger stimmt nicht.'
+        if ($step.status -eq 'Completed') {
+            $attempt = $step.attempts[-1]
+            Assert-PARCondition ($attempt.status -ceq 'Completed' -and $attempt.exitCode -eq 0 -and
+                $attempt.worktree -ceq $WorkerState.worktree -and $attempt.headSha -ceq $WorkerState.baseHead) 'Ungültiger Serienabschluss.'
+            $expectedFiles = @()
+            if ($index) { $expectedFiles = $WorkerState.series[$index-1].attempts[-1].files }
+            Assert-PARCondition ((ConvertTo-Json -InputObject $attempt.predecessorFiles -Compress) -ceq
+                (ConvertTo-Json -InputObject $expectedFiles -Compress)) 'Vorgaengerbindung ist ungueltig.'
+            Assert-PARCondition (Test-PARUuid $attempt.attemptId) 'Ungueltige Versuchskennung.'
+            $expectedResult = Join-Path $RuntimePath "results/$($Worker.workerId)-$($attempt.attemptId)/result.json"
+            Assert-PARCondition ($attempt.resultPath -ceq $expectedResult) 'Ungueltiger Ergebnispfad.'
+            $autonomous = Resolve-PARFeatureInput $WorkerState.worktree $attempt.autonomousStatePath
+            Assert-PARCondition ((Get-PARSha256 $autonomous) -ceq $attempt.autonomousStateSha256 -and
+                (Get-PARSha256 $attempt.resultPath) -ceq $attempt.resultSha256) 'Veralteter Serienabschluss.'
+            $active = Get-PARSeriesWorker $Worker $index
+            Assert-PARCondition ($attempt.baseHead -ceq $WorkerState.baseHead) 'Ungültige Serienbasis.'
+            # Earlier attempts were validated live. Only the last cumulative diff matches this checkout.
+            $historical = -not $VerifyResults -or $index -lt $Worker.series.Count - 1
+            Confirm-PARWorkerExecutionEvidence $Campaign $active $attempt $ManifestDirectory $RuntimePath -Historical:$historical
+            $inputPath = Resolve-PARFeatureInput $WorkerState.worktree $step.featureInput
+            Assert-PARCondition ((Get-PARSha256 $inputPath) -ceq $attempt.inputSha256 -and
+                (Get-PARNormalizedTextSha256 $inputPath) -ceq $item.normalizedSha256) 'Serieneingabe wurde veraendert.'
+            $files = @(Get-PARSeriesFiles $item $WorkerState.worktree)
+            Assert-PARCondition ($step.handoffSha256 -ceq $files[0].sha256 -and
+                ($files | ConvertTo-Json -Compress) -ceq ($attempt.files | ConvertTo-Json -Compress)) 'Serienuebergabe wurde veraendert.'
+        } else {
+            Assert-PARCondition ($step.status -in @('Pending','Failed','Running','Interrupted')) 'Unbekannter Serienstatus.'
+            break
+        }
+        $index++
+    }
+    if ($index -lt $Worker.series.Count) {
+        foreach ($later in @($WorkerState.series | Select-Object -Skip ($index + 1))) {
+            Assert-PARCondition ($later.status -ceq 'Pending' -and $later.attempts.Count -eq 0) 'Luecke in der Serie.'
+        }
+    }
+    Assert-PARCondition (($WorkerState.status -eq 'Completed') -eq ($index -eq $Worker.series.Count)) 'Serienabschluss ist inkonsistent.'
+    return $index
+}
+
+function Assert-PARSeriesCheckout {
+    param($Worker, $WorkerState, $Worktree, $Repository, $RuntimePath)
+
+    $physical = Resolve-PARPhysicalPath $Worktree
+    $expected = Join-Path (Resolve-PARPhysicalPath $RuntimePath) "worktrees/$($Worker.workerId)"
+    $common = (Invoke-PARGit $Worktree @('rev-parse','--path-format=absolute','--git-common-dir')).Output[0]
+    $source = (Invoke-PARGit $Repository @('rev-parse','--path-format=absolute','--git-common-dir')).Output[0]
+    $head = (Invoke-PARGit $Worktree @('rev-parse','HEAD')).Output[0]
+    $branch = (Invoke-PARGit $Worktree @('branch','--show-current')).Output[0]
+    Assert-PARCondition ($physical -ceq $expected -and (Resolve-PARPhysicalPath $common) -ceq (Resolve-PARPhysicalPath $source) -and
+        $branch -ceq $Worker.branch -and $WorkerState.baseHead -ceq $head) 'Serien-Worktree, Branch oder HEAD ist gedriftet.'
 }
 
 function Test-PARCampaign {
@@ -1096,10 +1243,15 @@ function Test-PARCampaign {
             Assert-PARCondition ($dirty.Output.Count -eq 0) "Repository ist nicht sauber: $repository"
         }
         if ([bool] $Campaign.requireAutonomousPreset) {
-            Assert-PARCondition (Test-PARAutonomousPreset $repository) "autonomous-run-governance >= 0.2.2 fehlt oder ist deaktiviert: $repository"
+            Assert-PARCondition (Test-PARAutonomousPreset $repository) "autonomous-run-governance >= 0.7.0 fehlt oder ist deaktiviert: $repository"
         }
     }
 
+    Assert-PARSeriesManifest $Campaign $ManifestDirectory
+    if ($Campaign.requireAutonomousPreset) {
+        $null = Get-PARTrustedStateValidator
+        foreach ($worker in $Campaign.workers) { Assert-PARDocumentationPlan $worker }
+    }
     Test-PARDag @($Campaign.workers)
 
     $mergeOrder = @($Campaign.consolidation.mergeOrder)
@@ -1210,6 +1362,8 @@ function Get-PARInitialCampaignState {
             worktree = 'N/A'
             processId = $null
             exitCode = $null
+            baseHead = $null
+            documentationImpact = $null
             headSha = 'N/A'
             autonomousStatePath = 'N/A'
             autonomousStateSha256 = 'N/A'
@@ -1260,6 +1414,7 @@ function Get-PARInitialCampaignState {
         manifestSha256 = Get-PARSha256 $ManifestPath
         intakeReview = $script:CurrentIntakeReview
         status = 'Prepared'
+        documentationReview = @{status='Pending'; features=@()}
         phase = 'Preflight'
         deliveryMode = [string] $Campaign.deliveryMode
         stopRequested = $false
@@ -1281,6 +1436,26 @@ function Get-PARInitialCampaignState {
         eventSequence = 0
         events = @()
         updatedAt = [DateTime]::UtcNow.ToString('o')
+    }
+    foreach ($worker in $Campaign.workers) {
+        if (-not $worker.ContainsKey('series')) { continue }
+        $entry = @($state.workers | Where-Object workerId -eq $worker.workerId)[0]
+        $entry.baseHead = $null
+        $entry.profileSha256 = Get-PARSha256 $RunnerConfig
+        $predecessor = $null
+        $entry.series = @(foreach ($item in $worker.series) {
+            [ordered]@{
+                runId = $item.runId
+                featureInput = $item.featureInput
+                normalizedSha256 = $item.normalizedSha256
+                handoffPath = $item.handoffPath
+                handoffSha256 = $null
+                predecessorRunId = $predecessor
+                status = 'Pending'
+                attempts = @()
+            }
+            $predecessor = $item.runId
+        })
     }
     Add-PARStateEvent $state 'CampaignPrepared' 'Campaign state initialized.'
     return $state
@@ -1451,12 +1626,192 @@ function Invoke-PARProcessAsync {
     }
 }
 
+function Get-PARTrustedStateValidator {
+    # The validator beside this coordinator is trusted; never execute a worker-writable validator.
+    $presetParent = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+    $validatorCandidates = @(
+        (Join-Path $presetParent 'autonomous-run-governance/scripts/validate-autonomous-run-state.ps1'),
+        (Join-Path $presetParent 'spec-kit-preset-autonomous-run-governance/scripts/validate-autonomous-run-state.ps1')
+    )
+    $validator = @($validatorCandidates | Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } | Select-Object -First 1)
+    Assert-PARCondition ($validator.Count -eq 1) 'Vertrauenswuerdiger Autonomous-State-Validator fehlt neben dem Coordinator.'
+    Assert-PARCondition (Test-Path -LiteralPath (Join-Path (Split-Path -Parent $validator[0]) 'documentation_impact.py') -PathType Leaf) `
+        'Dokumentationsprüfung fehlt / trusted documentation validator missing.'
+    $core = Join-Path (Split-Path -Parent $validator[0]) 'autonomous-evidence-core.py'
+    Assert-PARCondition ((Test-Path -LiteralPath $core -PathType Leaf) -and
+        [IO.File]::ReadAllText($core).Contains('documentation-links')) 'Matching Autonomous documentation-links export required.'
+    return $validator[0]
+}
+
+function Assert-PARDocumentationPlan {
+    param($Worker)
+
+    $steps = if ($Worker.ContainsKey('series')) { $Worker.series } else { $Worker }
+    foreach ($step in $steps) {
+        Assert-PARCondition ($step.ContainsKey('documentationWrites') -and $step.documentationWrites -is [array]) `
+            "documentationWrites fehlt / declare planned documentation writes for $($step.runId)."
+        $paths = [Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+        foreach ($path in $step.documentationWrites) {
+            Assert-PARCondition ($path -is [string] -and -not [string]::IsNullOrWhiteSpace($path) -and
+                $path -notmatch '[\\:*?\x00-\x1f]|(^|/)(\.\.?|\.git|)(/|$)|[. ](/|$)' -and
+                $paths.Add($path.Normalize())) "Unsicherer oder doppelter Dokumentpfad / invalid documentation path: $path"
+        }
+        if ($step.ContainsKey('requiredDocumentationWrites')) {
+            Assert-PARCondition ($step.requiredDocumentationWrites -is [array]) 'Expected an independent path inventory.'
+            foreach ($required in $step.requiredDocumentationWrites) {
+                Assert-PARCondition ($step.documentationWrites -ccontains $required) "Ungeplanter Pflichtpfad / missing write: $required"
+            }
+        }
+    }
+}
+
+function Get-PARDocumentHash {
+    param($Root, $Relative)
+    if (-not (Test-Path -LiteralPath (Join-Path $Root $Relative))) { return 'Deleted' }
+    return Get-PARSha256 (Resolve-PARHandoffPath $Root $Relative)
+}
+
+function Get-PARDocumentationImpact {
+    param($Worker, $Worktree, $Result, $State, $BaseHead, [switch]$Historical)
+    $relative = "$($State.featurePath)/documentation-impact.json"
+    $path = Resolve-PARHandoffPath $Worktree $relative
+    $hash = Get-PARSha256 $path
+    Assert-PARCondition ($Result.documentationImpactSha256 -is [string] -and $Result.schemaVersion -ceq '1.2' -and $State.schemaVersion -ceq '1.2' -and
+        $State.documentationImpact.baseCommit -ceq $BaseHead -and $State.documentationImpact.status -ceq 'Verified' -and
+        $State.documentationImpact.sha256 -ceq $hash -and $Result.documentationImpactSha256 -ceq $hash) `
+        "Dokumentationsnachweis fehlt oder weicht ab / documentation evidence mismatch: $relative"
+    $record = Read-PARJson $path
+    $validator = Get-PARTrustedStateValidator
+    $core = Join-Path (Split-Path -Parent $validator) 'autonomous-evidence-core.py'
+    $interpreter = if ($IsWindows) { 'python' } else { 'python3' }
+    $options = @()
+    if ($Historical) { $options += '--historical' }
+    $links = & $interpreter -B $core documentation-links --state (Join-Path $Worktree "$($State.featurePath)/autonomous-run-state.json") --base-commit $BaseHead @options 2>&1
+    Assert-PARCondition ($LASTEXITCODE -eq 0) "Trusted documentation link replay failed. $links"
+    $documents = @(foreach ($link in ($links | ConvertFrom-Json)) {
+        [ordered]@{ path = $link; sha256 = Get-PARDocumentHash $Worktree $link
+            changed = $record.changedPaths -ccontains $link; decision = $null }
+    })
+    foreach ($entry in $record.entries) {
+        foreach ($name in $entry.reviewedDocuments) {
+            $changed = $record.changedPaths -ccontains $name
+            if ($changed -and $entry.reviewedDocuments -ccontains $name) {
+                Assert-PARCondition ($Worker.documentationWrites -ccontains $name) `
+                    "Dokumentänderung nicht geplant / undeclared documentation write: $name"
+            }
+            $documents += [ordered]@{
+                path = $name
+                sha256 = Get-PARDocumentHash $Worktree $name
+                changed = $changed
+                decision = if ($entry.affectedDocuments -ccontains $name) { $entry.decision } else { $null }
+            }
+        }
+    }
+    # Keep the canonical record as the only source of review details and follow-ups.
+    return [ordered]@{
+        runId = $Worker.runId
+        path = $relative
+        sha256 = $hash
+        changeSetSha256 = $record.changeSetSha256
+        documents = $documents
+        decisions = @($record.entries | ForEach-Object { $_.decision })
+        passedChecks = @($record.entries | ForEach-Object { $_.validationResults }).Count
+        followUps = @($record.entries | Where-Object decision -eq 'FollowUp' | ForEach-Object { $_.changeId })
+    }
+}
+
+function Add-PARReviewDocument {
+    param($Common, $Repository, $Doc, $Id)
+    $name = $Doc.path
+    $key = "$repository/$name".Normalize()
+    if ($common.ContainsKey($key)) {
+        $other = $common[$key]
+        Assert-PARCondition ($other.sha256 -ceq $doc.sha256 -and
+            (-not ($other.changed -or $doc.changed) -or -not $other.decision -or -not $doc.decision -or $other.decision -ceq $doc.decision)) `
+            "Widersprüchliche Dokumentation / conflicting reviews: $id, $name"
+    }
+    if ($doc.decision -or -not $common.ContainsKey($key)) { $common[$key] = $doc }
+}
+
+function Assert-PARCandidateReview {
+    param($Campaign, $CampaignState, $Current, $ManifestDirectory)
+    $common = @{}
+    foreach ($worker in $Campaign.workers) {
+        $id = $worker.workerId
+        if ($Campaign.topology -eq 'AlternativeSolutions' -and $id -ne $Current.workerId) { continue }
+        $ws = Get-PARWorkerState $CampaignState $id
+        $repository = Resolve-PARPhysicalPath (Resolve-PARRepository $worker.repository $ManifestDirectory)
+        if ($worker.ContainsKey('series')) {
+            foreach ($step in $ws.series) {
+                if ($step.status -ne 'Completed') { continue }
+                foreach ($doc in $step.attempts[-1].documentationImpact.documents) {
+                    Add-PARReviewDocument $common $repository $doc $id
+                }
+            }
+        }
+        if ($id -eq $Current.workerId -or
+            (-not $worker.ContainsKey('series') -and $ws.status -in @('Completed','ReadyForMerge','Merged'))) {
+            foreach ($doc in $ws.documentationImpact.documents) {
+                Add-PARReviewDocument $common $repository $doc $id
+            }
+        }
+    }
+}
+
+function Confirm-PARDocumentationReview {
+    param($Campaign, $CampaignState, $Ids, $ManifestDirectory, $RuntimePath, [switch]$Synchronized)
+
+    if (-not $Campaign.requireAutonomousPreset) { return }
+    Assert-PARCondition (@($Ids).Count -gt 0) 'Keine Ergebnisse / no worker results.'
+    $features = @()
+    $common = @{}
+    foreach ($id in $Ids) {
+        $worker = Get-PARCampaignWorker $Campaign $id
+        $ws = Get-PARWorkerState $CampaignState $id
+        $repository = Resolve-PARPhysicalPath (Resolve-PARRepository $worker.repository $ManifestDirectory)
+        if ($worker.ContainsKey('series')) {
+            $count = Confirm-PARSeries $Campaign $worker $ws $ManifestDirectory $RuntimePath -VerifyResults
+            Assert-PARCondition ($count -eq $worker.series.Count) "Serie unvollständig / incomplete series: $id"
+            $attempts = @($ws.series | ForEach-Object { $_.attempts[-1] })
+        } else {
+            Confirm-PARWorkerExecutionEvidence $Campaign $worker $ws $ManifestDirectory $RuntimePath
+            $attempts = @($ws)
+        }
+        foreach ($attempt in $attempts) {
+            $impact = $attempt.documentationImpact
+            $features += [ordered]@{
+                workerId = $id
+                runId = $impact.runId
+                attemptId = $attempt.attemptId
+                sha256 = $impact.sha256
+            }
+            foreach ($doc in $impact.documents) {
+                $name = $doc.path
+                Add-PARReviewDocument $common $repository $doc $id
+                if ($Synchronized) {
+                    Assert-PARCondition ((Get-PARDocumentHash $repository $name) -ceq $doc.sha256) `
+                        "Gemeinsame Dokumentation weicht ab / synchronized documentation differs: $id, $name"
+                } else {
+                    # A clean source can still have moved to another commit during a worker run.
+                    $diff = Invoke-PARGit $repository @('diff','--quiet',$ws.baseHead,'--',":(literal)$name") -AllowFailure
+                    $untracked = Invoke-PARGit $repository @('ls-files','--others','--',":(literal)$name")
+                    Assert-PARCondition ($diff.ExitCode -eq 0 -and $untracked.Output.Count -eq 0) `
+                        "Gemeinsame Quelle geändert / shared source drift: $id, $name"
+                }
+            }
+        }
+    }
+    $CampaignState.documentationReview = [ordered]@{ status = 'Verified'; features = $features }
+}
+
 function Confirm-PARAutonomousState {
     param(
         [Parameter(Mandatory)][hashtable] $Campaign,
         [Parameter(Mandatory)][hashtable] $Worker,
         [Parameter(Mandatory)][string] $Worktree,
-        [Parameter(Mandatory)][hashtable] $Result
+        [Parameter(Mandatory)][hashtable] $Result,
+        [string] $BaseHead,
+        [switch] $Historical
     )
 
     if (-not [bool] $Campaign.requireAutonomousPreset -or [string] $Result.status -eq 'Failed') { return }
@@ -1466,7 +1821,7 @@ function Confirm-PARAutonomousState {
         $relative -match '^specs/.+/autonomous-run-state\.json$') `
         "Worker '$($Worker.workerId)' benoetigt einen worktree-relativen Autonomous-State-Pfad."
     $root = Resolve-PARPhysicalPath $Worktree
-    $path = Resolve-PARPhysicalPath (Join-Path $root $relative)
+    $path = Resolve-PARHandoffPath $root $relative
     $comparison = if ($IsWindows) { [StringComparison]::OrdinalIgnoreCase } else { [StringComparison]::Ordinal }
     $prefix = $root.TrimEnd([IO.Path]::DirectorySeparatorChar) + [IO.Path]::DirectorySeparatorChar
     Assert-PARCondition ($path.StartsWith($prefix, $comparison) -and
@@ -1475,17 +1830,13 @@ function Confirm-PARAutonomousState {
         (Get-PARSha256 $path) -ceq [string] $Result.autonomousStateSha256) `
         "Autonomous-State-Hash stimmt nicht mit dem Worker-Result ueberein: $relative"
 
-    # The validator beside this coordinator is trusted; never execute a worker-writable validator.
-    $presetParent = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
-    $validatorCandidates = @(
-        (Join-Path $presetParent 'autonomous-run-governance/scripts/validate-autonomous-run-state.ps1'),
-        (Join-Path $presetParent 'spec-kit-preset-autonomous-run-governance/scripts/validate-autonomous-run-state.ps1')
-    )
-    $validator = @($validatorCandidates | Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } | Select-Object -First 1)
-    Assert-PARCondition ($validator.Count -eq 1) 'Vertrauenswuerdiger Autonomous-State-Validator fehlt neben dem Coordinator.'
-    $validatorOutput = @(& pwsh -NoProfile -File $validator[0] -State $path 2>&1)
-    Assert-PARCondition ($LASTEXITCODE -eq 0) `
-        "Autonomous-State-Validator lehnt Worker '$($Worker.workerId)' ab: $($validatorOutput -join [Environment]::NewLine)"
+    $validator = Get-PARTrustedStateValidator
+    Assert-PARCondition ($BaseHead -cmatch '^[0-9a-f]{40}([0-9a-f]{24})?$') 'Worker-Basis fehlt / missing worker base.'
+    if (-not $Historical) {
+        $validatorOutput = @(& pwsh -NoProfile -File $validator -State $path -BaseCommit $BaseHead 2>&1)
+        Assert-PARCondition ($LASTEXITCODE -eq 0) `
+            "Autonomous-State-Validator lehnt Worker '$($Worker.workerId)' ab: $($validatorOutput -join [Environment]::NewLine)"
+    }
     $state = Read-PARJson $path
     $expectedDelivery = if ($Campaign.deliveryMode -eq 'MergeAndSync') { 'PublishPR' } else { [string] $Campaign.deliveryMode }
     $featureDirectory = [IO.Path]::GetRelativePath($root, (Split-Path -Parent $path)).Replace('\', '/')
@@ -1496,6 +1847,7 @@ function Confirm-PARAutonomousState {
         [string] $state.status -ceq 'Completed' -and
         $state.authorityRevalidationRequired -eq $false) `
         "Autonomous-State ist nicht als abgeschlossener Lauf dieses Workers gebunden: $relative"
+    return Get-PARDocumentationImpact $Worker $Worktree $Result $state $BaseHead -Historical:$Historical
 }
 
 function Complete-PARWorker {
@@ -1538,6 +1890,7 @@ function Complete-PARWorker {
     }
 
     if (-not (Test-Path -LiteralPath $ResultPath -PathType Leaf)) {
+        Assert-PARCondition (-not $Worker.ContainsKey('series')) 'Serienschritt benoetigt explizites Ergebnis.'
         Assert-PARCondition ($Campaign.deliveryMode -ne 'PublishPR') `
             "PublishPR worker '$($Worker.workerId)' muss ein explizites PR-Ergebnis liefern."
         $head = (Invoke-PARGit $RunningEntry.Worktree @('rev-parse', 'HEAD')).Output[0]
@@ -1549,7 +1902,7 @@ function Complete-PARWorker {
         }
         $statePath = if ($autonomousStates.Count -gt 0) { $autonomousStates[0].FullName } else { 'N/A' }
         $stateHash = if ($statePath -ne 'N/A') { Get-PARSha256 $statePath } else { 'N/A' }
-        $relativeState = if ($statePath -ne 'N/A') { [IO.Path]::GetRelativePath($RunningEntry.Worktree, $statePath) } else { 'N/A' }
+        $relativeState = if ($statePath -ne 'N/A') { [IO.Path]::GetRelativePath($RunningEntry.Worktree, $statePath).Replace('\','/') } else { 'N/A' }
         $derivedStatus = if ($Campaign.deliveryMode -eq 'LocalImplementation') { 'Completed' } else { 'ReadyForMerge' }
         $derivedHandoffs = @()
         foreach ($declaredHandoff in @($Worker.handoffs)) {
@@ -1561,7 +1914,8 @@ function Complete-PARWorker {
             }
         }
         $result = [ordered]@{
-            schemaVersion = '1.1'
+            schemaVersion = '1.2'
+            documentationImpactSha256 = if ($Campaign.requireAutonomousPreset) { (Read-PARJson $statePath).documentationImpact.sha256 } else { 'N/A' }
             campaignId = [string] $Campaign.campaignId
             workerId = [string] $Worker.workerId
             runId = [string] $Worker.runId
@@ -1586,6 +1940,9 @@ function Complete-PARWorker {
     Assert-PARCondition ([string] $resultData.attemptId -eq [string] $RunningEntry.AttemptId) `
         "Worker result stammt nicht aus dem aktuellen Ausfuehrungsversuch: $ResultPath"
     Assert-PARCondition (@('Completed', 'ReadyForMerge', 'Failed') -contains $resultData.status) "Worker result status ist ungueltig: $ResultPath"
+    if ($Worker.ContainsKey('series')) {
+        Assert-PARCondition ($resultData.status -ceq 'Completed' -and [string]::IsNullOrWhiteSpace($resultData.prUrl)) 'Serienergebnis muss lokal abgeschlossen sein.'
+    }
     if ($Campaign.deliveryMode -eq 'MergeAndSync') {
         Assert-PARCondition ($resultData.status -eq 'ReadyForMerge') "MergeAndSync worker must stop at ReadyForMerge: $ResultPath"
         Assert-PARCondition (-not [string]::IsNullOrWhiteSpace([string] $resultData.prUrl)) "MergeAndSync worker result requires prUrl: $ResultPath"
@@ -1597,7 +1954,7 @@ function Complete-PARWorker {
     }
     $actualHead = (Invoke-PARGit $RunningEntry.Worktree @('rev-parse', 'HEAD')).Output[0]
     Assert-PARCondition ($resultData.headSha -eq $actualHead) "Worker result headSha ist nicht der aktuelle Worktree-Head: $ResultPath"
-    Confirm-PARAutonomousState $Campaign $Worker $RunningEntry.Worktree $resultData
+    $WorkerState.documentationImpact = Confirm-PARAutonomousState $Campaign $Worker $RunningEntry.Worktree $resultData $WorkerState.baseHead
 
     $validatedHandoffs = @()
     foreach ($declaredHandoff in @($Worker.handoffs)) {
@@ -1664,7 +2021,8 @@ function Confirm-PARWorkerExecutionEvidence {
         [Parameter(Mandatory)][hashtable] $Worker,
         [Parameter(Mandatory)][hashtable] $WorkerState,
         [Parameter(Mandatory)][string] $ManifestDirectory,
-        [Parameter(Mandatory)][string] $RuntimePath
+        [Parameter(Mandatory)][string] $RuntimePath,
+        [switch] $Historical
     )
 
     $expectedWorktree = Resolve-PARPhysicalPath (Join-Path $RuntimePath "worktrees/$($Worker.workerId)")
@@ -1704,7 +2062,13 @@ function Confirm-PARWorkerExecutionEvidence {
     Assert-PARCondition ([string] $head -ceq [string] $WorkerState.headSha -and
         [string] $branch -ceq [string] $Worker.branch) `
         "Worker-Worktree-Head/Branch ist gedriftet: $($Worker.workerId)"
-    Confirm-PARAutonomousState $Campaign $Worker $expectedWorktree $result
+    if ($Campaign.requireAutonomousPreset) {
+        $impact = Confirm-PARAutonomousState $Campaign $Worker $expectedWorktree $result $WorkerState.baseHead -Historical:$Historical
+        Assert-PARCondition ($result.autonomousStatePath -ceq $WorkerState.autonomousStatePath -and
+            $result.autonomousStateSha256 -ceq $WorkerState.autonomousStateSha256 -and
+            (ConvertTo-Json $impact -Depth 20 -Compress) -ceq (ConvertTo-Json $WorkerState.documentationImpact -Depth 20 -Compress)) `
+            "Dokumentationsnachweis veraltet / stale documentation: $($Worker.workerId)"
+    }
 }
 
 function Invoke-PARStart {
@@ -1730,7 +2094,22 @@ function Invoke-PARStart {
                 $_.status -in @('Completed', 'ReadyForMerge', 'Merged', 'NeedsRevalidation')
             })) {
                 $worker = Get-PARCampaignWorker $Campaign ([string] $workerState.workerId)
-                Confirm-PARWorkerExecutionEvidence $Campaign $worker $workerState $ManifestDirectory $RuntimePath
+                if (-not $worker.ContainsKey('series')) {
+                    Confirm-PARWorkerExecutionEvidence $Campaign $worker $workerState $ManifestDirectory $RuntimePath
+                }
+            }
+            foreach ($worker in $Campaign.workers) {
+                if (-not $worker.ContainsKey('series')) { continue }
+                $ws = Get-PARWorkerState $campaignState $worker.workerId
+                Assert-PARCondition ($ws.profileSha256 -ceq (Get-PARSha256 $RunnerConfig)) 'Runner-Konfiguration ist seit dem Checkpoint gedriftet.'
+                $null = Confirm-PARSeries $Campaign $worker $ws $ManifestDirectory $RuntimePath -VerifyResults
+                if ($ws.status -eq 'Running') {
+                    Assert-PARCondition ($null -eq (Get-Process -Id $ws.processId -ErrorAction SilentlyContinue)) 'Serien-Worker ist noch aktiv.'
+                    $interrupted = @($ws.series | Where-Object status -eq 'Running')[0]
+                    $interrupted.status = 'Interrupted'
+                    $interrupted.attempts[-1].status = 'Interrupted'
+                }
+                if ($IsResume -and $ws.status -in @('Failed','Blocked')) { $ws.status = 'Pending' }
             }
             if (-not $IsResume) {
                 Assert-PARCondition (@('Prepared', 'PausedByUser', 'Interrupted') -contains $campaignState.status) 'Bestehende Campaign ist nicht startbar; Resume oder Status verwenden.'
@@ -1740,8 +2119,15 @@ function Invoke-PARStart {
         }
 
         if ($IsResume) {
-            Assert-PARCondition (@('PausedByUser', 'Interrupted', 'Failed', 'NeedsRevalidation') -contains $campaignState.status) 'Campaign ist nicht in einem Resume-faehigen Zustand.'
+            $resumable = @('PausedByUser', 'Interrupted', 'Failed', 'NeedsRevalidation')
+            if (@($Campaign.workers | Where-Object { $_.ContainsKey('series') }).Count -eq $Campaign.workers.Count) {
+                $resumable += @('Active','Blocked')
+            }
+            Assert-PARCondition ($resumable -contains $campaignState.status) 'Campaign ist nicht in einem Resume-faehigen Zustand.'
             foreach ($workerState in $campaignState.workers) {
+                if ($Campaign.requireAutonomousPreset -and $workerState.status -in @('Failed','Blocked')) {
+                    $workerState.status = 'Pending'
+                }
                 if (@('Interrupted', 'Running') -contains $workerState.status) {
                     $workerState.status = 'Pending'
                     $workerState.processId = $null
@@ -1765,6 +2151,7 @@ function Invoke-PARStart {
 
         $campaignState.attempts.execute = [int] $campaignState.attempts.execute + 1
         $campaignState.status = 'Active'
+        $campaignState.documentationReview = @{status='Pending'; features=@()}
         $campaignState.phase = 'Execute'
         Add-PARStateEvent $campaignState $(if ($IsResume) { 'ExecutionResumed' } else { 'ExecutionStarted' }) `
             'Worker scheduling started.' -Attempt ([int] $campaignState.attempts.execute)
@@ -1803,9 +2190,34 @@ function Invoke-PARStart {
                 if ([bool] $campaignState.stopRequested -or $running.Count -ge [int] $Campaign.maxConcurrency) {
                     continue
                 }
+                $isSeries = $worker.ContainsKey('series')
+                $resourceKey = ''
+                if ($isSeries) {
+                    $index = Confirm-PARSeries $Campaign $worker $workerState $ManifestDirectory $RuntimePath
+                    $item = $worker.series[$index]
+                    $resourceKey = [string] $item['resourceKey']
+                    if ($resourceKey -and @($running.Values | Where-Object ResourceKey -eq $resourceKey).Count) { continue }
+                    $worker = Get-PARSeriesWorker $worker $index
+                }
+                $writes = @()
+                $documentLocks = @()
+                if ($Campaign.requireAutonomousPreset) {
+                    $writes = @($worker.documentationWrites | ForEach-Object { $_.Normalize() })
+                    $sourceRoot = Resolve-PARPhysicalPath (Resolve-PARRepository $worker.repository $ManifestDirectory)
+                    $documentLocks = @($writes | ForEach-Object { "$sourceRoot/$_" })
+                    if (@($running.Values | Where-Object {
+                        $busy = $_.DocumentLocks
+                        @($documentLocks | Where-Object { $busy -contains $_ }).Count
+                    }).Count) { continue }
+                }
                 $incomingHandoffs = @()
                 foreach ($dependency in @($worker.dependsOn)) {
                     $dependencyState = Get-PARWorkerState $campaignState ([string] $dependency)
+                    if ($Campaign.requireAutonomousPreset) {
+                        $savedReview = $campaignState.documentationReview
+                        Confirm-PARDocumentationReview $Campaign $campaignState @($dependency) $ManifestDirectory $RuntimePath
+                        $campaignState.documentationReview = $savedReview
+                    }
                     $matchingHandoffs = @($dependencyState.handoffs | Where-Object { $_.consumerWorkerId -eq $worker.workerId })
                     Assert-PARCondition ($matchingHandoffs.Count -eq 1) "Validierter Handoff '$dependency' -> '$($worker.workerId)' fehlt."
                     $handoffSource = Resolve-PARHandoffPath ([string] $dependencyState.worktree) ([string] $matchingHandoffs[0].path)
@@ -1831,7 +2243,11 @@ function Invoke-PARStart {
                 $runnerProfileData = $Profiles.profiles[$runnerProfileName]
                 $repository = Resolve-PARRepository ([string] $worker.repository) $ManifestDirectory
                 $worktree = Join-Path $worktreesRoot ([string] $worker.workerId)
-                if (-not (Test-Path -LiteralPath $worktree -PathType Container)) {
+                $exists = Test-Path -LiteralPath $worktree -PathType Container
+                if ($isSeries) {
+                    Assert-PARCondition ($exists -eq ($null -ne $workerState.baseHead)) 'Serien-Worktree fehlt oder ist nicht gebunden.'
+                }
+                if (-not $exists) {
                     $branchExists = Invoke-PARGit $repository @('show-ref', '--verify', '--quiet', "refs/heads/$($worker.branch)") -AllowFailure
                     Assert-PARCondition ($branchExists.ExitCode -ne 0) "Branch existiert bereits: $($worker.branch)"
                     $baseWorkerId = if ($worker.ContainsKey('baseWorkerId')) { [string] $worker.baseWorkerId } else { '' }
@@ -1848,6 +2264,11 @@ function Invoke-PARStart {
                     Assert-PARCondition ($add.ExitCode -eq 0) "Worktree konnte nicht erstellt werden: $worktree"
                 }
 
+                if (-not $exists) { $workerState.baseHead = (Invoke-PARGit $worktree @('rev-parse','HEAD')).Output[0] }
+                if ($isSeries) {
+                    Assert-PARSeriesCheckout $worker $workerState $worktree $repository $RuntimePath
+                    $workerState.worktree = $worktree
+                }
                 $promptPath = Join-Path $promptsRoot "$($worker.workerId).txt"
                 $attemptId = [guid]::NewGuid().ToString('N')
                 # The sandbox grants only this worker's result directory.
@@ -1857,13 +2278,18 @@ function Invoke-PARStart {
                 $featureInput = Resolve-PARFeatureInput $worktree ([string] $worker.featureInput)
                 if ([bool] $Campaign.requireAutonomousPreset) {
                     Assert-PARCondition (Test-PARAutonomousPreset $worktree) `
-                        "autonomous-run-governance >= 0.2.2 fehlt oder ist im Worker-Checkout deaktiviert: $worktree"
+                        "autonomous-run-governance >= 0.7.0 fehlt oder ist im Worker-Checkout deaktiviert: $worktree"
                 }
-                if ([bool] $script:CurrentIntakeReview.required) {
+                if ([bool] $script:CurrentIntakeReview.required -and -not $isSeries) {
                     $expectedInputHash = $script:CurrentIntakeWorkerHashes[[string] $worker.workerId]
                     Assert-PARCondition (-not [string]::IsNullOrWhiteSpace([string] $expectedInputHash) -and
                         (Get-PARNormalizedTextSha256 $featureInput) -eq $expectedInputHash) `
                         "featureInput im Worker-Checkout stimmt nicht mit dem Intake-Review ueberein: $($worker.workerId)"
+                }
+                if ($isSeries) {
+                    $promptPath = Join-Path $promptsRoot "$($worker.workerId)-$attemptId.txt"
+                    $rawInput = Get-PARSha256 $featureInput
+                    Assert-PARCondition ((Get-PARNormalizedTextSha256 $featureInput) -ceq $item.normalizedSha256) 'Serieneingabe weicht ab.'
                 }
                 $handoffInstructions = if (@($worker.handoffs).Count -eq 0) {
                     'No outgoing handoff file is required.'
@@ -1879,11 +2305,25 @@ function Invoke-PARStart {
                 $resultInstructions = if ($Campaign.deliveryMode -eq 'MergeAndSync') {
                     @"
 The campaign retains all merge authority. Your worker delivery boundary is PublishPR: commit, push, create the PR, but do not merge it.
-Before finishing, write worker-result schema 1.1 to: $resultPath
+Before finishing, write worker-result schema 1.2 to: $resultPath
 Set attemptId to $attemptId, status ReadyForMerge, headSha to the exact pushed head, prUrl to the created PR URL, autonomousStatePath and autonomousStateSha256 to the final state, and include every declared handoff with its SHA-256.
 "@
                 } else {
-                    'The coordinator derives a local worker result when no explicit result file is written.'
+                    if ($Campaign.deliveryMode -eq 'PublishPR') {
+                        "Write a schema 1.2 ReadyForMerge result to $resultPath with all IDs, headSha, prUrl, autonomousStatePath and autonomousStateSha256."
+                    } else { 'The coordinator derives a local worker result when no explicit result file is written.' }
+                }
+                if ($isSeries) {
+                    $priorFiles = if ($index) { ConvertTo-Json -InputObject $workerState.series[$index-1].attempts[-1].files -Compress } else { '[]' }
+                    $outputs = @($item.handoffPath)
+                    if ($item.ContainsKey('handoffFiles')) { $outputs += $item.handoffFiles }
+                    $resultInstructions = @"
+This is local series step $($index + 1) of $($worker.series.Count). No commits, staging or remote writes.
+Consume the verified predecessor files without changing them: $priorFiles
+Write these immutable outputs: $(ConvertTo-Json -InputObject $outputs -Compress)
+Write an explicit schema 1.2 worker result to $resultPath with the current IDs, Completed, unchanged headSha,
+null prUrl, handoffs, summary, autonomousStatePath and autonomousStateSha256 for this exact step.
+"@
                 }
                 $operatorInstructions = if ($Campaign.ContainsKey('operatorInstructions') -and
                     -not [string]::IsNullOrWhiteSpace([string] $Campaign.operatorInstructions)) {
@@ -1900,6 +2340,11 @@ Execution attempt ID: $attemptId
 Campaign delivery mode: $($Campaign.deliveryMode)
 Worker delivery mode: $workerDeliveryMode
 Feature input: $featureInput
+Record planning and final documentation reviews against base commit $($workerState.baseHead).
+Use Autonomous state 1.2 and documentation-impact.json per feature. Include earlier series outputs in the cumulative diff.
+Declared documentation writes: $(ConvertTo-Json -InputObject $writes -Compress)
+Bind the verified record digest as documentationImpactSha256 in result schema 1.2.
+Review shared documents and cross-references. Stop on missing, stale or conflicting evidence.
 Remain on the assigned branch '$($worker.branch)'. Do not create or switch branches.
 Campaign-specific operator instructions:
 $operatorInstructions
@@ -1922,9 +2367,11 @@ Do not infer remote, merge, bypass, cancellation, secret, or provider authority.
                     attemptId = $attemptId
                     worktree = $worktree
                     repository = $repository
+                    baseCommit = $workerState.baseHead
                     branch = [string] $worker.branch
                     prompt = $prompt
                     promptFile = $promptPath
+                    featureInput = $featureInput
                     resultFile = $resultPath
                     resultDirectory = $workerResultRoot
                     handoffsJson = $handoffsJson
@@ -1952,6 +2399,13 @@ Do not infer remote, merge, bypass, cancellation, secret, or provider authority.
                         -WorkerId ([string] $worker.workerId) -Attempt ([int] $workerState.executionAttempt)
                 }
                 $arguments = ConvertTo-PARArgumentList @($runnerProfileData.arguments) $values
+                if ($isSeries) {
+                    Sync-PARStopRequest $campaignState $StatePath
+                    if ($campaignState.stopRequested) { continue }
+                    Assert-PARCondition ($workerState.profileSha256 -ceq (Get-PARSha256 $RunnerConfig) -and
+                        $campaignState.manifestSha256 -ceq (Get-PARSha256 $ManifestPath)) 'Auftrag oder Runner-Konfiguration wurde geaendert.'
+                    $null = Confirm-PARSeries $Campaign $worker $workerState $ManifestDirectory $RuntimePath
+                }
                 $processInfo = Invoke-PARProcessAsync ([string] $runnerProfileData.executable) $arguments $worktree (Join-Path $logsRoot "$($worker.workerId)-$attemptId.out.log") (Join-Path $logsRoot "$($worker.workerId)-$attemptId.err.log")
                 $workerState.status = 'Running'
                 $workerState.worktree = $worktree
@@ -1961,7 +2415,29 @@ Do not infer remote, merge, bypass, cancellation, secret, or provider authority.
                 $workerState.summary = 'Runner active.'
                 Add-PARStateEvent $campaignState 'WorkerStarted' "Worker started with runner profile '$runnerProfileName'." `
                     -WorkerId ([string] $worker.workerId) -Attempt ([int] $workerState.executionAttempt)
+                if ($isSeries) {
+                    $step = $workerState.series[$index]
+                    $step.status = 'Running'
+                    $step.attempts += [ordered]@{
+                        resourceKey = $resourceKey
+                        runnerProfile = $runnerProfileName
+                        model = $workerState.model
+                        reasoningEffort = $workerState.reasoningEffort
+                        attemptId = $attemptId
+                        status = 'Running'
+                        worktree = $worktree
+                        inputSha256 = $rawInput
+                        predecessorFiles = @($priorFiles | ConvertFrom-Json)
+                        resultPath = $resultPath
+                        executable = $runnerProfileData.executable
+                        startedAt = [DateTime]::UtcNow.ToString('o')
+                    }
+                    Write-PARJsonAtomic $StatePath $campaignState
+                }
                 $running[[string] $worker.workerId] = @{
+                    ResourceKey = $resourceKey
+                    DocumentLocks = $documentLocks
+                    Index = if ($isSeries) { $index } else { -1 }
                     Worker = $worker
                     Worktree = $worktree
                     ResultPath = $resultPath
@@ -1989,9 +2465,43 @@ Do not infer remote, merge, bypass, cancellation, secret, or provider authority.
                 try {
                     Complete-PARWorker $entry $workerState $entry.Worker $Campaign $Profiles `
                         $ManifestDirectory $RuntimePath $entry.ResultPath
+                    if ($Campaign.requireAutonomousPreset -and $workerState.status -in @('Completed','ReadyForMerge')) {
+                        Assert-PARCandidateReview $Campaign $campaignState $entry.Worker $ManifestDirectory
+                    }
                 } catch {
                     $workerState.status = 'Failed'
                     $workerState.summary = $_.Exception.Message
+                }
+                if ($entry.Index -ge 0) {
+                    $step = $workerState.series[$entry.Index]
+                    $attempt = $step.attempts[-1]
+                    $attempt.exitCode = $workerState.exitCode
+                    $attempt.finishedAt = [DateTime]::UtcNow.ToString('o')
+                    if ($workerState.status -eq 'Failed' -and (Test-Path -LiteralPath $entry.ResultPath -PathType Leaf)) {
+                        $attempt.resultSha256 = Get-PARSha256 $entry.ResultPath
+                    }
+                    if ($workerState.status -eq 'Completed') {
+                        try {
+                            $repository = Resolve-PARRepository $entry.Worker.repository $ManifestDirectory
+                            Assert-PARSeriesCheckout $entry.Worker $workerState $entry.Worktree $repository $RuntimePath
+                            $attempt.files = @(Get-PARSeriesFiles $entry.Worker.series[$entry.Index] $entry.Worktree)
+                            $step.handoffSha256 = $attempt.files[0].sha256
+                            foreach ($key in @('baseHead','documentationImpact','headSha','resultSha256','autonomousStatePath','autonomousStateSha256','prUrl')) {
+                                $attempt[$key] = $workerState[$key]
+                            }
+                            $step.status = $attempt.status = 'Completed'
+                            if ($entry.Index + 1 -lt $workerState.series.Count) { $workerState.status = 'Pending' }
+                            $null = Confirm-PARSeries $Campaign $entry.Worker $workerState $ManifestDirectory $RuntimePath
+                        } catch {
+                            $workerState.status = 'Failed'
+                            $workerState.summary = $_.Exception.Message
+                        }
+                    }
+                    if ($workerState.status -eq 'Failed') {
+                        $step.status = $attempt.status = 'Failed'
+                        $step.handoffSha256 = $null
+                    }
+                    $attempt.summary = $workerState.summary
                 }
                 Add-PARStateEvent $campaignState 'WorkerFinished' $workerState.summary `
                     -WorkerId $workerId -Attempt ([int] $workerState.executionAttempt)
@@ -2024,11 +2534,38 @@ Do not infer remote, merge, bypass, cancellation, secret, or provider authority.
                 return
             }
             if (-not $madeProgress) {
+                if ($running.Count -eq 0) {
+                    foreach ($waiting in $nonTerminal) {
+                        $waiting.status = 'Blocked'
+                        $waiting.summary = 'No eligible successor. Check dependencies and handoff evidence before resume.'
+                    }
+                    Write-PARJsonAtomic $StatePath $campaignState
+                    break
+                }
                 Start-Sleep -Milliseconds 200
             }
         }
 
         $campaignState = Read-PARJson $StatePath
+        if ($Campaign.requireAutonomousPreset -and
+            -not @($campaignState.workers | Where-Object { $_.status -notin @('Completed','ReadyForMerge') }).Count) {
+            try {
+                if ($Campaign.topology -eq 'AlternativeSolutions') {
+                    foreach ($id in $Campaign.consolidation.mergeOrder) {
+                        Confirm-PARDocumentationReview $Campaign $campaignState @($id) $ManifestDirectory $RuntimePath
+                    }
+                    $campaignState.documentationReview = @{status='AwaitingSelection'; features=@()}
+                } else {
+                    Confirm-PARDocumentationReview $Campaign $campaignState $Campaign.consolidation.mergeOrder $ManifestDirectory $RuntimePath
+                }
+            } catch {
+                $campaignState.status = 'Failed'
+                $campaignState.documentationReview = @{status='Failed'; features=@()}
+                Add-PARStateEvent $campaignState 'DocumentationReviewFailed' $_.Exception.Message
+                Write-PARJsonAtomic $StatePath $campaignState
+                throw
+            }
+        }
         if ($Campaign.deliveryMode -eq 'PublishPR') {
             foreach ($workerState in @($campaignState.workers | Where-Object status -eq 'ReadyForMerge')) {
                 $worker = Get-PARCampaignWorker $Campaign ([string] $workerState.workerId)
@@ -2527,9 +3064,13 @@ function Invoke-PARConsolidateCore {
         $workerState = Get-PARWorkerState $campaignState $id
         Assert-PARCondition ($workerState.status -in $eligibleStatuses) `
             "Worker '$id' ist nicht konsolidierungsbereit."
-        $worker = Get-PARCampaignWorker $Campaign $id
-        Confirm-PARWorkerExecutionEvidence $Campaign $worker $workerState $ManifestDirectory $RuntimePath
+        if (-not $Campaign.requireAutonomousPreset) {
+            $worker = Get-PARCampaignWorker $Campaign $id
+            Confirm-PARWorkerExecutionEvidence $Campaign $worker $workerState $ManifestDirectory $RuntimePath
+        }
     }
+    $synced = $campaignState.completion.synchronizationComplete
+    Confirm-PARDocumentationReview $Campaign $campaignState $eligibleIds $ManifestDirectory $RuntimePath -Synchronized:$synced
 
     if (-not $DoMerge) {
         if ($Campaign.deliveryMode -eq 'PublishPR') {
@@ -2620,6 +3161,7 @@ function Invoke-PARConsolidateCore {
             repository = $repository
             branch = [string] $worker.branch
         }
+        Confirm-PARDocumentationReview $Campaign $campaignState $eligibleIds $ManifestDirectory $RuntimePath
         $workerState.mergeAttempt = [int] $workerState.mergeAttempt + 1
         Add-PARStateEvent $campaignState 'MergeStarted' 'Merge command started.' -WorkerId $id `
             -Attempt ([int] $workerState.mergeAttempt)
@@ -2665,6 +3207,7 @@ function Invoke-PARConsolidateCore {
         return
     }
     Set-PARCompletionFlags $campaignState
+    Confirm-PARDocumentationReview $Campaign $campaignState $eligibleIds $ManifestDirectory $RuntimePath -Synchronized
     Assert-PARCondition ([bool] $campaignState.completion.mergeComplete) 'Merge-Abschlussvalidierung fehlt.'
     Assert-PARCondition ([bool] $campaignState.completion.synchronizationComplete) 'Synchronisationsabschluss fehlt.'
     Assert-PARCondition ([bool] $campaignState.completion.postMergeComplete) 'Post-Merge-Abschluss fehlt.'
@@ -2714,6 +3257,9 @@ function Write-PARStatus {
 
     Write-Output "Kampagne / Campaign: $($CampaignState.campaignId)"
     Write-Output "Status / Status: $($CampaignState.status)"
+    if ($Campaign.requireAutonomousPreset -and $CampaignState.ContainsKey('documentationReview')) {
+        Write-Output "Dokumentationsprüfung / Documentation review: $($CampaignState.documentationReview.status)"
+    }
     Write-Output "Phase / Phase: $($CampaignState.phase)"
     Write-Output "Parallelitaet konfiguriert / Configured concurrency: $($Campaign.maxConcurrency)"
     $observed = if ($CampaignState.ContainsKey('maximumObservedConcurrency')) {
@@ -2749,6 +3295,11 @@ function Write-PARStatus {
             $script:UndeclaredRunnerMetadata
         }
         Write-Output "- $($workerState.workerId): $($workerState.status)"
+        if ($workerState.ContainsKey('series')) {
+            foreach ($step in $workerState.series) {
+                Write-Output "  $($step.featureInput) ($($step.runId)): $($step.status), attempts=$($step.attempts.Count)"
+            }
+        }
         Write-Output "  Runner-Profil / Runner profile: $runnerProfileName"
         Write-Output "  Agentenfamilie / Agent family: $agent"
         $routingRole = if ($workerState.ContainsKey('routingRole')) {
@@ -2796,6 +3347,23 @@ if ($Action -ne 'Validate') {
 if ($Action -eq 'Status') {
     $statusData = Read-PARJson $statePath
     Assert-PARCondition ($statusData.campaignId -eq $campaign.campaignId) 'State campaignId stimmt nicht.'
+    Assert-PARCondition ($statusData.manifestSha256 -ceq (Get-PARSha256 $manifestPath)) 'Manifest wurde geändert.'
+    if ($campaign.requireAutonomousPreset -and $statusData.status -in @('Completed','Consolidated','ReadyForConsolidation')) {
+        $ids = if ($statusData.selectedWorkerId) { $statusData.selectedWorkerId } else { $campaign.consolidation.mergeOrder }
+        $savedReview = ConvertTo-Json $statusData.documentationReview -Depth 20 -Compress
+        Confirm-PARDocumentationReview $campaign $statusData $ids $manifestDirectory $runtimePath `
+            -Synchronized:([bool]$statusData.completion.synchronizationComplete)
+        Assert-PARCondition ((ConvertTo-Json $statusData.documentationReview -Depth 20 -Compress) -ceq $savedReview) 'Dokumentationsprüfung veraltet.'
+    } elseif ($statusData.status -eq 'Completed') {
+        foreach ($worker in $campaign.workers) {
+            if ($worker.ContainsKey('series')) {
+                Assert-PARCondition ($statusData.manifestSha256 -ceq (Get-PARSha256 $manifestPath)) 'Serienmanifest wurde geaendert.'
+                $ws = Get-PARWorkerState $statusData $worker.workerId
+                Assert-PARCondition ($ws.status -ceq 'Completed') 'Serienabschluss fehlt.'
+                $null = Confirm-PARSeries $campaign $worker $ws $manifestDirectory $runtimePath -VerifyResults
+            }
+        }
+    }
     Write-PARStatus $campaign $statusData $OutputFormat
     exit 0
 }
@@ -2808,6 +3376,11 @@ if ($Action -eq 'Stop') {
         [DateTime]::UtcNow.ToString('o'),
         [Text.UTF8Encoding]::new($false)
     )
+    if (@($campaign.workers | Where-Object { $_.ContainsKey('series') }).Count) {
+        # The coordinator is the sole writer of the series checkpoint.
+        Write-Output 'PASS: cooperative stop requested.'
+        exit 0
+    }
     $statusData.stopRequested = $true
     Add-PARStateEvent $statusData 'StopRequested' 'Cooperative stop requested; no process was killed.'
     Set-PARStateTimestamp $statusData

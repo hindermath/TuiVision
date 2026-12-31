@@ -24,14 +24,16 @@ jobs:
           node --version
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           if ([int](node -p 'process.versions.node.split(".")[0]') -lt 22) { throw 'Node.js 22+ required' }
-      - name: .NET 10 for model-free execution regression
+      - name: .NET 11 SDK for model-free execution regression
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
-        # A shared hosted installation can select a preinstalled newer SDK.
-        # Isolate this regression's SDK so child processes also resolve .NET 10.
+        # Keep child processes on the isolated SDK 11. The .NET 10 install
+        # supplies the matching offline targeting packs and runtime.
         env:
-          DOTNET_INSTALL_DIR: ${{ runner.temp }}/model-routing-dotnet-10
+          DOTNET_INSTALL_DIR: ${{ runner.temp }}/model-routing-dotnet-11
         with:
-          dotnet-version: '10.0.x'
+          dotnet-version: |
+            10.0.405
+            11.0.101
       - name: Strict package PowerShell analysis (consumer settings)
         shell: pwsh
         run: |
@@ -63,27 +65,64 @@ jobs:
         if: runner.os != 'Windows'
         shell: bash
         run: bash tests/test-model-routing-discovery.sh
-      - name: Adapter and unchanged legacy contracts (offline)
+      - name: Offline contracts - Adapter and legacy parity
         shell: pwsh
+        timeout-minutes: 5
         run: |
           pwsh -NoProfile -File tests/test-additive-adapters.ps1
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Offline contracts - Harness result transport
+        shell: pwsh
+        timeout-minutes: 5
+        run: |
           pwsh -NoProfile -File tests/test-harness-result-transport.ps1
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Offline contracts - Model selection
+        shell: pwsh
+        timeout-minutes: 5
+        run: |
           pwsh -NoProfile -File tests/test-broad-model-selection.ps1
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Offline contracts - Smoke process contract
+        shell: pwsh
+        timeout-minutes: 5
+        run: |
           pwsh -NoProfile -File tests/test-live-smoke-contract.ps1
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Offline contracts - Execution policy
+        shell: pwsh
+        timeout-minutes: 5
+        run: |
           pwsh -NoProfile -File tests/test-execution-policy.ps1
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Offline contracts - Paired validation
+        shell: pwsh
+        timeout-minutes: 5
+        run: |
           pwsh -NoProfile -File tests/test-paired-validation.ps1
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Offline contracts - Process ownership
+        shell: pwsh
+        timeout-minutes: 5
+        run: |
           pwsh -NoProfile -File tests/test-validation-hardening.ps1
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Offline contracts - .NET build and run
+        shell: pwsh
+        timeout-minutes: 5
+        run: |
           pwsh -NoProfile -File tests/test-live-smoke-dotnet.ps1
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Offline contracts - SDK and adapter transports
+        shell: pwsh
+        timeout-minutes: 5
+        run: |
           node --test tests/test-sdk-bridge.mjs tests/test-adapter-transports.mjs
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Offline contracts - Release status and clean checkout
+        shell: pwsh
+        timeout-minutes: 5
+        run: |
           pwsh -NoProfile -File tests/test-release-status.ps1
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           git diff --exit-code

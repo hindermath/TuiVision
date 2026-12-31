@@ -1,53 +1,53 @@
-# User guide: intake-sequencing-governance
+# Intake Sequencing Governance – User guide
 
-<!-- current-package: 0.2.14 -->
+<!-- current-package: 0.4.1 -->
 
-Package identity: **v0.2.14**. [Preparation and publication boundary](release-0.2.14-validation.md). The release page, not this preparation snapshot, proves publication and the external archive hash. Earlier version records below remain historical.
+[Deutsch](user-guide.md) · [English overview](../README.EN.md) · [Technical reference](../README.md)
 
-[Release-Abschluss und Verbesserungsprofil / Publication closeout and improvement profile](release-0.2.10-validation.md).
+**v0.4.1** · [Release](https://github.com/hindermath/spec-kit-preset-intake-sequencing-governance/releases) · [Version notes v0.4.1](release-0.4.1-validation.md) · [Earlier record v0.2.10](release-0.2.10-validation.md)
 
-The linked base-package evidence remains historical; this package includes the source corrections as a new version.
-
-[Deutsch](user-guide.md) · [Preset reference](../README.md)
-
-Historical base package **v0.2.10**. Verify the actually published version on the [release page](https://github.com/hindermath/spec-kit-preset-intake-sequencing-governance/releases). This guide grants no merge, release or project authority.
-
-Contents: [Start](#start) · [Example](#example) · [Terms](#terms) · [Routing](#routing) · [Troubleshooting](#help) · [References](#references)
+[Start](#start) · [Example](#example) · [Terms](#terms) · [Roles](#routing) · [Troubleshooting](#help) · [Sources](#references)
 
 <a id="start"></a>
 
-## Start and audience
+## First steps
 
-Explain dependencies and order of existing work requests without starting their work.
+Order requests by the results they need from one another.
 
-For apprentices in all four IHK IT occupations: IT specialists (application development, systems integration, data/process analysis, digital networking), IT systems electronics technicians, digitalisation management specialists and IT systems management specialists. Also for developers without specialist governance knowledge. You do not need to edit hashes or invent model IDs to ask for the next step. Ask the maintainer to check technical bindings.
+For first-year apprentices and above in all four IHK IT occupations. No Spec Kit experience is needed. A preset adds templates or rules to your project.
 
-Use an already initialized Spec Kit target repository. Read the prerequisites and installation instructions in the preset reference first; replace example paths. A template is a starter, not completed evidence. Installation adds instructions and files; it does not start a feature or grant approval.
+For IT specialists (application development, systems integration, data and process analysis, digital networking), IT systems electronics technicians, IT systems management trainees and digitalisation management trainees.
 
-Input: Name existing intakes A and B and explain why B needs A.
+Open the root of your initialized Spec Kit project, the folder containing `.specify`. Check the path with `Get-Location` in PowerShell 7 or `pwd` in Bash.
 
-<a id="example"></a>
-
-## One complete example
-
-1. Describe the bounded task and existing files. Do not silently widen scope.
-2. Use the following example in the agent chat. It is a prompt, not a shell command:
-
-~~~text
-$speckit-intake-series-create Propose exactly one series with A before B. Explain the dependency and obtain approval before creation; then report status and next only.
-~~~
-
-3. Manifest, readable order and receipt explain targets, edges and status. Next reports candidates or blockers but starts no run.
-4. Check the result and recorded next action. Changes, repair, feature execution and delivery each need their applicable authority. A passing technical check is not human acceptance.
-
-Read-only installation check in the initialized target repository:
+Check the installation with these two terminal commands first. If the preset is missing, see [installation](../README.EN.md).
 
 ~~~text
 specify preset info intake-sequencing-governance
 specify preset resolve intake-series-policy-template
 ~~~
 
-Resolve reports the selected template source; it does not fill in or execute that template.
+Expect `info` to show `intake-sequencing-governance` at v0.4.1. `resolve` shows which source provides the template. Check that source before use. If it differs, check the project profile first.
+
+<a id="example"></a>
+
+## Worked example
+
+Request A checks item numbers. Request B imports only checked rows. Explain why A comes first. If the confirmed result of A is missing, wait before starting B.
+
+Name existing intakes A and B and explain why B needs A.
+
+Example for your AI assistant chat. Replace sample paths and use only approved data.
+
+~~~text
+$speckit-intake-series-create Propose exactly one series with A before B. Explain the dependency and obtain approval before creation; then report status and next only.
+~~~
+
+**Check the result**
+
+Manifest, readable order and receipt explain targets, edges and status. Next reports candidates or blockers but starts no run.
+
+Discuss open questions. Get the required approval before making changes or delivering work.
 
 <a id="terms"></a>
 
@@ -57,13 +57,15 @@ Resolve reports the selected template source; it does not fill in or execute tha
 - **Eligible:** Eligible under series rules, not execution approval.
 - **Idle:** Valid empty state without active targets, not a reason to invent placeholders.
 
-Where the existing contract uses these values: Applicable means relevant, not passed; N/A needs a reason; Open needs the recorded next action and responsible person. This explanation adds no fields to existing schemas. Keep genuine historical evidence; never edit a hash or approval just to make a check pass.
+A checksum (hash) helps you detect changes to a file. Keep the original evidence. Where used, `Applicable` means relevant, `N/A` needs a reason and `Open` means unresolved. Record who will follow up and what they should do.
 
 <a id="routing"></a>
 
-## Stable routing and explicit actions
+## Commands and roles
 
-| Command | Declared role |
+A role describes the type of task. The table shows the assignments in [model-routing.json](../model-routing.json).
+
+| Command | Role |
 |---|---|
 | `speckit.intake-series-create` | `frontier-reasoning` |
 | `speckit.intake-series-read` | `fast-mechanical` |
@@ -72,25 +74,23 @@ Where the existing contract uses these values: Applicable means relevant, not pa
 | `speckit.intake-series-status` | `fast-mechanical` |
 | `speckit.intake-series-next` | `fast-mechanical` |
 
-Roles describe tasks, not a model name or quality guarantee. Read the actual model-routing.json contract; generic examples such as coding-review do not override a stronger command requirement. The existing autonomous runner retains the strongest overlapping role, independently of installation priority. Merely installing a role contract does not switch a live chat or configure personal profiles.
+Installation leaves the model unchanged. Where roles overlap, the autonomous workflow uses the strongest required role. Priority orders templates. Even an access check can use quota and needs separate approval.
 
-A model-free script check and an agent assessment are different activities. Model calls, including model-access preflights, can consume quota even when they are read-only. No probe or provider switch is authorized by this documentation. No new dynamic-routing implementation is included.
-
-Documentation target combination: Authoring **0.3.10**, Review **0.2.7**, Sequencing **0.2.11**. This candidate combination is not a claimed field test. Verified tests are listed separately in the PR.
+Example with Authoring 0.3.17, Review 0.2.12 and Sequencing 0.4.1. The earlier example with 0.3.10, 0.2.7 and 0.2.11 is historical. A version list provides no field test evidence.
 
 <a id="help"></a>
 
-## Troubleshooting and safe next action
+## Troubleshooting
 
 Resolve RIG017 state/storage mismatches under authorized update authority. Do not confuse binding prerequisites with a preferred delivery order.
 
-If a command or template is missing, inspect preset info and the manifest below. Check the documented minimum tools and enabled installation. Resolve ambiguity with the maintainer; do not change policy, disable validators or claim an unperformed test. A safety blocker remains a blocker.
+If a command is missing, compare the installed version with the package details. Ask your mentor if unsure. Keep the checks enabled.
 
-This language/accessibility pass targets CEFR B2 and applicable WCAG 2.2 AA. Static tests do not certify that target. Screen-reader, Braille and representative-user tests not actually performed remain unverified.
+The goals are clear language at CEFR B2 and the applicable WCAG 2.2 AA criteria. Check keyboard navigation and screen reader output. List any tests you could not perform.
 
 <a id="references"></a>
 
-## Templates and deeper reference
+## Sources and templates
 
 - [`intake-series-policy-template`](../templates/intake-series-policy-template.json)
 - [`intake-series-manifest-template`](../templates/intake-series-manifest-template.json)
@@ -108,3 +108,24 @@ These names identify available starters; they are not an instruction to create e
 - [Manifest and prerequisites](../preset.yml)
 - [Stable command-role contract](../model-routing.json)
 - [Documentation scope, review and test limits](documentation-closeout.md)
+
+## Verified predecessor outputs
+
+Before every transition and after interruptions revalidate approved order, binding predecessors and outputs. Set requireHandoffs to true in the manifest for verified handoffs. Bind a distinct output per completed target using repository-relative handoffPath and handoffSha256 over raw bytes. Stop on ISG010. Showing the next eligible target never authorizes starting it.
+
+Task · repository · feature · attempt · input revision · tools used · output · digest. Legacy manifests default to false. Supplied pairs are always validated. Seek renewed approval after changes and preserve earlier attempts separately. Archived validation checks handoff structure only.
+
+DE: Für bestehende Serien erst alle abgeschlossenen Ergebnisse prüfen und binden, dann den Pflichtmodus und die geänderte Fassung freigeben. Ein Hashvergleich belegt die Dateigleichheit. Die fachliche Freigabe und die Bindung der Manifestfassung sind getrennt zu prüfen.
+
+EN: For existing series verify and bind every completed output before approving the new revision with required handoffs. Hashes establish file equality. Verify domain approval and the approved manifest revision separately.
+
+```json
+{
+  "handoffPath": "outputs/import.csv",
+  "handoffSha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+}
+```
+
+DE: Beispiel für die drei Bytes `abc` ohne Zeilenende. Die beiden Felder stehen am abgeschlossenen Ziel, `requireHandoffs` am Manifest.
+
+EN: Example for the three bytes `abc` without a newline. Both fields belong to the completed target, `requireHandoffs` to the manifest.

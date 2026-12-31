@@ -1,5 +1,9 @@
 # Handbuch Parallel Autonomous Run Governance / Parallel Autonomous Run Governance Manual
 
+DE: Ab 0.4.0 je Worker oder Serienschritt `documentationWrites` angeben und [Dokumentationsnachweise prüfen](documentation-impact.md).
+
+EN: From 0.4.0 declare `documentationWrites` per worker or series step and [verify documentation evidence](documentation-impact.md).
+
 [Zurueck zur Preset-README / Back to the preset README](../README.md)
 
 ## Deutsch

@@ -369,6 +369,43 @@ function Invoke-SDANegativeCase {
     Assert-SDATest (-not [string]::IsNullOrWhiteSpace($pair.PowerShell.StdErr)) "PowerShell cause missing: $ExpectedText"
 }
 
+function Test-SDAInventory {
+    # Erweiterungen bleiben in Projektverantwortung. Keine Reparatur im Validator.
+    # Project-owned additions must survive successful and failing checks.
+    New-SDATestFixture
+    $root = Join-Path $temporaryRoot 'docs/secure-development'
+    $manifestPath = Join-Path $root 'baseline-manifest.json'
+    $manifest = Read-SDATestJson $manifestPath
+    $manifest.relatedDocuments += [pscustomobject]@{ path='local-policy.md'; version='1.1.0' }
+    Write-SDATestText (Join-Path $root 'local-policy.md') "**Version / Version:** 1.1.0"
+    Write-SDATestText (Join-Path $root 'free-notes.md') 'Local notes outside the binding'
+    Write-SDATestJson $manifestPath $manifest
+    Update-SDATestBindings
+    $valid = Invoke-SDAReviewPair baseline
+    foreach ($result in @($valid.Bash, $valid.PowerShell)) {
+        Assert-SDATest ($result.ExitCode -eq 0) "Project extension failed: $($result.StdErr)"
+    }
+
+    $baselinePath = Join-Path $temporaryRoot (Join-Path $contextRelative 'baseline.json')
+    $baseline = Read-SDATestJson $baselinePath
+    $bindings = $baseline.baselineBinding.documentBindings
+    ($bindings | Where-Object path -eq 'related.md').version = '0.2.0'
+    $baseline.baselineBinding.documentBindings = @($bindings | Where-Object path -ne 'learning.md')
+    Write-SDATestJson $baselinePath $baseline
+    Remove-Item -LiteralPath (Join-Path $root 'checklisten/CL_12.md')
+    Remove-Item -LiteralPath (Join-Path $root 'binary.bin')
+    Add-Content -LiteralPath (Join-Path $root 'local-policy.md') -Value 'Changed after binding'
+    $pair = Invoke-SDAReviewPair baseline
+    foreach ($result in @($pair.Bash, $pair.PowerShell)) {
+        Assert-SDATest ($result.ExitCode -eq 2) 'Incomplete baseline did not block.'
+        foreach ($name in 'CL_12.md','related.md','learning.md','local-policy.md','binary.bin') {
+            Assert-SDATest ($result.StdErr.Contains($name)) "Missing diagnostic for $name in $($result.StdErr)"
+        }
+        Assert-SDATest (-not $result.StdErr.Contains('free-notes.md')) 'Unmanaged local note was reported.'
+    }
+    'PASS: read-only baseline inventory, local extensions and simultaneous independent findings'
+}
+
 function Test-SDAActiveMetadata {
     $targets = @(
         @('checklisten/CL_03.md', '**Version / Version:** 1.0.0', '**Version / Version:**'),
@@ -884,6 +921,7 @@ try {
         }
     }
 
+    Test-SDAInventory
     Test-SDAActiveMetadata
     Test-SDAContextAndRiskTypes
     Test-SDAAcceptedRiskIds

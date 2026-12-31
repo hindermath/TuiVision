@@ -7,6 +7,8 @@ import argparse
 from datetime import datetime, timezone
 import hashlib
 import json
+import os
+import stat
 import re
 import sys
 import uuid
@@ -105,6 +107,74 @@ def valid_uuid(value: str) -> bool:
         return False
 
 
+def open_output(repo: Path, name: str) -> int:
+    """Open one file below the selected repository without following redirects."""
+    parts = PurePosixPath(name).parts
+    if not parts or any(part in (".", "..") or ":" in part or os.path.basename(part) != part
+                        for part in parts):
+        raise ValidationError("ISG010", "invalid handoff component")
+    root = os.path.realpath(repo)
+    # A filesystem root cannot delimit one project. Fail if its parent was redirected.
+    parent_dir = os.path.realpath(repo.parent)
+    if root == parent_dir or not root.startswith(parent_dir.rstrip(os.sep) + os.sep) or root != str(repo):
+        raise ValidationError("ISG010", "expected a stable, project-specific root")
+    if os.name == "posix":
+        flags = os.O_DIRECTORY | os.O_NOFOLLOW | os.O_RDONLY
+        parent = os.open(root, flags)
+        try:
+            for part in parts[:-1]:
+                child = os.open(os.path.basename(part), flags, dir_fd=parent)
+                os.close(parent)
+                parent = child
+            return os.open(os.path.basename(parts[-1]), os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK,
+                           dir_fd=parent)
+        finally:
+            os.close(parent)
+    candidate = os.path.join(root, *parts)
+    resolved = os.path.realpath(candidate)
+    if not resolved.startswith(root + os.sep) or os.path.normcase(resolved) != os.path.normcase(candidate):
+        raise ValidationError("ISG010", "handoffs require canonical repository paths")
+    return os.open(resolved, os.O_RDONLY | os.O_BINARY)
+
+
+def validate_handoffs(targets: list[dict], required: bool, path: Path, repo: Path,
+                      archived: bool) -> None:
+    """Bind each completed step to distinct raw output bytes, independently of intake text."""
+    if not required and not any("handoffPath" in t or "handoffSha256" in t for t in targets):
+        return
+    reserved = {os.path.normcase(os.path.normpath(text(t, "path", "ISG010"))) for t in targets}
+    manifest = Path(os.path.abspath(path))
+    if manifest.is_relative_to(repo):
+        reserved.add(os.path.normcase(str(manifest.relative_to(repo))))
+    seen = set()
+    for target in targets:
+        supplied = "handoffPath" in target or "handoffSha256" in target
+        if not supplied and not (required and target["status"].strip() == "Completed"):
+            continue
+        if target["status"].strip() != "Completed":
+            fail("ISG010", "only completed targets can provide a handoff")
+        name = text(target, "handoffPath", "ISG010")
+        expected = text(target, "handoffSha256", "ISG010")
+        if (not relative_path(name) or name != str(PurePosixPath(name)) or "\x00" in name
+                or os.path.normcase(os.path.normpath(name)) in reserved or name != target["handoffPath"]
+                or not re.fullmatch(r"[a-f0-9]{64}", expected) or expected != target["handoffSha256"]):
+            fail("ISG010", "invalid or reused handoff path or SHA-256")
+        reserved.add(os.path.normcase(os.path.normpath(name)))
+        if archived:
+            continue
+        actual = hashlib.sha256()
+        with os.fdopen(open_output(repo, name), "rb") as stream:
+            info = os.fstat(stream.fileno())
+            identity = (info.st_dev, info.st_ino)
+            if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or identity in seen:
+                fail("ISG010", "handoff requires a distinct regular file")
+            seen.add(identity)
+            for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+                actual.update(chunk)
+        if actual.hexdigest() != expected:
+            fail("ISG010", f"handoff hash drift: {name}")
+
+
 def validate_manifest(path: Path, repo: Path, *, archived: bool = False) -> tuple[dict, dict]:
     data = load_json(path)
     if data.get("schemaVersion") != "1.0" or data.get("documentType") != "IntakeSeriesManifest":
@@ -118,6 +188,9 @@ def validate_manifest(path: Path, repo: Path, *, archived: bool = False) -> tupl
     if status not in SERIES_STATES:
         fail("ISG009", f"unknown series status: {status}")
 
+    required_handoffs = data.get("requireHandoffs", False)
+    if not isinstance(required_handoffs, bool):
+        fail("ISG010", "requireHandoffs must be boolean")
     targets = data.get("orderedTargets")
     if not isinstance(targets, list):
         fail("ISG003", "orderedTargets must be an array")
@@ -138,6 +211,22 @@ def validate_manifest(path: Path, repo: Path, *, archived: bool = False) -> tupl
         }
     if not targets:
         fail("ISG003", "orderedTargets must be a non-empty array")
+    # When declared, all members bind one shared, normalized requirements source.
+    if "sharedRequirements" in data:
+        shared = data["sharedRequirements"]
+        if not isinstance(shared, dict):
+            fail("ISG010", "invalid shared requirements")
+        source = text(shared, "path", "ISG010")
+        key = text(shared, "normalizedSha256", "ISG010")
+        if not relative_path(source) or not re.fullmatch(r"[a-f0-9]{64}", key):
+            fail("ISG010", "invalid shared requirements binding")
+        if not archived and digest(repository_file(repo / source, repo, "ISG010")) != key:
+            fail("ISG010", "shared requirements drift")
+        for member in targets:
+            if not isinstance(member, dict) or member.get("sharedRequirementsSha256") != key:
+                fail("ISG010", "missing or inconsistent shared requirements")
+    elif any("sharedRequirementsSha256" in target for target in targets if isinstance(target, dict)):
+        fail("ISG010", "orphan shared requirements binding")
     paths: list[str] = []
     target_states: dict[str, str] = {}
     for index, target in enumerate(targets):
@@ -161,6 +250,11 @@ def validate_manifest(path: Path, repo: Path, *, archived: bool = False) -> tupl
             fail("ISG009", f"unknown target status: {target_status}")
         paths.append(target_path)
         target_states[target_path] = target_status
+
+    try:
+        validate_handoffs(targets, required_handoffs, path, repo, archived)
+    except OSError as exc:
+        fail("ISG010", f"cannot read handoff evidence: {exc}")
 
     if status == "Completed" and any(state != "Completed" for state in target_states.values()):
         fail("ISG009", "Completed series requires every target to be Completed")
@@ -200,6 +294,9 @@ def validate_manifest(path: Path, repo: Path, *, archived: bool = False) -> tupl
         adjacency[source].append(destination)
         all_indegree[destination] += 1
         if binding:
+            if (required_handoffs and target_states[destination] in {"Active", "Completed"}
+                    and target_states[source] != "Completed"):
+                fail("ISG010", f"missing predecessor: {source} -> {destination}")
             binding_indegree[destination] += 1
 
     actual_roots = {target_path for target_path, degree in all_indegree.items() if degree == 0}

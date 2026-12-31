@@ -26,6 +26,8 @@ jobs:
         run: |
           pwsh -NoProfile -File ./tests/test-intake-governance-config.ps1
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Verify predecessor handoffs
+        run: python tests/test_handoffs.py
       - name: Domain regression
         shell: pwsh
         run: |

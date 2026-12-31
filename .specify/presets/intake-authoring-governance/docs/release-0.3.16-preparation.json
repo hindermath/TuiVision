@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "presetId": "intake-authoring-governance",
+  "packageVersion": "0.3.16",
+  "historicalPublicationVersion": "0.3.9",
+  "candidate_status": "Prepared",
+  "release_status": "NotEstablishedAtPreparation",
+  "sourceCommit": "9e69bb4a5de871a9acff8491bba4f8cb7c0772df",
+  "previousReleaseVersion": "0.3.15",
+  "externalPublicationEvidence": "https://github.com/hindermath/spec-kit-preset-intake-authoring-governance/releases/tag/v0.3.16",
+  "runtimeChanged": true,
+  "generatorSchemaChanged": false,
+  "changeKind": "PriorReceiptCompatibility",
+  "authorizationReference": "Maintainer request for field review changes and publication of the reviewed preset versions.",
+  "preparedAt": "2026-12-29T15:06:10.077628+00:00",
+  "runtimeChangeApproved": true,
+  "metadataCorrectionApproved": true
+}

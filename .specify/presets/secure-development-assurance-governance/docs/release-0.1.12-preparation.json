@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "presetId": "secure-development-assurance-governance",
+  "packageVersion": "0.1.12",
+  "historicalPublicationVersion": "0.1.7",
+  "candidate_status": "Prepared",
+  "release_status": "NotEstablishedAtPreparation",
+  "sourceCommit": "9c0133dc268c32de8a20d1c9f925992423e1d158",
+  "previousReleaseVersion": "0.1.11",
+  "externalPublicationEvidence": "https://github.com/hindermath/spec-kit-preset-secure-development-assurance-governance/releases/tag/v0.1.12",
+  "runtimeChanged": true,
+  "generatorSchemaChanged": false,
+  "changeKind": "BaselineInventoryDiagnostics",
+  "authorizationReference": "Requested generic workflow improvements and package metadata for review in PR #21. No merge, publication, installation or rollout approval.",
+  "preparedAt": "2026-12-27T00:10:00.644118+00:00",
+  "commandsChanged": true,
+  "authorizationScope": "SourcePullRequestOnly",
+  "metadataCorrectionApproved": true,
+  "runtimeChangeApproved": true
+}

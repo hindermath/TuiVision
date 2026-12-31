@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "presetId": "agent-parity-governance",
+  "packageVersion": "0.4.7",
+  "historicalPublicationVersion": "0.4.4",
+  "candidate_status": "Prepared",
+  "release_status": "NotEstablishedAtPreparation",
+  "sourceCommit": "bc9536591250b4eb83be25d221635fba3e4ebd05",
+  "previousReleaseVersion": "0.4.6",
+  "externalPublicationEvidence": "https://github.com/hindermath/spec-kit-preset-agent-parity-governance/releases/tag/v0.4.7",
+  "runtimeChanged": false,
+  "generatorSchemaChanged": false,
+  "changeKind": "WorkflowGuidance",
+  "authorizationReference": "Approved generic preset implementation and PR preparation, 2026-12-27. No release authority.",
+  "preparedAt": "2026-12-27T00:57:42.560127+01:00"
+}

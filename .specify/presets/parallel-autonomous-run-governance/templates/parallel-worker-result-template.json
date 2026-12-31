@@ -1,5 +1,6 @@
 {
-  "schemaVersion": "1.1",
+  "schemaVersion": "1.2",
+  "documentationImpactSha256": "replace-with-raw-sha256-of-documentation-impact.json",
   "campaignId": "00000000-0000-0000-0000-000000000000",
   "workerId": "worker-01",
   "runId": "00000000-0000-0000-0000-000000000001",

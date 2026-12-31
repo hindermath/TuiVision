@@ -83,11 +83,13 @@ function Invoke-MRSdkDiscovery {
     param([string] $Family)
     Assert-MRCondition ([IO.Path]::IsPathFullyQualified($SdkModulePath) -and
         (Test-Path -LiteralPath $SdkModulePath -PathType Leaf)) 'SDK-Einstieg fehlt / SDK entry missing: -SdkModulePath (absolute local file).'
-    $node = Get-Command node -CommandType Application -ErrorAction SilentlyContinue
+    # Match the executable order used by Get-MRNewCliHelp, even with multiple installations.
+    $node = Get-Command node -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+    $cli = Get-Command $script:Harnesses[$Family].executable -CommandType Application -ErrorAction Stop | Select-Object -First 1
     Assert-MRCondition ($null -ne $node) 'Node.js fehlt / Node.js missing.'
     $start = [Diagnostics.ProcessStartInfo]::new($node.Source)
     foreach ($argument in @((Join-Path $PSScriptRoot 'discover-sdk.mjs'), $Family,
-        $SdkModulePath, (Get-Command $script:Harnesses[$Family].executable -CommandType Application).Source)) {
+        $SdkModulePath, $cli.Source)) {
         $start.ArgumentList.Add($argument)
     }
     $start.UseShellExecute = $false

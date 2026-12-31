@@ -34,6 +34,9 @@ function Test-ReleasePreparation {
             ($PackageVersion -ceq '0.2.6' -and $Value.changeKind -ceq 'CiExitCodePropagation' -and -not [string]::IsNullOrWhiteSpace($Value.authorizationReference)) -or
             ($PackageVersion -ceq '0.2.7' -and $Value.changeKind -ceq 'SecurityHardening' -and -not [string]::IsNullOrWhiteSpace($Value.authorizationReference)) -or
             ($PackageVersion -ceq '0.2.8' -and $Value.changeKind -ceq 'DocumentationCorrection' -and -not [string]::IsNullOrWhiteSpace($Value.authorizationReference)) -or
+            ($PackageVersion -ceq '0.3.2' -and $Value.changeKind -ceq 'DocumentationPatch' -and $Value.previousReleaseVersion -ceq '0.3.1' -and -not [string]::IsNullOrWhiteSpace($Value.authorizationReference)) -or
+            ($PackageVersion -ceq '0.3.1' -and $Value.changeKind -ceq 'WorkflowGuidance' -and $Value.previousReleaseVersion -ceq '0.3.0' -and -not [string]::IsNullOrWhiteSpace($Value.authorizationReference)) -or
+            ($PackageVersion -ceq '0.3.0' -and $Value.changeKind -ceq 'AccessEvidence' -and -not [string]::IsNullOrWhiteSpace($Value.authorizationReference)) -or
             ($PackageVersion -ceq '0.2.9' -and $Value.changeKind -ceq 'SecurityPolicyDocumentation' -and -not [string]::IsNullOrWhiteSpace($Value.authorizationReference))
         $null = [DateTimeOffset]::Parse([string]$Value.preparedAt, [Globalization.CultureInfo]::InvariantCulture)
         return $testCompatibilityValid -and $Value.schemaVersion -eq 1 -and $Value.presetId -ceq $Id -and
@@ -58,6 +61,8 @@ function Test-ReleasePreparation {
                 ($Id -ceq 'model-routing-governance' -and $PackageVersion -ceq '0.2.4' -and
                 $Value.changeKind -ceq 'DiscoveryCompatibility' -and
                 -not [string]::IsNullOrWhiteSpace($Value.authorizationReference)) -or
+                ($Id -ceq 'model-routing-governance' -and $PackageVersion -ceq '0.3.0' -and
+                $Value.changeKind -ceq 'AccessEvidence' -and $Value.runtimeChangeApproved -eq $true) -or
                 ($Value.metadataCorrectionApproved -is [bool] -and
                 $Value.metadataCorrectionApproved -and -not [string]::IsNullOrWhiteSpace($Value.authorizationReference))) -and
             $Value.generatorSchemaChanged -is [bool] -and -not $Value.generatorSchemaChanged
@@ -125,7 +130,7 @@ $packageVersion = [regex]::Match($manifest, '(?m)^  version: "([^"]+)"').Groups[
 $fixture = Get-Content (Join-Path $PSScriptRoot 'fixtures/documentation-package.json') -Raw | ConvertFrom-Json
 $version = $fixture.publicationEvidenceVersion
 $expectedMetadataCorrection = $id -cin @('intake-authoring-governance', 'intake-sequencing-governance') -or
-    ($id -ceq 'model-routing-governance' -and $packageVersion -in @('0.2.0','0.2.2','0.2.3','0.2.4'))
+    ($id -ceq 'model-routing-governance' -and $packageVersion -in @('0.2.0','0.2.2','0.2.3','0.2.4','0.3.0'))
 if ($packageVersion -ceq '0.2.7') { $expectedMetadataCorrection = $true }
 if ($packageVersion -ceq '0.2.9') { $expectedMetadataCorrection = $false }
 Assert-ReleaseStatus ($fixture.version -ceq $packageVersion -and [version]$version -lt [version]$packageVersion) 'explicit earlier publication record, not current-package publication'

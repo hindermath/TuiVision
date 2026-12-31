@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "presetId": "secure-development-assurance-governance",
+  "packageVersion": "0.1.13",
+  "historicalPublicationVersion": "0.1.7",
+  "candidate_status": "Prepared",
+  "release_status": "NotEstablishedAtPreparation",
+  "sourceCommit": "08961942bff0bd3a568261e6ead665b64585d1d1",
+  "previousReleaseVersion": "0.1.12",
+  "externalPublicationEvidence": "https://github.com/hindermath/spec-kit-preset-secure-development-assurance-governance/releases/tag/v0.1.13",
+  "runtimeChanged": false,
+  "generatorSchemaChanged": false,
+  "changeKind": "DocumentationPatch",
+  "authorizationReference": "Maintainer request for coordinated patch PRs and MergeAndSync. Publication is separate.",
+  "preparedAt": "2026-12-30T18:13:01.925265+00:00",
+  "commandsChanged": false,
+  "authorizationScope": "MergeAndSync"
+}

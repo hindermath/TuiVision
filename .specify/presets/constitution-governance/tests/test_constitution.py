@@ -516,7 +516,7 @@ class ConstitutionTests(unittest.TestCase):
             module.write_sbom(b"safe\n")
             with self.assertRaises(FileExistsError):
                 module.write_sbom(b"replacement\n")
-        output = self.repo / "dist/constitution-governance-v0.1.6.spdx.json"
+        output = self.repo / "dist/constitution-governance-v0.2.2.spdx.json"
         self.assertEqual(output.read_bytes(), b"safe\n")
         self.assertEqual(output.stat().st_mode & 0o777, 0o600)
 
@@ -553,6 +553,104 @@ class ConstitutionTests(unittest.TestCase):
         self.context.write_text(json.dumps(data))
         _, j = self.run_engine("create", "--candidate", str(self.candidate))
         self.assertEqual(j["result"], "Pass", j)
+
+    def local_fixture(self, level=2):
+        parent, commit = self.make_parent(level)
+        for repo in [self.repo] + ([parent.parent] if level == 2 else []):
+            subprocess.run(["git", "-C", str(repo), "remote", "remove", "origin"], check=True)
+        self.registry = self.level0_root / "scripts/config/agentic-workspace-fleet.json"
+        data = json.loads(self.context.read_text())
+        data.update(level=level, repositoryMode="LocalRegistered", repositoryId="child",
+                    parent={"path": str(parent), "sha256": hashlib.sha256(parent.read_bytes()).hexdigest(),
+                            "commit": commit}, projectFacts={key: "Evidence" for key in (
+                        "runtime", "build", "test", "documentationAndA11y", "security", "agentSurfaces")})
+        self.context.write_text(json.dumps(data))
+        rows = json.loads(self.registry.read_text())["targets"]
+        for row in rows:
+            del row["remote"]
+            row["registrationMode"] = "LocalRegistered"
+        self.record_local(rows)
+        return rows
+
+    def record_local(self, rows):
+        self.registry.write_text(json.dumps({"targets": rows}))
+        git = ["git", "-C", str(self.level0_root)]
+        subprocess.run(git + ["-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+                              "commit", "-qam", "register"], check=True)
+        data = json.loads(self.context.read_text())
+        data["registryCommit"] = subprocess.check_output(git + ["rev-parse", "HEAD"], text=True).strip()
+        if data["level"] == 1:
+            data["parent"]["commit"] = data["registryCommit"]
+        self.context.write_text(json.dumps(data))
+
+    def test_local_prepared_level_one(self):
+        self.local_fixture(1)
+        args = ["--candidate", str(self.candidate)]
+        self.assertEqual(self.run_engine("create", *args)[1]["result"], "NeedsClarification")
+        result = self.run_engine("create", "--local-registered", *args)[1]
+        self.assertEqual(result["result"], "Pass", result)
+        self.assertIsNone(result["registration"]["validatedOrigin"])
+
+    def test_local_manual_create_review_both_shells(self):
+        self.local_fixture()
+        args = ["--candidate", str(self.candidate), "--local-registered"]
+        preview = self.run_engine("create", *args)[1]
+        self.assertEqual(preview["result"], "Pass", preview)
+        applied = self.run_engine("create", *args, "--apply", "--approved-sha256", preview["candidateSha256"],
+                                  "--approved-preview-sha256", preview["approvalSha256"])[1]
+        self.assertEqual(applied["result"], "Pass", applied)
+        for command, suffix in [(["bash"], "sh"), (["pwsh", "-NoProfile", "-File"], "ps1")]:
+            if not shutil.which(command[0]) or (os.name == "nt" and suffix == "sh"):
+                continue
+            result = subprocess.run([*command, str(ENGINE.with_name("constitution-governance." + suffix)),
+                "status", "--repo", str(self.repo), "--context", str(self.context), "--level0-root",
+                str(self.level0_root), "--workspace-root", str(self.workspace_root), "--local-registered"],
+                text=True, capture_output=True)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_local_ambiguous_missing_or_mixed_registration(self):
+        parent, child = self.local_fixture()
+        for rows in ([parent], [parent, child, dict(child, id="other")],
+                     [parent, child, dict(child, path="elsewhere")], [parent, dict(child, id="other")],
+                     [parent, dict(child, remote="https://example.invalid/origin")],
+                     [dict(parent, path="somewhere"), child], [dict(parent, registrationMode=""), child]):
+            with self.subTest(rows=rows):
+                self.record_local(rows)
+                result = self.run_engine("create", "--local-registered", "--candidate", str(self.candidate))[1]
+                self.assertEqual(result["result"], "NeedsClarification", result)
+
+    def test_local_registry_pin_and_parent_changes_before_apply(self):
+        rows = self.local_fixture()
+        args = ["--candidate", str(self.candidate), "--local-registered"]
+        preview = self.run_engine("create", *args)[1]
+        self.assertEqual(preview["result"], "Pass", preview)
+        apply = [*args, "--apply", "--approved-sha256", preview["candidateSha256"],
+                 "--approved-preview-sha256", preview["approvalSha256"]]
+        parent = self.repo.parent / "constitution.md"
+        original = parent.read_bytes()
+        parent.write_bytes(original + b"\n")
+        self.assertNotEqual(self.run_engine("create", *apply)[1]["result"], "Pass")
+        parent.write_bytes(original)
+        prior = self.context.read_bytes()
+        rows[-1]["revision"] = "new"
+        self.record_local(rows)
+        updated = self.context.read_bytes()
+        self.context.write_bytes(prior)
+        self.assertEqual(self.run_engine("create", *args)[1]["result"], "NeedsClarification")
+        self.context.write_bytes(updated)
+        self.assertNotEqual(self.run_engine("create", *apply)[1]["result"], "Pass")
+        self.assertFalse((self.repo / "constitution.md").exists())
+
+    def test_local_rejects_fork_or_any_remote(self):
+        self.local_fixture()
+        args = ["--local-registered", "--candidate", str(self.candidate)]
+        data = json.loads(self.context.read_text())
+        self.context.write_text(json.dumps(dict(data, externalKind="Fork")))
+        self.assertEqual(self.run_engine("create", *args)[1]["result"], "NeedsClarification")
+        self.context.write_text(json.dumps(data))
+        subprocess.run(["git", "-C", str(self.repo), "remote", "add", "other",
+                        "https://example.invalid/local.git"], check=True)
+        self.assertEqual(self.run_engine("create", *args)[1]["result"], "NeedsClarification")
 
     def test_external_fork_requires_registered_origin_and_upstream(self):
         parent, commit = self.make_parent(level=2)
@@ -880,13 +978,13 @@ class ConstitutionTests(unittest.TestCase):
         self.assertIn("  publish:", workflow)
         self.assertIn("needs: build", workflow)
         self.assertIn("git archive --format=zip", workflow)
-        self.assertIn('cmp "$RUNNER_TEMP/constitution-governance-v0.1.6.zip"', workflow)
+        self.assertIn('cmp "$RUNNER_TEMP/constitution-governance-v0.2.2.zip"', workflow)
         publish = workflow.split("  publish:\n", 1)[1]
         self.assertNotIn("python scripts/build_release_evidence.py", publish)
         self.assertIn("python -I -", publish)
         self.assertIn('cd "$RUNNER_TEMP"', publish)
         self.assertNotIn("dist/*", publish)
-        self.assertIn("tags: ['v0.1.6']", workflow)
+        self.assertIn("tags: ['v0.2.2']", workflow)
         self.assertIn("assert sbom ==", publish)
         self.assertIn('read_bytes() == checksums', publish)
         self.assertIn('test "$actual_files" = "$expected_files"', publish)

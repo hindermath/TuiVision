@@ -1,93 +1,93 @@
-# User guide: intake-review-governance
+# Intake Review Governance – User guide
 
-<!-- current-package: 0.2.9 -->
+<!-- current-package: 0.2.12 -->
 
-Package identity: **v0.2.9**. [Preparation and publication boundary](release-0.2.9-validation.md). The release page, not this preparation snapshot, proves publication and the external archive hash. Earlier version records below remain historical.
+[Deutsch](user-guide.md) · [English overview](../README.EN.md) · [Technical reference](../README.md)
 
-[Release-Abschluss und Verbesserungsprofil / Publication closeout and improvement profile](release-0.2.6-validation.md).
+**v0.2.12** · [Release](https://github.com/hindermath/spec-kit-preset-intake-review-governance/releases) · [Version notes v0.2.12](release-0.2.12-validation.md) · [Earlier record v0.2.6](release-0.2.6-validation.md)
 
-The linked base-package evidence remains historical; this package includes the source corrections as a new version.
-
-[Deutsch](user-guide.md) · [Preset reference](../README.md)
-
-Historical base package **v0.2.6**. Verify the actually published version on the [release page](https://github.com/hindermath/spec-kit-preset-intake-review-governance/releases). This guide grants no merge, release or project authority.
-
-Contents: [Start](#start) · [Example](#example) · [Terms](#terms) · [Routing](#routing) · [Troubleshooting](#help) · [References](#references)
+[Start](#start) · [Example](#example) · [Terms](#terms) · [Roles](#routing) · [Troubleshooting](#help) · [Sources](#references)
 
 <a id="start"></a>
 
-## Start and audience
+## First steps
 
-Assess an existing work request without silently repairing it.
+Find gaps and conflicts in a request before implementation.
 
-For apprentices in all four IHK IT occupations: IT specialists (application development, systems integration, data/process analysis, digital networking), IT systems electronics technicians, digitalisation management specialists and IT systems management specialists. Also for developers without specialist governance knowledge. You do not need to edit hashes or invent model IDs to ask for the next step. Ask the maintainer to check technical bindings.
+For first-year apprentices and above in all four IHK IT occupations. No Spec Kit experience is needed. A preset adds templates or rules to your project.
 
-Use an already initialized Spec Kit target repository. Read the prerequisites and installation instructions in the preset reference first; replace example paths. A template is a starter, not completed evidence. Installation adds instructions and files; it does not start a feature or grant approval.
+For IT specialists (application development, systems integration, data and process analysis, digital networking), IT systems electronics technicians, IT systems management trainees and digitalisation management trainees.
 
-Input: Name the single, series or campaign target, policy and result locations outside the intake.
+Open the root of your initialized Spec Kit project, the folder containing `.specify`. Check the path with `Get-Location` in PowerShell 7 or `pwd` in Bash.
 
-<a id="example"></a>
-
-## One complete example
-
-1. Describe the bounded task and existing files. Do not silently widen scope.
-2. Use the following example in the agent chat. It is a prompt, not a shell command:
-
-~~~text
-$speckit-intake-review Review intakes/order-import-validation.md in Single mode. Preserve the intake, place result/report outside it and identify open findings.
-~~~
-
-3. Result and report explain findings and freshness. Repair needs separate change authority and full re-review; Ready starts nothing.
-4. Check the result and recorded next action. Changes, repair, feature execution and delivery each need their applicable authority. A passing technical check is not human acceptance.
-
-Read-only installation check in the initialized target repository:
+Check the installation with these two terminal commands first. If the preset is missing, see [installation](../README.EN.md).
 
 ~~~text
 specify preset info intake-review-governance
 specify preset resolve intake-review-policy-template
 ~~~
 
-Resolve reports the selected template source; it does not fill in or execute that template.
+Expect `info` to show `intake-review-governance` at v0.2.12. `resolve` shows which source provides the template. Check that source before use. If it differs, check the project profile first.
+
+<a id="example"></a>
+
+## Worked example
+
+The instructions say to stop the import on error. The example skips the row. Point to both passages and ask which rule to follow. Leave the request unchanged until this is clear.
+
+Name the single, series or campaign target, policy and result locations outside the intake.
+
+Example for your AI assistant chat. Replace sample paths and use only approved data.
+
+~~~text
+$speckit-intake-review Review intakes/order-import-validation.md in Single mode. Preserve the intake, place result/report outside it and identify open findings.
+~~~
+
+**Check the result**
+
+Result and report explain findings and freshness. Repair needs separate change authority and full re-review; Ready starts nothing.
+
+Discuss open questions. Get the required approval before making changes or delivering work.
 
 <a id="terms"></a>
 
 ## Terms and evidence
 
 - **Read-only Review:** The target intake stays unchanged; review results may be written at agreed separate locations.
-- **Frische:** The result still matches its bound sources.
+- **Freshness:** The result still matches its bound sources.
 - **Ready:** Review outcome, not automatic execution or delivery authority.
 
-Where the existing contract uses these values: Applicable means relevant, not passed; N/A needs a reason; Open needs the recorded next action and responsible person. This explanation adds no fields to existing schemas. Keep genuine historical evidence; never edit a hash or approval just to make a check pass.
+A checksum (hash) helps you detect changes to a file. Keep the original evidence. Where used, `Applicable` means relevant, `N/A` needs a reason and `Open` means unresolved. Record who will follow up and what they should do.
 
 <a id="routing"></a>
 
-## Stable routing and explicit actions
+## Commands and roles
 
-| Command | Declared role |
+A role describes the type of task. The table shows the assignments in [model-routing.json](../model-routing.json).
+
+| Command | Role |
 |---|---|
 | `speckit.intake-review` | `frontier-reasoning` |
 | `speckit.intake-repair` | `frontier-reasoning` |
 | `speckit.intake-review-status` | `fast-mechanical` |
 
-Roles describe tasks, not a model name or quality guarantee. Read the actual model-routing.json contract; generic examples such as coding-review do not override a stronger command requirement. The existing autonomous runner retains the strongest overlapping role, independently of installation priority. Merely installing a role contract does not switch a live chat or configure personal profiles.
+Installation leaves the model unchanged. Where roles overlap, the autonomous workflow uses the strongest required role. Priority orders templates. Even an access check can use quota and needs separate approval.
 
-A model-free script check and an agent assessment are different activities. Model calls, including model-access preflights, can consume quota even when they are read-only. No probe or provider switch is authorized by this documentation. No new dynamic-routing implementation is included.
-
-Documentation target combination: Authoring **0.3.10**, Review **0.2.7**, Sequencing **0.2.11**. This candidate combination is not a claimed field test. Verified tests are listed separately in the PR.
+Example with Authoring 0.3.17, Review 0.2.12 and Sequencing 0.4.1. The earlier example with 0.3.10, 0.2.7 and 0.2.11 is historical. A version list provides no field test evidence.
 
 <a id="help"></a>
 
-## Troubleshooting and safe next action
+## Troubleshooting
 
 Resolve drift when a result is stale. Accepted residual risks need a human decision. Do not replace a missing report with an empty starter.
 
-If a command or template is missing, inspect preset info and the manifest below. Check the documented minimum tools and enabled installation. Resolve ambiguity with the maintainer; do not change policy, disable validators or claim an unperformed test. A safety blocker remains a blocker.
+If a command is missing, compare the installed version with the package details. Ask your mentor if unsure. Keep the checks enabled.
 
-This language/accessibility pass targets CEFR B2 and applicable WCAG 2.2 AA. Static tests do not certify that target. Screen-reader, Braille and representative-user tests not actually performed remain unverified.
+The goals are clear language at CEFR B2 and the applicable WCAG 2.2 AA criteria. Check keyboard navigation and screen reader output. List any tests you could not perform.
 
 <a id="references"></a>
 
-## Templates and deeper reference
+## Sources and templates
 
 - [`intake-review-policy-template`](../templates/intake-review-policy-template.json)
 - [`intake-review-request-template`](../templates/intake-review-request-template.json)
@@ -102,3 +102,9 @@ These names identify available starters; they are not an instruction to create e
 - [Manifest and prerequisites](../preset.yml)
 - [Stable command-role contract](../model-routing.json)
 - [Documentation scope, review and test limits](documentation-closeout.md)
+
+## Consistency across interfaces
+
+Compare prerequisites, boundaries, expected outcomes and recovery steps for each affected interface. Cite both sources of a contradiction. Request a domain decision for an unexplained difference or a missing testable acceptance criterion. Never choose the business rule automatically.
+
+Requirement · interface · input · expected result · error · retry · sources · decision. If one path includes the boundary and another excludes it, resolve the difference before approval.

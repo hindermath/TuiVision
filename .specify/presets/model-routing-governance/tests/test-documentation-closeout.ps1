@@ -140,6 +140,18 @@ foreach ($stale in @('v0.2.3 ist ein Entwicklungskandidat','v0.2.3 is a developm
 }
 Assert-DocRequirement (Test-DocCurrentPackageText 'Publication is recorded on the release page; installation requires authorization.') 'neutral source/publication boundary accepted'
 
+# DE/EN: Prüfe die installierbaren Texte / Check the shipped workflow contract.
+foreach ($surface in @('commands/speckit.model-routing-status.md')) {
+    $source = [IO.File]::ReadAllText((Join-Path $root $surface))
+    $marker = '## Konfiguration und Zugriffsnachweis / Configuration and access evidence'
+    $section = ($source -split [regex]::Escape($marker))
+    Assert-DocRequirement ($section.Count -eq 2) "one workflow section in $surface"
+    $body = ($section[1] -split '(?m)^## ')[0]
+    Assert-DocRequirement ($body -match '(?s)DE: .{40,}EN: .{40,}') "German and English guidance in $surface"
+    foreach ($term in @('accessEvidence', 'NotChecked', 'modelAccess')) {
+        Assert-DocRequirement ($body.Contains($term)) "missing $term in $surface"
+    }
+}
 $ownCount = Assert-DocRoutingCoverage $root
 if ($id -ceq 'model-routing-governance' -and $version -in @('0.2.0','0.2.1','0.2.2','0.2.3','0.2.4','0.2.5','0.2.6')) {
     foreach ($name in @('docs/automatic-discovery.md','docs/automatic-discovery.EN.md')) {

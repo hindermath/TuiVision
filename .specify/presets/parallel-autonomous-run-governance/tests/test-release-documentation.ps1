@@ -39,11 +39,19 @@ switch($id){
         foreach($archive in $ownArchives){Assert-Documentation ($archive.Groups[1].Value -ceq $version) 'first-run examples never silently install previous own version'}
         if($id -ceq 'parallel-autonomous-run-governance'){
             foreach($text in @($readme,$guide)){
-                Assert-Documentation ($text.Contains('spec-kit-preset-autonomous-run-governance/archive/refs/tags/v0.4.12.zip')) 'current recommended worker pair'
+                Assert-Documentation ($text.Contains('spec-kit-preset-autonomous-run-governance/archive/refs/tags/v0.7.0.zip')) 'current recommended worker pair'
                 Assert-Documentation (-not $text.Contains('spec-kit-preset-autonomous-run-governance/archive/refs/tags/v0.3.6.zip')) 'old worker archive not presented as current install'
             }
         }
     }
 }
+
+# DE: Beide Laufpfade müssen die optionale Prüfung lesen.
+# EN: Check all execution paths, including resume.
+foreach ($path in @('commands/speckit.parallel-autonomous.md', 'commands/speckit.parallel-autonomous-resume.md', 'commands/speckit.parallel-autonomous-consolidate.md')) {
+    $command = [IO.File]::ReadAllText((Join-Path $root $path))
+    foreach ($token in @('documentationWrites','documentation-impact.json','documentationImpactSha256','trusted project profile','speckit.security-scan-status','speckit.security-scan-review','handoffSha256','LocalImplementation','Only a current `Pass`')) {
+        Assert-Documentation ($command.Contains($token)) "$path missing $token"
+    }
+}
 "PASS: $assertions release-documentation assertions; no model calls or network downloads."
-exit 0

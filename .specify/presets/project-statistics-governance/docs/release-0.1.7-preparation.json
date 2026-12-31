@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "presetId": "project-statistics-governance",
+  "packageVersion": "0.1.7",
+  "historicalPublicationVersion": "0.1.2",
+  "candidate_status": "Prepared",
+  "release_status": "NotEstablishedAtPreparation",
+  "sourceCommit": "546a7dc27b14d76691ec72ce9a3ac3d871e88d2f",
+  "previousReleaseVersion": "0.1.6",
+  "externalPublicationEvidence": "https://github.com/hindermath/spec-kit-preset-project-statistics-governance/releases/tag/v0.1.7",
+  "runtimeChanged": false,
+  "generatorSchemaChanged": false,
+  "changeKind": "WorkflowGuidance",
+  "authorizationReference": "Maintainer request for field review changes and publication of the reviewed preset versions.",
+  "preparedAt": "2026-12-29T15:06:10.091999+00:00"
+}

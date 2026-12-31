@@ -15,11 +15,19 @@ EN: Runs exactly one fail-closed model-routed Spec Kit phase.
 Usage:
   invoke-autonomous-model-phase.sh -Action Validate|Run|Status -State PATH [OPTIONS]
 
+Required for state 1.2:
+  -BaseCommit SHA
+
 Required for Validate and Run:
   -RunnerConfig PATH
 
 Required for Run:
   -PhaseId ID
+
+DE: Nur für erlaubte, wiederholbare Vorprüfungen mit Exit 75:
+-PreflightRetries 0..3 und -RetryUntil UTC. Standard 0. Die Phase bleibt einmalig.
+EN: Only for authorized idempotent preflight with exit 75:
+-PreflightRetries 0..3 and -RetryUntil UTC. Default 0. The phase runs once.
 
 Documentation:
 EOF

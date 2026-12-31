@@ -14,11 +14,18 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $workflow = [IO.File]::ReadAllText((Join-Path $root '.github/workflows/adapter-discovery.yml'))
-$match = [regex]::Match($workflow, '(?s)- name: Adapter and unchanged legacy contracts \(offline\)\r?\n\s+shell: pwsh\r?\n\s+run: \|\r?\n(?<body>.*)\z')
-if (-not $match.Success) { throw 'Actual adapter test step not found' }
-$body = [regex]::Replace($match.Groups['body'].Value, '(?m)^          ', '')
+# DE: Alle zehn Schritte in ihrer echten Reihenfolge pruefen. Bei geaenderter Struktur abbrechen.
+# EN: Replay all ten steps in workflow order. Reject unrecognized step structure.
+$header = '(?m)^      - name: Offline contracts - [^\r\n]+\r?\n        shell: pwsh\r?\n        timeout-minutes: 5\r?\n        run: \|\r?\n'
+$parts = [regex]::Split($workflow, $header)
+if ($parts.Count -ne 11) { throw 'Expected ten offline workflow steps' }
+$body = $parts[1..10] -join ''
+if ($body -match '(?m)^ {0,9}\S') { throw 'Unexpected offline workflow structure' }
+$body = [regex]::Replace($body, '(?m)^          ', '')
 $calls = @([regex]::Matches($body, '(?m)^pwsh -NoProfile -File (?<path>tests/[^\r\n]+)\r?$'))
-if ($calls.Count -lt 3) { throw 'Native test calls not found' }
+if ($calls.Count -ne 9 -or $body -notmatch '(?m)^node --test tests/test-sdk-bridge\.mjs tests/test-adapter-transports\.mjs\r?$') {
+    throw 'Expected nine native test calls and the Node.js test pair'
+}
 foreach ($call in $calls) {
     $remaining = $body.Substring($call.Index + $call.Length).TrimStart("`r", "`n")
     if (-not $remaining.StartsWith('if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }')) {

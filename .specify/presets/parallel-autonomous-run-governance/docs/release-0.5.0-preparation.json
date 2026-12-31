@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "presetId": "parallel-autonomous-run-governance",
+  "packageVersion": "0.5.0",
+  "historicalPublicationVersion": "0.2.8",
+  "candidate_status": "Prepared",
+  "release_status": "NotEstablishedAtPreparation",
+  "sourceCommit": "2f1b95c315b0786d9d03c89f6f690fce383bed4b",
+  "previousReleaseVersion": "0.4.1",
+  "externalPublicationEvidence": "https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance/releases/tag/v0.5.0",
+  "runtimeChanged": true,
+  "generatorSchemaChanged": false,
+  "changeKind": "CumulativeHandoff",
+  "authorizationReference": "Maintainer request for field review changes and publication of the reviewed preset versions.",
+  "preparedAt": "2026-12-29T15:06:10.028523+00:00",
+  "runtimeChangeApproved": true
+}

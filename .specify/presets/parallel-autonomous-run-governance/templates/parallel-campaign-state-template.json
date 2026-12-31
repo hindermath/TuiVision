@@ -1,6 +1,7 @@
 {
   "schemaVersion": "1.1",
-  "sourceSchemaVersion": "1.1",
+  "sourceSchemaVersion": "1.2",
+  "documentationReview": {"status": "Pending", "features": []},
   "campaignId": "00000000-0000-0000-0000-000000000000",
   "manifestSha256": "replace-with-sha256",
   "intakeReview": {
@@ -33,6 +34,8 @@
       "worktree": "N/A",
       "processId": null,
       "exitCode": null,
+      "baseHead": null,
+      "documentationImpact": null,
       "headSha": "N/A",
       "autonomousStatePath": "N/A",
       "autonomousStateSha256": "N/A",

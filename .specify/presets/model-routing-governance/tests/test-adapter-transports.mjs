@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, writeFile, readFile, rm } from 'node:fs/promises';
+import { mkdir, mkdtemp, writeFile, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve, delimiter } from 'node:path';
 import { spawn } from 'node:child_process';
@@ -31,9 +31,15 @@ async function withFixture(run) {
     for (const cli of ['claude', 'copilot', 'opencode']) {
       await writeCli(dir, cli, flags, cli === 'claude');
     }
+    // A second candidate in PATH must not be joined to the selected application.
+    const extra = join(dir, 'other tools');
+    await mkdir(extra);
+    for (const cli of ['claude', 'copilot', 'node']) {
+      await writeCli(extra, cli, 'unused');
+    }
     const execute = (args, environment = {}) => new Promise((resolveResult, reject) => {
       const child = spawn('pwsh', ['-NoProfile', '-File', resolver, ...args, '-OutputFormat', 'Json', '-ConfigPath', join(dir, 'profiles.json')], {
-        env: { ...process.env, OPENCODE_SERVER_PASSWORD: '', ...environment, PATH: dir + delimiter + process.env.PATH },
+        env: { ...process.env, OPENCODE_SERVER_PASSWORD: '', ...environment, PATH: [dir, process.env.PATH, extra].join(delimiter) },
       });
       let out = ''; let err = '';
       child.stdout.on('data', x => { out += x; }); child.stderr.on('data', x => { err += x; });

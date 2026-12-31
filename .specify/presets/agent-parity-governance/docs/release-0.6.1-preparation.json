@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "presetId": "agent-parity-governance",
+  "packageVersion": "0.6.1",
+  "historicalPublicationVersion": "0.4.4",
+  "candidate_status": "Prepared",
+  "release_status": "NotEstablishedAtPreparation",
+  "sourceCommit": "4da6844a75f651c539a9393b22cc0d291b3b4059",
+  "previousReleaseVersion": "0.6.0",
+  "externalPublicationEvidence": "https://github.com/hindermath/spec-kit-preset-agent-parity-governance/releases/tag/v0.6.1",
+  "runtimeChanged": false,
+  "generatorSchemaChanged": false,
+  "changeKind": "DocumentationPatch",
+  "authorizationReference": "Maintainer request for coordinated patch PRs and MergeAndSync. Publication is separate.",
+  "preparedAt": "2026-12-30T18:13:01.925265+00:00",
+  "commandsChanged": false,
+  "authorizationScope": "MergeAndSync"
+}

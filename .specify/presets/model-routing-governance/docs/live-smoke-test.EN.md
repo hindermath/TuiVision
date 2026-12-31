@@ -17,7 +17,7 @@ historical-evidence changes do not trigger a live run.
 
 ## Prerequisites and authority
 
-- PowerShell 7.3 or newer, Node.js/npm, Git and .NET SDK 10;
+- PowerShell 7.3 or newer, Node.js/npm, Git and .NET SDK 11, plus the .NET 10 runtime and targeting packs;
 - `agy`, `claude`, `codex`, `copilot` and `opencode` on `PATH`;
 - an existing interactive sign-in for every harness or provider;
 - a clean candidate worktree;
@@ -118,7 +118,7 @@ receives session-only `write_file(<physical path>)` permission scoped to the
 temporary worktree; this also grants read access there.
 
 Run the model-free regression with:
-`pwsh -NoProfile -File tests/test-live-smoke-dotnet.ps1` (.NET SDK 10).
+`pwsh -NoProfile -File tests/test-live-smoke-dotnet.ps1` (.NET SDK 11, plus the .NET 10 runtime and targeting packs).
 
 Before cleanup, a failed attempt records redacted stdout/stderr for preflight,
 agent, build and run, the parsed Boolean agent result, and a relative project

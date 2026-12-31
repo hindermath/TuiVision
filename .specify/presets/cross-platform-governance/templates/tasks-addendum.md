@@ -27,3 +27,6 @@
 - Each task must name the target evidence file, the standard or governance checkpoint, and the expected decision: `Applicable`, `N/A`, or `Open`.
 - Add tasks to fill evidence rows with reviewer, date, evidence path, residual risk, and follow-up where relevant.
 - Add tasks to verify that no relevant checkpoint was silently omitted.
+
+- [ ] DE: Paketprüfsumme · Plattform · Shell · Verzeichniswechsel · Befehl · Start · Ergebnis · Exitcode. Fehlt bei unverändertem Starter eine Bibliothek, muss die Startprüfung fehlschlagen. Danach mit vollständigem Paket wiederholen.
+- [ ] EN: Package digest · platform · shell · directory change · command · launch · output · exit code. Removing a required library in a test copy must fail startup even with an unchanged launcher. Repeat with the complete package.

@@ -79,3 +79,13 @@ EN: Check binding and consistency of project-owned security evidence; separate t
 Keep technical field names and states unchanged; never alter them just to pass.
 See the [English reader path](https://github.com/hindermath/spec-kit-preset-secure-development-assurance-governance/blob/main/docs/user-guide.EN.md)
 for introduction, terms, example, result and troubleshooting.
+
+## Inventarbefunde / Inventory findings
+
+DE: Zeige alle gemeldeten Baseline-Pfade mit Ursache an. Bei einer
+ungültigen Manifestbindung bleiben die Dokumente ungeprüft. Keine
+automatische Korrektur. Vor der ersten Änderung `baseline` separat prüfen.
+
+EN: Show every reported baseline path with its cause. An invalid manifest
+binding leaves the documents unchecked. Never auto-correct. Review
+`baseline` separately before the first change.

@@ -83,6 +83,39 @@ states are errors. Existing receipt targets and repository file sources undergo
 containment checks, including parent directories, before reading. A failure
 grants no repair/execution authority and changes no historical evidence.
 
+## Konsistenz zwischen Schnittstellen / Consistency across interfaces
+
+DE: Vergleiche pro Anforderung die Voraussetzungen, Grenzwerte, erwarteten Ergebnisse und Korrekturschritte aller betroffenen Schnittstellen. Belege Widersprüche mit beiden Fundstellen. Fehlt ein prüfbares Abnahmekriterium oder ist ein Unterschied ungeklärt, fordere eine fachliche Entscheidung an. Lege keine Regel selbst fest.
+
+EN: Compare prerequisites, boundaries, expected outcomes and recovery steps for each affected interface. Cite both sources of a contradiction. Request a domain decision for an unexplained difference or a missing testable acceptance criterion. Never choose the business rule automatically.
+
+- [ ] DE: Anforderung · Schnittstelle · Eingabe · Soll · Fehler · Wiederholung · Fundstellen · Entscheidung. Schließt ein Weg die Grenze ein und der andere sie aus, ist vor der Freigabe zu klären, ob der Unterschied gewollt ist.
+- [ ] EN: Requirement · interface · input · expected result · error · retry · sources · decision. If one path includes the boundary and another excludes it, resolve the difference before approval.
+
+## Gemeinsame Fachregeln / Shared requirements
+
+DE: Nutze für jede gemeinsame Regel eine stabile ID, eine maßgebliche Quelle und deren
+freigegebene Version mit SHA-256. Ordne jeder betroffenen Stufe die Regel-ID, den
+anwendbaren Fall, den Sollwert und die Nachweisstelle zu. Änderungen machen die betroffenen
+Prüfungen bis zur erneuten Bestätigung ungültig. Erhalte frühere Fassungen.
+
+EN: Give each shared rule a stable ID, one authoritative source and its approved version
+with SHA-256. Map each applicable step to the rule ID, case, expected value and evidence
+location. Changes invalidate affected checks until reconfirmed. Preserve earlier versions.
+
+## Serienabgleich / Series comparison
+
+DE: Erstelle je Regel eine Zeile mit allen betroffenen Stufen als Spalten. Vergleiche
+Quelle, Grenzwerte, Fehlerreaktion, Korrektur und Wiederanlauf mit jedem Lastenheft, der
+Prüfliste und den eingebetteten Aufträgen. Fehlende, doppelte, übersprungene oder
+widersprüchliche Fälle blockieren die Serie. Benenne beide Fundstellen und die kleinste
+nötige Nachprüfung. Ein Einzelreview belegt nur die geprüfte Spalte.
+
+EN: Build one row per rule with columns for applicable steps. Compare source, boundaries,
+error behavior, correction and restart against every intake, checklist and embedded prompt.
+Missing, duplicate, skipped or conflicting cases block the series. Cite both locations and
+the smallest necessary recheck. An individual review covers only its column.
+
 ## Nutzungshilfe / Reader help
 
 DE: Einen bestehenden Arbeitsauftrag fachlich prüfen, ohne ihn still zu reparieren. Diese Vorlage ist ein auszufüllender Starter, kein bestandener Nachweis. Vorhandene passende Evidence weiterverwenden.

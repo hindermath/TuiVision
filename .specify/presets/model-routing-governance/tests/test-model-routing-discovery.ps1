@@ -21,7 +21,13 @@ try {
     $data = Get-Content -LiteralPath $config -Raw -Encoding utf8 | ConvertFrom-Json -AsHashtable
     if ([string] $data.schemaVersion -ne '2.0') { throw 'Schema 2.0 missing.' }
     if (@($data.profiles.Keys).Count -ne 4) { throw 'Exactly four profiles expected.' }
-    & $scriptPath -Action Status -Harness Codex -ConfigPath $config -DiscoveryFixture $fixture -OutputFormat Json | Out-Null
+    $before = (Get-FileHash $config).Hash
+    $report = & $scriptPath -Action Status -Harness Codex -ConfigPath $config -DiscoveryFixture $fixture -OutputFormat Json | ConvertFrom-Json
+    if ($report.status -ne 'Aligned' -or $report.accessEvidence.profile -ne 'Aligned' -or
+        $report.accessEvidence.authentication -ne 'NotChecked' -or $report.accessEvidence.modelAccess -ne 'NotChecked' -or
+        $report.accessEvidence.roleBinding -ne 'Aligned') { throw 'Profile alignment is distinct from live access.' }
+    $text = & $scriptPath -Action Status -Harness Codex -ConfigPath $config -DiscoveryFixture $fixture -OutputFormat Text | Out-String
+    if ($text -notmatch 'modelAccess=NotChecked' -or (Get-FileHash $config).Hash -ne $before) { throw 'Status must preserve profile and expose probe scope.' }
     if ($LASTEXITCODE -notin @(0, 2)) { throw 'Read-only status failed.' }
     & $scriptPath -Action Refresh -Harness Codex -ConfigPath (Join-Path $temporary 'blocked.json') -DiscoveryFixture $ambiguous -OutputFormat Json | Out-Null
     if ($LASTEXITCODE -ne 3) { throw 'Ambiguous fixture did not fail closed.' }

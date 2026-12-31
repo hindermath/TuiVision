@@ -48,7 +48,7 @@ function Set-AutonomousRegistry {
     $manifestText = "preset:`n  version: `"$Version`"`nprovides:`n  templates:`n    - type: `"command`"`n      file: `"commands/speckit.autonomous.md`"`n"
     $manifestText | Set-Content -LiteralPath $manifestPath -Encoding utf8NoBOM
     foreach ($relative in @('commands/speckit.autonomous.md', 'scripts/validate-autonomous-run-state.ps1',
-            'scripts/validate-autonomous-run-state.sh', 'scripts/autonomous-evidence-core.py')) {
+            'scripts/documentation_impact.py','scripts/validate-autonomous-run-state.sh', 'scripts/autonomous-evidence-core.py')) {
         $file = Join-Path $presetPath $relative
         [void](New-Item -ItemType Directory -Path (Split-Path -Parent $file) -Force)
         'fixture payload' | Set-Content -LiteralPath $file -Encoding utf8NoBOM
@@ -94,9 +94,10 @@ try {
     & git -C $repository init -b main | Out-Null
     & git -C $repository config user.name 'Dependency Fixture'
     & git -C $repository config user.email 'dependency-fixture@example.invalid'
-    '# Dependency fixture' |
+    'Linked page' | Set-Content -LiteralPath (Join-Path $repository 'guide.md') -Encoding utf8NoBOM
+    '# Dependency fixture [Guide](guide.md)' |
         Set-Content -LiteralPath (Join-Path $repository 'README.md') -Encoding utf8NoBOM
-    & git -C $repository add README.md
+    & git -C $repository add README.md guide.md
     & git -C $repository commit -m 'test: baseline' | Out-Null
     $baselineWithoutPreset = (& git -C $repository rev-parse HEAD).Trim()
 
@@ -137,6 +138,7 @@ try {
                 baseWorkerId = $null
                 branch = "parallel/dependency/$workerId"
                 featureInput = 'README.md'
+                documentationWrites = @()
                 runnerProfile = $null
                 dependsOn = @()
                 handoffs = @()
@@ -154,25 +156,25 @@ try {
     $missing = Invoke-DependencyValidation $manifest $runnerConfig
     Assert-DependencyTest ($missing.ExitCode -ne 0) `
         'Missing autonomous-run-governance preset was accepted.'
-    Assert-DependencyTest ($missing.Output -match 'autonomous-run-governance >= 0\.2\.2') `
+    Assert-DependencyTest ($missing.Output -match 'autonomous-run-governance >= 0\.7\.0') `
         'Missing dependency did not produce the expected preflight finding.'
 
-    Set-AutonomousRegistry $repository '0.3.1' $false
+    Set-AutonomousRegistry $repository '0.7.0' $false
     $disabled = Invoke-DependencyValidation $manifest $runnerConfig
     Assert-DependencyTest ($disabled.ExitCode -ne 0) `
         'Disabled autonomous-run-governance preset was accepted.'
 
-    Set-AutonomousRegistry $repository '0.2.1' $true
+    Set-AutonomousRegistry $repository '0.6.0' $true
     $outdated = Invoke-DependencyValidation $manifest $runnerConfig
     Assert-DependencyTest ($outdated.ExitCode -ne 0) `
         'Outdated autonomous-run-governance preset was accepted.'
 
-    Set-AutonomousRegistry $repository '0.2.2' $true
+    Set-AutonomousRegistry $repository '0.7.0' $true
     $minimum = Invoke-DependencyValidation $manifest $runnerConfig
     Assert-DependencyTest ($minimum.ExitCode -eq 0) `
         "Minimum supported autonomous preset failed validation: $($minimum.Output)"
 
-    Set-AutonomousRegistry $repository '0.4.10' $true
+    Set-AutonomousRegistry $repository '0.7.1' $true
     $current = Invoke-DependencyValidation $manifest $runnerConfig
     Assert-DependencyTest ($current.ExitCode -eq 0) `
         "Current autonomous preset failed validation: $($current.Output)"
@@ -331,6 +333,28 @@ try {
         $validStateData.workers[0].status -eq 'Completed') `
         "A valid explicit Autonomous state was rejected: $($validStateData.workers[0].summary)"
 
+    $accepted = $validStateData.workers[0]
+    Assert-DependencyTest ($accepted.documentationImpact.sha256 -ceq
+        (Get-FileHash (Join-Path $accepted.worktree $accepted.documentationImpact.path)).Hash.ToLowerInvariant() -and
+        $validStateData.documentationReview.status -ceq 'Verified') 'Coordinator did not bind the record.'
+    $doc = Join-Path $accepted.worktree $accepted.documentationImpact.path
+    $savedDoc = [IO.File]::ReadAllBytes($doc)
+    foreach ($mutation in @('altered','missing','reviewed','linked-source')) {
+        if ($mutation -eq 'altered') { [IO.File]::AppendAllText($doc,' ') }
+        if ($mutation -eq 'missing') { [IO.File]::Delete($doc) }
+        $reviewed = Join-Path $accepted.worktree 'README.md'
+        if ($mutation -eq 'linked-source') { $reviewed = Join-Path $repository 'guide.md' }
+        $savedReader = [IO.File]::ReadAllBytes($reviewed)
+        if ($mutation -in @('reviewed','linked-source')) { [IO.File]::AppendAllText($reviewed,'Drift') }
+        $null = & pwsh -NoProfile -File $coordinator -Action Consolidate -Manifest $validManifest `
+            -RunnerConfig $runnerConfig -State $validState -RuntimeRoot (Join-Path $tempRoot 'valid-runtime') 2>&1
+        Assert-DependencyTest ($LASTEXITCODE -ne 0) "Stale documentation accepted ($mutation)"
+        [IO.File]::WriteAllBytes($doc,$savedDoc)
+        [IO.File]::WriteAllBytes($reviewed,$savedReader)
+    }
+    $null = & pwsh -NoProfile -File $coordinator -Action Consolidate -Manifest $validManifest `
+        -RunnerConfig $runnerConfig -State $validState -RuntimeRoot (Join-Path $tempRoot 'valid-runtime')
+    Assert-DependencyTest ($LASTEXITCODE -eq 0) 'Repaired documentation rejected.'
     $campaign = Get-Content -LiteralPath $manifest -Raw | ConvertFrom-Json -AsHashtable
     $campaign.workers[0].baseRef = $baselineWithoutPreset
     Write-DependencyJson $manifest $campaign
@@ -347,7 +371,7 @@ try {
     & git -C $repository add -u
     & git -C $repository commit -m 'test: missing autonomous core payload' | Out-Null
     $baseWithoutPayload = (& git -C $repository rev-parse HEAD).Trim()
-    Set-AutonomousRegistry $repository '0.4.10' $true
+    Set-AutonomousRegistry $repository '0.7.0' $true
     $campaign.workers[0].baseRef = $baseWithoutPayload
     $campaign.workers[0].branch = 'parallel/dependency/missing-payload'
     Write-DependencyJson $manifest $campaign
@@ -381,7 +405,7 @@ try {
 
     $baseWithOldInput = (& git -C $repository rev-parse HEAD).Trim()
     '# Updated reviewed input' | Set-Content -LiteralPath (Join-Path $repository 'README.md') -Encoding utf8NoBOM
-    & git -C $repository add README.md
+    & git -C $repository add README.md guide.md
     & git -C $repository commit -m 'test: change reviewed input' | Out-Null
     $currentInputHash = (Get-FileHash -LiteralPath (Join-Path $repository 'README.md') -Algorithm SHA256).Hash.ToLowerInvariant()
     Copy-Item -LiteralPath (Join-Path $repository 'README.md') -Destination (Join-Path $tempRoot 'reviewed-input.md')

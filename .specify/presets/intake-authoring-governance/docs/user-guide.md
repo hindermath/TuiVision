@@ -1,55 +1,53 @@
-# Nutzungsleitfaden: intake-authoring-governance
+# Intake Authoring Governance – Anleitung
 
-<!-- current-package: 0.3.14 -->
+<!-- current-package: 0.3.17 -->
 
-Paketkennung: **v0.3.14**. [Vorbereitung und Veröffentlichungsgrenze](release-0.3.14-validation.md). Die Release-Seite und der externe Archivnachweis belegen die Veröffentlichung, nicht dieser Vorbereitungsstand. Frühere Versionsnachweise unten bleiben historisch.
+[English](user-guide.EN.md) · [Technische Referenz](../README.md)
 
-<span lang="en">Package identity: v0.3.14. The release page and external archive evidence prove publication, not this preparation snapshot. Earlier version records below remain historical.</span>
+**v0.3.17** · [Veröffentlichung](https://github.com/hindermath/spec-kit-preset-intake-authoring-governance/releases) · [Versionshinweise v0.3.17](release-0.3.17-validation.md) · [Früherer Nachweis v0.3.9](release-0.3.9-validation.md)
 
-[Release-Abschluss und Verbesserungsprofil / Publication closeout and improvement profile](release-0.3.9-validation.md).
-
-Der unten verlinkte Basispaket-Nachweis bleibt historisch; dieses Paket nimmt die Quellenkorrekturen als neue Version auf.
-
-[English](user-guide.EN.md) · [Preset-Referenz](../README.md)
-
-Historisches Basispaket **v0.3.9**. Den tatsächlich veröffentlichten Stand auf der [Release-Seite](https://github.com/hindermath/spec-kit-preset-intake-authoring-governance/releases) prüfen. Dieser Leitfaden erteilt keine Merge-, Release- oder Projektfreigabe.
-
-Inhalt: [Start](#start) · [Beispiel](#example) · [Begriffe](#terms) · [Routing](#routing) · [Fehlerhilfe](#help) · [Referenzen](#references)
+[Start](#start) · [Beispiel](#example) · [Begriffe](#terms) · [Rollen](#routing) · [Fehlerhilfe](#help) · [Quellen](#references)
 
 <a id="start"></a>
 
-## Start und Zielgruppe
+## Erste Schritte
 
-Einen klar begrenzten Arbeitsauftrag mit Herkunft und Änderungsrechten vorbereiten.
+Erstelle aus einer Quelle einen klaren Arbeitsauftrag mit prüfbarem Ziel.
 
-Für Auszubildende aller vier IHK-IT-Berufe: Fachinformatiker*innen (Anwendungsentwicklung, Systemintegration, Daten- und Prozessanalyse, Digitale Vernetzung), IT-System-Elektroniker*innen, Kaufleute für Digitalisierungsmanagement und Kaufleute für IT-System-Management. Ebenso für Entwickelnde ohne Governance-Spezialwissen. Du musst zum Einstieg keine Hashes bearbeiten oder Modell-IDs erfinden. Technische Bindungen mit der Betreuung prüfen.
+Ab dem ersten Ausbildungsjahr in allen vier IHK-IT-Berufen. Du brauchst keine Erfahrung mit Spec Kit. Ein Preset ergänzt dein Projekt um Vorlagen oder Regeln.
 
-Nutze ein bereits mit Spec Kit initialisiertes Ziel-Repository. Lies zuerst Voraussetzungen und Installation in der Preset-Referenz; ersetze Beispielpfade. Eine Vorlage ist ein Starter, kein ausgefüllter Nachweis. Installation ergänzt Anweisungen und Dateien; sie startet kein Feature und erteilt keine Freigabe.
+Für Fachinformatiker*innen (Anwendungsentwicklung, Systemintegration, Daten- und Prozessanalyse, Digitale Vernetzung), IT-System-Elektroniker*innen sowie Kaufleute für IT-System-Management und für Digitalisierungsmanagement.
 
-Eingabe: Benenne genau eine Quelle, Operation, Ziel und Projekt-Policy.
+Öffne den Hauptordner des mit Spec Kit eingerichteten Zielprojekts. Dort liegt `.specify`. Prüfe den Ordner mit `Get-Location` in PowerShell 7 oder `pwd` in Bash.
 
-<a id="example"></a>
-
-## Ein vollständiges Beispiel
-
-1. Beschreibe den begrenzten Auftrag und vorhandene Dateien. Scope nicht still erweitern.
-2. Nutze das folgende Beispiel im Agentenchat. Es ist ein Prompt, kein Shell-Befehl:
-
-~~~text
-$speckit-intake-create Erstelle einen Vorschlag für genau einen Intake aus planning/order-import-notes.md. Ziel und Receipt-Pfad nennen; vor dem Schreiben meine Freigabe einholen.
-~~~
-
-3. Nach gesondert genehmigter Ausführung: Intake, Receipt mit Herkunft und passende Statusausgabe. Ein fertiger Intake ist noch keine Erlaubnis für einen Feature-Lauf.
-4. Prüfe Ergebnis und dokumentierte nächste Aktion. Änderungen, Reparatur, Feature-Ausführung und Lieferung brauchen jeweils die passende Autorität. Ein grüner technischer Check ist keine menschliche Abnahme.
-
-Lesende Installationsprüfung im initialisierten Ziel-Repository:
+Prüfe zuerst die Installation mit den folgenden beiden Terminalbefehlen. Falls das Preset fehlt, lies die [Installationshinweise](../README.md#preset-start).
 
 ~~~text
 specify preset info intake-authoring-governance
 specify preset resolve intake-governance-config-template
 ~~~
 
-Resolve zeigt die ausgewählte Vorlagenquelle; es füllt die Vorlage nicht aus und führt sie nicht aus.
+`info` soll `intake-authoring-governance` in Version v0.3.17 zeigen. `resolve` zeigt, aus welcher Quelle die Vorlage stammt. Prüfe diese Quelle vor der Nutzung. Bei Abweichungen kläre zuerst das Projektprofil.
+
+<a id="example"></a>
+
+## Praxisbeispiel
+
+Eine Notiz fordert einen Bestellimport. Ergänze ein Beispiel für eine fehlende Artikelnummer und das erwartete Ergebnis. Lass den Entwurf freigeben. Bewahre die Quittung zur Quelle auf.
+
+Nenne eine Quelle, das Ziel und die Regeln für den Auftrag.
+
+Beispiel für den Chat mit deinem KI-Assistenten. Ersetze Beispielpfade und nutze nur freigegebene Daten.
+
+~~~text
+$speckit-intake-create Erstelle einen Vorschlag für genau einen Intake aus planning/order-import-notes.md. Ziel und Receipt-Pfad nennen; vor dem Schreiben meine Freigabe einholen.
+~~~
+
+**Ergebnis prüfen**
+
+Nach Freigabe und Ausführung müssen der Auftrag, die Quittung zur Quelle und die Statusmeldung zusammenpassen. Für die Umsetzung brauchst du eine eigene Freigabe.
+
+Besprich offene Fragen. Hole vor Änderungen oder einer Lieferung die nötige Freigabe ein.
 
 <a id="terms"></a>
 
@@ -59,13 +57,15 @@ Resolve zeigt die ausgewählte Vorlagenquelle; es füllt die Vorlage nicht aus u
 - **Receipt:** Nachweis von Quelle, Ziel, Operation und Bindungen, keine Freigabe für Folgearbeit.
 - **Tombstone:** Nachweis einer logischen Löschung statt unbemerktem Entfernen der Historie.
 
-Wo der bestehende Vertrag diese Werte verwendet: Applicable bedeutet anwendbar, nicht bestanden; N/A braucht einen Grund; Open braucht die dokumentierte nächste Aktion und zuständige Person. Diese Erklärung ergänzt keine Schema-Felder. Echte historische Evidence erhalten; Hash oder Freigabe niemals nur zum Bestehen einer Prüfung ändern.
+Eine Prüfsumme (Hash) hilft dir, Änderungen an einer Datei zu erkennen. Bewahre die ursprünglichen Belege auf. Wo diese Kürzel vorkommen, bedeutet `Applicable` „betrifft uns“, `N/A` „trifft aus diesem Grund nicht zu“ und `Open` „noch zu klären“. Halte bei offenen Fragen Zuständigkeit und nächsten Schritt fest.
 
 <a id="routing"></a>
 
-## Stabiles Routing und ausdrückliche Aktionen
+## Befehle und Rollen
 
-| Command | Deklarierte Rolle |
+Die Rolle beschreibt die Art der Aufgabe. Die Tabelle zeigt die Zuordnung in [model-routing.json](../model-routing.json).
+
+| Befehl | Rolle |
 |---|---|
 | `speckit.intake-create` | `frontier-reasoning` |
 | `speckit.intake-read` | `fast-mechanical` |
@@ -73,25 +73,23 @@ Wo der bestehende Vertrag diese Werte verwendet: Applicable bedeutet anwendbar, 
 | `speckit.intake-delete` | `frontier-reasoning` |
 | `speckit.intake-create-status` | `fast-mechanical` |
 
-Rollen beschreiben Aufgaben, keinen Modellnamen und keine Qualitätsgarantie. Maßgeblich ist model-routing.json; allgemeine Beispiele wie coding-review ersetzen keine stärkere Command-Anforderung. Der bestehende autonome Runner verwendet die stärkste überlappende Rolle, unabhängig von der Installationspriorität. Die Installation eines Rollenvertrags stellt keinen laufenden Chat um und richtet keine persönlichen Profile ein.
+Die Installation wechselt kein Modell. Treffen mehrere Vorgaben zusammen, beachtet der autonome Ablauf die stärkste erforderliche Rolle. Die Priorität regelt die Reihenfolge der Vorlagen. Auch ein reiner Zugriffstest kann Kontingent verbrauchen und braucht eine eigene Freigabe.
 
-Eine modellfreie Skriptprüfung und eine Agentenbewertung sind verschiedene Tätigkeiten. Modellaufrufe, auch Zugangs-Preflights, können trotz read-only-Verhalten Kontingent verbrauchen. Diese Dokumentation beauftragt keine Probe und keinen Anbieterwechsel. Sie enthält keine neue dynamische Routing-Implementierung.
-
-Dokumentations-Zielkombination: Authoring **0.3.10**, Review **0.2.7**, Sequencing **0.2.11**. Diese Kandidatenkombination ist kein behaupteter Feldtest. Verifizierte Tests werden im PR getrennt aufgeführt.
+Beispiel für das Zusammenspiel von Authoring 0.3.17, Review 0.2.12 und Sequencing 0.4.1. Das frühere Beispiel mit 0.3.10, 0.2.7 und 0.2.11 ist historisch. Die Versionsliste belegt keinen Feldtest.
 
 <a id="help"></a>
 
-## Fehlerhilfe und sichere nächste Aktion
+## Fehlerhilfe
 
-Bei Quellen- oder Hash-Drift nicht den Receipt passend schreiben. Python-Abhängigkeit gilt auch für betroffene PowerShell-Prüfungen; ein fehlendes geeignetes Python ist kein bestandener Test.
+Bei einer geänderten Quelle zuerst die Ursache klären. Bewahre die alte Quittung auf. Prüfe, ob die benötigte Python-Version auch für den Aufruf aus PowerShell bereitsteht.
 
-Fehlt ein Command oder eine Vorlage, zuerst preset info und das unten verlinkte Manifest prüfen. Mindestwerkzeuge und aktive Installation prüfen. Unklarheit mit der Betreuung klären; weder Policy ändern, Validatoren abschalten noch einen nicht ausgeführten Test behaupten. Eine Schutzsperre bleibt eine Sperre.
+Fehlt ein Befehl, vergleiche die installierte Version mit der Paketbeschreibung. Frage bei Unklarheiten deine Betreuung. Lass die Prüfungen eingeschaltet.
 
-Diese Sprach- und Zugänglichkeitsrunde zielt auf CEFR B2 und anwendbare WCAG 2.2 AA. Statische Tests bescheinigen das Ziel nicht. Nicht tatsächlich ausgeführte Screenreader-, Braille- und Nutzendentests bleiben ungeprüft.
+Ziele sind verständliche Sprache auf CEFR B2 und die anwendbaren Kriterien der WCAG 2.2 AA. Prüfe die Tastaturbedienung und die Ausgabe mit einem Vorleseprogramm. Halte fest, was du noch nicht testen konntest.
 
 <a id="references"></a>
 
-## Vorlagen und Vertiefung
+## Quellen und Vorlagen
 
 - [`intake-governance-config-template`](../templates/intake-governance-config-template.json)
 - [`intake-governance-migration-journal-template`](../templates/intake-governance-migration-journal-template.json)
@@ -105,8 +103,14 @@ Diese Sprach- und Zugänglichkeitsrunde zielt auf CEFR B2 und anwendbare WCAG 2.
 - [`intake-authoring-runbook-template`](../templates/intake-authoring-runbook-template.md)
 - [`intake-authoring-field-validation-summary`](../templates/field-validation-summary.md)
 
-Diese Namen bezeichnen verfügbare Starter; sie sind kein Auftrag, jede Datei anzulegen. Vorhandene passende Evidence weiterverwenden. JSON-Feldnamen bleiben technische Bezeichner, keine zu übersetzenden Schlüssel.
+Wähle die Vorlage, die du für deine Aufgabe brauchst. Nutze vorhandene Belege, wenn sie passen. JSON-Feldnamen bleiben technische Bezeichner, keine zu übersetzenden Schlüssel.
 
 - [Manifest und Voraussetzungen](../preset.yml)
-- [Stabiler Command-Rollenvertrag](../model-routing.json)
+- [Zuordnung der Befehle zu Rollen](../model-routing.json)
 - [Dokumentationsumfang, Sichtung und Prüfgrenzen](documentation-closeout.md)
+
+## Prüfbare Abnahmekriterien
+
+Beschreibe je Bedienweg die nötige Laufzeit, Eingaben, Grenzen, beobachtbare Ergebnisse, Fehler und Korrekturschritte. Benenne Übergabeprodukte und prüfbare Abnahmekriterien mit Beispielen. Frage Einheiten, Genauigkeit und Rundung nur bei fachlichem Bedarf ab. Kläre fehlende Kriterien vor Freigabe. Die Vorbereitung mehrerer Lastenhefte erlaubt keinen Umsetzungsstart.
+
+Voraussetzung · Aktion · erwartetes Ergebnis · Gegenprobe · Korrektur · Nachweis. Beispiel für einen Import mit Pflichtkennung: Eine leere Kennung ergibt einen Zeilenfehler. Nach Korrektur wird der Datensatz genau einmal übernommen.

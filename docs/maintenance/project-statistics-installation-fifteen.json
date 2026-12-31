@@ -1,24 +1,28 @@
 {
   "schemaVersion": 1,
   "repository": "hindermath/TuiVision",
-  "baselineCommit": "110d5963c68e5e8e934e56969d950bf1e1a07397",
-  "observedOn": "2026-12-24",
+  "baselineCommit": "bfbc16e8c2f779fff628c98b39b6d5af6d9c4d1a",
+  "observedOn": "2026-12-31",
   "profile": "constitution-fifteen-governance-presets",
-  "matrixSourceCommit": "b23537be2182e80ddee892fcde45a1d7ec15aed7",
-  "matrixSha256": "3c441da7dfdd31a6d684e767d1f44592ef9425d864831fbc7340948230dcf14b",
+  "matrixSourceCommit": "ce2b87c454a83a75fa698f2ef21527e8ab353dc0",
+  "matrixSha256": "83ccd8e2c76d0a0d891fb9fabe086a8b8e09d80b22a187bc482d6cce846b155f",
   "preset": {
     "id": "project-statistics-governance",
-    "version": "0.1.5",
+    "version": "0.1.8",
     "priority": 90,
-    "commit": "ebde54b383bd0c7f6fd25a63ccd67ce1bb8b81b8",
-    "archiveSha256": "ef7a30c5aec0fe2bccc9f41d6e835de92eaf47db3898e96ad8d60c56f796edc5"
+    "commit": "b9e0a82a05be36aff26df447e2e8544108f2f073",
+    "archiveSha256": "301600424b1c9c2567770ec6711549fa390b0fc91346a8ba34521fc7f106b572"
   },
-  "preservedRegistryEntries": 14,
-  "preExistingIntegrationFileChanges": 0,
+  "preservedRegistryEntries": 0,
+  "preExistingIntegrationFileChanges": 116,
   "installedPayloadFiles": [
     {
       "path": ".gitattributes",
       "sha256": "61ab59ad32526bd749ecde8161da0d8650790b86161a88609e2f25a03d9e4ecf"
+    },
+    {
+      "path": ".github/CODEOWNERS",
+      "sha256": "3677fc963bc332c6ffa8be07ae7c301d87c1432193e74a48a7cff20a4fa3fc45"
     },
     {
       "path": ".github/DEPENDENCY-MAINTENANCE.md",
@@ -38,7 +42,7 @@
     },
     {
       "path": ".github/workflows/preset.yml",
-      "sha256": "dde9045148c0953d318c3ddea5554b9154c91c49aec4c9873f08b003d2eaca84"
+      "sha256": "1a0b49841c17b040e7236a5f325246040131051b77562cf1b6d0439c3b926b80"
     },
     {
       "path": ".github/workflows/release-documentation.yml",
@@ -53,8 +57,12 @@
       "sha256": "754eee5a3fef7b3f494ddae222894746fbba49d034cd3d32b49189ca56bc3ffb"
     },
     {
+      "path": "README.EN.md",
+      "sha256": "074f4d1c7761dfe09922e5803b8da128ef0f9f466a2d3cf37ae7eefc6a1dcc2e"
+    },
+    {
       "path": "README.md",
-      "sha256": "b376dcc7b0a2d1501fe90622fd926589855d127a5d1649a4020eb8b80cc2edb6"
+      "sha256": "570e768750e36a8988bd78b3cbe07f252ec84eba0c8669e5435c47ab69ecbd4c"
     },
     {
       "path": "SECURITY.md",
@@ -62,7 +70,7 @@
     },
     {
       "path": "commands/speckit.statistics-init.md",
-      "sha256": "e791aded43ea381c7676298499e401b20faa562355dc1ac6622f723102dfa7be"
+      "sha256": "b6358daec412ae0ac08e1435acf1372ffa6aa8f79f93624fdcd6374a6b395585"
     },
     {
       "path": "commands/speckit.statistics-status.md",
@@ -70,7 +78,7 @@
     },
     {
       "path": "commands/speckit.statistics-update.md",
-      "sha256": "0005e6b96a4ad71d8572ce77d8483bc25c49da2b11d4b3e2dbb0e27e95e21cbe"
+      "sha256": "142a5c339b1c86620427ac0b6d8f5516be4516f7eb49d715c40b599b3e2cc9eb"
     },
     {
       "path": "docs/delivery.md",
@@ -78,7 +86,7 @@
     },
     {
       "path": "docs/documentation-closeout.md",
-      "sha256": "1847b101a82023b0174ccbc119d098f1b329a874f1184d891e357765d4378541"
+      "sha256": "d1b5776cb34b8b19d671f1ca28ad22926d192ab849248c3574834b6fe65f1eca"
     },
     {
       "path": "docs/field-tests/v0.1.0/evidence/.gitattributes",
@@ -405,16 +413,40 @@
       "sha256": "12ba71ca57a00c8474b05bb416cb7916eca4ba6687bfffb17b2f98a8116ce77c"
     },
     {
+      "path": "docs/release-0.1.6-preparation.json",
+      "sha256": "c0c4b85c2557f95dc7db97e91aa2b2397a76a27641b6c0bc5556ee260de33f66"
+    },
+    {
+      "path": "docs/release-0.1.6-validation.md",
+      "sha256": "59902256622e8e05e93342dc34c6ab507bbf73f45373a8ea39178f57563d2e35"
+    },
+    {
+      "path": "docs/release-0.1.7-preparation.json",
+      "sha256": "3e93d1fb9c0ed2bcc1bced123739a37d0950f860cf53faca03717293598543ce"
+    },
+    {
+      "path": "docs/release-0.1.7-validation.md",
+      "sha256": "a8ffd189c853c6f0e348b18e363b0e7a838978e2cb3707d127e83f610a1c73f4"
+    },
+    {
+      "path": "docs/release-0.1.8-preparation.json",
+      "sha256": "7c463785e04fee88111a0997a363a1bf9ff509e402ad37a7a3fd79014308b0fc"
+    },
+    {
+      "path": "docs/release-0.1.8-validation.md",
+      "sha256": "7b21282b5372b25d074392e809f112d1f9397bbe8b9bc46fa1fa0ec4a506ea72"
+    },
+    {
       "path": "docs/security-baseline-2026-11-13.md",
       "sha256": "c310d8212675bb7c6f03d8b33af271a25d12572bfd3e9f8859805e622536551c"
     },
     {
       "path": "docs/user-guide.EN.md",
-      "sha256": "63ad5bb37d5b80ac1901564c0bbd0c548826a4f3d3c89484b65658e44b3e1587"
+      "sha256": "5939c46fdd226b6da364e8e261fd549bb128a89dfb7e8b37f9eea37c69851615"
     },
     {
       "path": "docs/user-guide.md",
-      "sha256": "078bbd496a5bf86b7480682a6532b719efb0d6f6d31d4d95784b6f4694288cfa"
+      "sha256": "2cb3f6c39e1d12944215673b3bf5098973cb80cd9598f8c8488c41b214d80082"
     },
     {
       "path": "model-routing.json",
@@ -422,7 +454,7 @@
     },
     {
       "path": "preset.yml",
-      "sha256": "146039ad8113b8d348acb4197ead383419fd8f2b4db310ccdc8ea3eab4917362"
+      "sha256": "70d544bbcde2b1b0ffd1aec690062fed86f17cad035aedf1dc5d0aa005af0cd0"
     },
     {
       "path": "scripts/config/project-statistics.schema.json",
@@ -458,7 +490,7 @@
     },
     {
       "path": "templates/project-statistics-contract.md",
-      "sha256": "51dd52a6111f048bc43f7be615295d90598967b63816987e95599446be8c9837"
+      "sha256": "fc28e26c7bcc504bf02f9fb1ff36cc11761250e550533f01cf6b3511fd6c2d97"
     },
     {
       "path": "templates/tasks-addendum.md",
@@ -466,11 +498,11 @@
     },
     {
       "path": "tests/fixtures/documentation-package.json",
-      "sha256": "e07788d43ab35ffc66fe0530c35d43f650efc4530c87d72b019e1357ae9bbdb6"
+      "sha256": "9711ac2a4f939ff959b8e06f00965c5a07cd4050202cfa99237ccbdba3ed001d"
     },
     {
       "path": "tests/fixtures/documentation-targets.json",
-      "sha256": "2b1db655fd7bc3f67fa29e6eadf58dc674713704dc483b13dadde53e38bc819c"
+      "sha256": "fdbdca8fbbdd18c207f44de4cc69a9ebd8bba51d45606b5adfb4fee4b84b48ed"
     },
     {
       "path": "tests/test-documentation-closeout.ps1",
@@ -493,6 +525,6 @@
       "sha256": "27c377df287a7e77b71019d73f2cc6bc79e28f9d8af5bd0895a0998f8fdda705"
     }
   ],
-  "decision": "Reverified the unchanged statistics payload and all 15 registry entries after the Constitution Governance v0.1.6 update. Prior matrix evidence remains in the baseline commit.",
+  "decision": "Updated all 15 versions. Verified the full statistics package and the stable profile. The earlier receipt is preserved in the baseline commit. CI and human acceptance are separate.",
   "supersedes": "docs/maintenance/project-statistics-installation-2026-12-18.json"
 }

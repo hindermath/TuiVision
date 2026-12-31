@@ -1,92 +1,102 @@
-# User guide: secure-development-assurance-governance
+# Secure Development Assurance Governance – User guide
 
-<!-- current-package: 0.1.11 -->
+<!-- current-package: 0.1.13 -->
 
-Package identity: **v0.1.11**. [Preparation and publication boundary](release-0.1.11-validation.md). The release page, not this preparation snapshot, proves publication and the external archive hash. Earlier version records below remain historical.
+[Deutsch](user-guide.md) · [English overview](../README.EN.md) · [Technical reference](../README.md)
 
-[Release-Abschluss und Verbesserungsprofil / Publication closeout and improvement profile](release-0.1.7-validation.md).
+**v0.1.13** · [Release](https://github.com/hindermath/spec-kit-preset-secure-development-assurance-governance/releases) · [Version notes v0.1.13](release-0.1.13-validation.md) · [Earlier record v0.1.7](release-0.1.7-validation.md)
 
-The linked base-package evidence remains historical; this package includes the source corrections as a new version.
-
-[Deutsch](user-guide.md) · [Preset reference](../README.md)
-
-Historical base package **v0.1.7**. Verify the actually published version on the [release page](https://github.com/hindermath/spec-kit-preset-secure-development-assurance-governance/releases). This guide grants no merge, release or project authority.
-
-Contents: [Start](#start) · [Example](#example) · [Terms](#terms) · [Routing](#routing) · [Troubleshooting](#help) · [References](#references)
+[Start](#start) · [Example](#example) · [Terms](#terms) · [Roles](#routing) · [Troubleshooting](#help) · [Sources](#references)
 
 <a id="start"></a>
 
-## Start and audience
+## First steps
 
-Check binding and consistency of project-owned security evidence; separate technical results from human decisions.
+Check whether evidence of secure development still matches the project.
 
-For apprentices in all four IHK IT occupations: IT specialists (application development, systems integration, data/process analysis, digital networking), IT systems electronics technicians, digitalisation management specialists and IT systems management specialists. Also for developers without specialist governance knowledge. You do not need to edit hashes or invent model IDs to ask for the next step. Ask the maintainer to check technical bindings.
+For first-year apprentices and above in all four IHK IT occupations. No Spec Kit experience is needed. A preset adds templates or rules to your project.
 
-Use an already initialized Spec Kit target repository. Read the prerequisites and installation instructions in the preset reference first; replace example paths. A template is a starter, not completed evidence. Installation adds instructions and files; it does not start a feature or grant approval.
+For IT specialists (application development, systems integration, data and process analysis, digital networking), IT systems electronics technicians, IT systems management trainees and digitalisation management trainees.
 
-Input: Name an existing evidence directory; for review also name exactly one gate, context ID and mode.
+Open the root of your initialized Spec Kit project, the folder containing `.specify`. Check the path with `Get-Location` in PowerShell 7 or `pwd` in Bash.
 
-<a id="example"></a>
-
-## One complete example
-
-1. Describe the bounded task and existing files. Do not silently widen scope.
-2. Use the following example in the agent chat. It is a prompt, not a shell command:
-
-~~~text
-$speckit-secure-development-status docs/security/secure-development/2026-10-23-example — inspect existing evidence only and explain the next action.
-~~~
-
-3. Baseline, delta, closure and image impact, plus technicalValidation, pilotAuthorization, projectAcceptance and generalRelease stay separate. Status writes no evidence.
-4. Check the result and recorded next action. Changes, repair, feature execution and delivery each need their applicable authority. A passing technical check is not human acceptance.
-
-Read-only installation check in the initialized target repository:
+Check the installation with these two terminal commands first. If the preset is missing, see [installation](../README.EN.md).
 
 ~~~text
 specify preset info secure-development-assurance-governance
 specify preset resolve secure-development-evidence-contract
 ~~~
 
-Resolve reports the selected template source; it does not fill in or execute that template.
+Expect `info` to show `secure-development-assurance-governance` at v0.1.13. `resolve` shows which source provides the template. Check that source before use. If it differs, check the project profile first.
+
+<a id="example"></a>
+
+## Worked example
+
+The sign-in process changed after review. Compare the reviewed version with the change. Request a new check of the affected part. The rules require `security-governance` 0.6.1 or later.
+
+Name an existing evidence directory; for review also name exactly one gate, context ID and mode.
+
+Example for your AI assistant chat. Replace sample paths and use only approved data.
+
+~~~text
+$speckit-secure-development-status docs/security/secure-development/2026-10-23-example — inspect existing evidence only and explain the next action.
+~~~
+
+**Check the result**
+
+Baseline, delta, closure and image impact, plus technicalValidation, pilotAuthorization, projectAcceptance and generalRelease stay separate. Status writes no evidence.
+
+Discuss open questions. Get the required approval before making changes or delivering work.
+
+Review `baseline` in the selected context before the first change.
+After verifying the bound manifest, the inventory reports missing files,
+version drift and binding errors by path. For example, a missing checklist
+and a changed project document are reported in the same run with exit code 2.
+An invalid manifest stops the check before it reads the referenced files.
+
+The project integration maintains sources and bindings. The validator leaves
+both intact. Extra related documents in the manifest need their own binding.
+Files outside the inventory remain untouched. Recheck after an authorized
+correction. A valid inventory still requires checking the gate outcome.
+Evaluate `delta`, `image-impact`, `closure` and human decisions separately.
 
 <a id="terms"></a>
 
 ## Terms and evidence
 
 - **Gate:** Named checkpoint: baseline, change, closure or image impact.
-- **Evidence-Matrix:** Map from evidence to checks, not an automatic seal of quality.
-- **Hashbindung:** A checksum binds evidence to one exact source state.
+- **Evidence matrix:** Map from evidence to checks, not an automatic seal of quality.
+- **Checksum binding:** A checksum binds evidence to one exact source state.
 
-Where the existing contract uses these values: Applicable means relevant, not passed; N/A needs a reason; Open needs the recorded next action and responsible person. This explanation adds no fields to existing schemas. Keep genuine historical evidence; never edit a hash or approval just to make a check pass.
+A checksum (hash) helps you detect changes to a file. Keep the original evidence. Where used, `Applicable` means relevant, `N/A` needs a reason and `Open` means unresolved. Record who will follow up and what they should do.
 
 <a id="routing"></a>
 
-## Stable routing and explicit actions
+## Commands and roles
 
-| Command | Declared role |
+A role describes the type of task. The table shows the assignments in [model-routing.json](../model-routing.json).
+
+| Command | Role |
 |---|---|
 | `speckit.secure-development-status` | `fast-mechanical` |
 | `speckit.secure-development-review` | `frontier-reasoning` |
 
-Roles describe tasks, not a model name or quality guarantee. Read the actual model-routing.json contract; generic examples such as coding-review do not override a stronger command requirement. The existing autonomous runner retains the strongest overlapping role, independently of installation priority. Merely installing a role contract does not switch a live chat or configure personal profiles.
-
-A model-free script check and an agent assessment are different activities. Model calls, including model-access preflights, can consume quota even when they are read-only. No probe or provider switch is authorized by this documentation. No new dynamic-routing implementation is included.
-
-Package version, schema version and historical field test are different facts. Earlier acceptance applies only to its recorded scope and source state.
+Installation leaves the model unchanged. Where roles overlap, the autonomous workflow uses the strongest required role. Priority orders templates. Even an access check can use quota and needs separate approval.
 
 <a id="help"></a>
 
-## Troubleshooting and safe next action
+## Troubleshooting
 
 Resolve missing contexts, expired reviews or hash drift. Do not rename evidence or invent approvals merely to pass.
 
-If a command or template is missing, inspect preset info and the manifest below. Check the documented minimum tools and enabled installation. Resolve ambiguity with the maintainer; do not change policy, disable validators or claim an unperformed test. A safety blocker remains a blocker.
+If a command is missing, compare the installed version with the package details. Ask your mentor if unsure. Keep the checks enabled.
 
-This language/accessibility pass targets CEFR B2 and applicable WCAG 2.2 AA. Static tests do not certify that target. Screen-reader, Braille and representative-user tests not actually performed remain unverified.
+The goals are clear language at CEFR B2 and the applicable WCAG 2.2 AA criteria. Check keyboard navigation and screen reader output. List any tests you could not perform.
 
 <a id="references"></a>
 
-## Templates and deeper reference
+## Sources and templates
 
 - [`secure-development-evidence-contract`](../templates/secure-development-evidence-contract.md)
 

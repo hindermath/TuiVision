@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "presetId": "parallel-autonomous-run-governance",
+  "packageVersion": "0.3.1",
+  "historicalPublicationVersion": "0.2.8",
+  "candidate_status": "Prepared",
+  "release_status": "NotEstablishedAtPreparation",
+  "sourceCommit": "604568c7c1cf87c11e7005a693afdf9f79fc2230",
+  "previousReleaseVersion": "0.3.0",
+  "externalPublicationEvidence": "https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance/releases/tag/v0.3.1",
+  "runtimeChanged": false,
+  "generatorSchemaChanged": false,
+  "changeKind": "WorkerSeriesTestRunspace",
+  "authorizationReference": "Maintainer approved the central test fix and v0.3.1 release for home-baseline PR 446.",
+  "preparedAt": "2026-12-27T11:49:38.149340+00:00"
+}

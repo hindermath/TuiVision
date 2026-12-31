@@ -18,9 +18,9 @@
     run records the explicit development override for native macOS execution.
 
 .PARAMETER AutonomousPresetPath
-    Lokaler Pfad zum Autonomous-Run-Governance-Preset v0.2.2 oder neuer.
+    Lokaler Pfad zum Autonomous-Run-Governance-Preset v0.7.0 oder neuer.
 
-    Local path to Autonomous Run Governance preset v0.2.2 or newer.
+    Local path to Autonomous Run Governance preset v0.7.0 or newer.
 
 .PARAMETER OutputRoot
     Optionales persistentes Ausgabeverzeichnis. Ohne Angabe wird ein
@@ -118,6 +118,7 @@ function Get-NativeSmokeWorker {
     )
 
     return [ordered]@{
+        documentationWrites = @('README.md')
         workerId = $WorkerId
         runId = [guid]::NewGuid().ToString()
         repository = $Repository

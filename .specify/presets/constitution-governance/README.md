@@ -1,13 +1,72 @@
-# Constitution Governance / Verfassungs-Governance
+# Constitution Governance
 
-Spec Kit Preset v0.1.6 fuer die Erstellung und Pflege von Verfassungen in
+<!-- current-package: 0.2.2 -->
+
+[Anleitung auf Deutsch](docs/user-guide.md) · [English overview](README.EN.md) · [English guide](docs/user-guide.EN.md)
+
+Erstelle oder prüfe die verbindlichen Regeln eines Projekts.
+
+<a id="preset-start"></a>
+
+## Einstieg / Getting started
+
+**v0.2.2** · Spec Kit `>=0.8.3` · Priorität / Priority **5**
+
+1. Öffne den Hauptordner deines Spec-Kit-Projekts mit `.specify`. Prüfe den Pfad mit `Get-Location` in PowerShell 7 oder `pwd` in Bash.
+2. Prüfe mit `specify preset list`, was bereits installiert ist. Wenn das Preset aufgelistet ist, vergleiche die Ausgabe von `specify preset info constitution-governance` mit der [Paketbeschreibung](preset.yml). Kläre vor dem Schreiben die Projektebene, die Registrierung und die übergeordneten Regeln.
+3. Fehlt das Preset, prüfe die Voraussetzungen und das freigegebene Archiv vor der [Installation](#preset-install). Ist es vorhanden, beginne mit dem [Beispiel](docs/user-guide.md#example).
+
+[Veröffentlichung](https://github.com/hindermath/spec-kit-preset-constitution-governance/releases) · [Versionshinweise v0.2.2](docs/release-0.2.2-validation.md)
+
+Installiere v0.2.2 erst, wenn die Version und ihr geprüftes Archiv auf der Release-Seite verfügbar sind.
+
+Install v0.2.2 only once the release page lists this version and its verified archive.
+
+**English**
+
+Create or check the rules that a project must follow. Start in the project folder containing `.specify`. Check `specify preset list` before installing. Confirm the project level, registration and parent rules before writing. [Follow the English instructions](README.EN.md) or [try the example](docs/user-guide.EN.md#example).
+
+## Technische Referenz / Technical reference
+
+Versionsangaben zu früheren Änderungen gelten für den jeweils genannten Stand. Das Paket und die installierte Version können voneinander abweichen.
+
+Earlier changes apply to the versions named there. Your installation may differ from this package.
+
+Spec Kit Preset v0.2.2 fuer die Erstellung und Pflege von Verfassungen in
 Level-0-, Level-1- und Level-2-Repositories. Es funktioniert auch nach der
 Registrierung eines extern erstellten Git-Repositories oder Forks. Der
 vorhandene Spec-Kit-Befehl `speckit.constitution` ist keine Voraussetzung.
 
-*Spec Kit preset v0.1.6 for creating and maintaining Level 0, 1 and 2
+*Spec Kit preset v0.2.2 for creating and maintaining Level 0, 1 and 2
 constitutions, including registered external Git repositories and forks. It
 does not require the core `speckit.constitution` command.*
+
+## Lokale Registrierung / Local registration (v0.2.0)
+
+DE: Nur für ausdrücklich isolierte Level-1/2-Projekte ohne Git-Remote.
+Wähle die vertrauenswürdigen Wurzeln selbst mit `--level0-root` und
+`--workspace-root`. Setze im Kontext `repositoryMode` auf `LocalRegistered`,
+`repositoryId` auf die eindeutige aktive ID und `registryCommit` auf den
+vollständigen geprüften Level-0-Commit. Übergib bei jedem Aufruf zusätzlich
+`--local-registered`. Die eingecheckten Zeilen für Ziel und gegebenenfalls
+Level-1-Eltern brauchen `registrationMode: LocalRegistered`, eindeutige
+relative Pfade und IDs und keine Remote- oder Fork-Angaben. Elternpfad,
+Commit und SHA-256 bleiben Pflicht. Bei Drift erneut prüfen und freigeben.
+Vorbereitete und nachträglich registrierte Projekte folgen denselben Regeln.
+Nie aus einem fehlenden Remote auf diesen Modus schließen. Für Forks
+`ExternalRegistered` mit geprüftem `origin` und `upstream` verwenden.
+
+EN: Only for explicitly isolated Level 1/2 projects without Git remotes.
+Choose trusted roots independently with `--level0-root` and `--workspace-root`.
+Set context `repositoryMode` to `LocalRegistered`, `repositoryId` to the unique
+active ID and `registryCommit` to the full reviewed Level 0 commit. Also pass
+`--local-registered` on every invocation. Committed target and applicable
+Level 1 parent rows need `registrationMode: LocalRegistered`, unique relative
+paths and IDs and no remote or fork metadata. Parent path, commit and SHA-256
+remain mandatory. Repeat review and approval on drift. Prepared and manually
+registered projects follow the same checks. Never infer this mode from a
+missing remote. Forks use `ExternalRegistered` with verified `origin` and
+`upstream`.
 
 ## Bestehendes Level-2-Paar übernehmen / Adopt an existing Level 2 pair
 
@@ -76,17 +135,21 @@ frontier reasoning role. Autonomous Run Governance can validate the full
 catalog before execution. The four command roles are unchanged, including
 the script-only status command.
 
+<a id="preset-install"></a>
+
 ## Installation / Installation
 
 ```bash
-specify preset add --from https://github.com/hindermath/spec-kit-preset-constitution-governance/archive/refs/tags/v0.1.6.zip --priority 5
+specify preset add --from https://github.com/hindermath/spec-kit-preset-constitution-governance/archive/refs/tags/v0.2.2.zip --priority 5
 specify preset list
 specify preset info constitution-governance
 specify preset resolve constitution-governance-draft
 ```
 
-The tag URL becomes valid only after the release. During development, install
-from an isolated source checkout or its candidate archive.
+Entwicklung in einer isolierten Quellkopie bleibt eine eigene Variante.
+
+For development, use a separate isolated source checkout.
+
 Der optionale lokale Secret-Scan-Hook wird mit `git config core.hooksPath
 .githooks` aktiviert und benoetigt `gitleaks`. / Enable the optional local
 secret-scan hook with the same command; it requires `gitleaks`.
@@ -99,8 +162,9 @@ secret-scan hook with the same command; it requires `gitleaks`.
    `--level0-root /abs/level0` und den vertrauenswuerdigen gemeinsamen
    Repository-Root als `--workspace-root /abs/workspace` separat angeben.
    Der Validator verlangt den exakten Registry-Pfad und gleicht
-   Registry-Zeile, Git-Commit, Repository-Pfad und `origin` ab; bei Forks
-   auch `upstream`. Der Level-0-Klon wird vom Bediener gewaehlt, nicht aus
+   Registry-Zeile, Git-Commit und Repository-Pfad ab. Bei `ExternalRegistered` prüft er auch
+   `origin`, bei Forks zusätzlich `upstream`. Für `LocalRegistered` gelten
+   die oben beschriebenen Prüfungen ohne Remote. Der Level-0-Klon wird vom Bediener gewaehlt, nicht aus
    der Projekt-Kontextdatei uebernommen. Die Registry liegt unter
    `scripts/config/agentic-workspace-fleet.json`.
 2. Die Addenda der installierten Presets mit `specify preset resolve
@@ -115,7 +179,7 @@ secret-scan hook with the same command; it requires `gitleaks`.
    --approved-preview-sha256 VORSCHAU_HASH` ausfuehren. Der zweite Hash aus
    `approvalSha256` bindet Zielrepository, Operation, beide Ausgangsdateien,
    Kontext, Parent, Registry und Addenda der Vorschau.
-   Auf Windows `pwsh -File scripts/constitution-governance.ps1` mit denselben
+   Auf Windows `pwsh -File .specify/presets/constitution-governance/scripts/constitution-governance.ps1` mit denselben
    Argumenten nutzen.
 6. `status` und `review` lesen; Update erfordert zusaetzlich
    `--expected-sha256` des aktuellen Root-Dokuments und eine hoehere Version.
@@ -126,8 +190,8 @@ and Review. Update additionally requires the existing root hash and a version
 increase. The preview hash binds the target repository, operation, current pair,
 context, parent and addenda. For Levels 1 and 2, select a trusted Level-0 checkout separately;
 its committed fleet registry and the separately selected workspace root bind
-the exact repository path, origin and fork
-upstream. The scripts do not invoke the core constitution command.*
+the exact repository path. ExternalRegistered also requires origin and, for forks,
+upstream. LocalRegistered uses the checks above without a remote. The scripts do not invoke the core constitution command.*
 
 ## Ergebnis / Result
 
@@ -217,3 +281,21 @@ source_dir="$PWD"
 cd /path/to/project
 CONSTITUTION_PROFILE_ROOT="$PWD/.specify/presets" python3 -m unittest discover -s "$source_dir/tests" -p test_routing.py
 ```
+
+## Einsatz und Feldtests / Practical use and field testing
+
+- **Praktischer Einsatz** — [TinyCalc][practice-1] und [Show-CommandTui400][practice-2] führen v0.1.5 als aktiviert.
+- **Feldtest** — [Szenario A][practice-field] (`NotCovered`) mit C# auf macOS 27.2, .NET SDK 11.0.100, `LocalImplementation`. Der Referenzbericht enthält keinen eigenen Verfassungstest.
+- **Kontinuierliche Verbesserung** — Nach Problemen mit lokalen Git-Quellen soll die Bindung an das übergeordnete Projekt separat geprüft werden. [Gegenproben im Runbook][practice-next-de]
+- **Aussagegrenzen** — Die Register belegen die Installation. Szenario A nennt keine getestete Preset-Version. Erstellung und Vererbung sind in diesem Bericht unbelegt.
+
+- **Practical use** — [TinyCalc][practice-1] and [Show-CommandTui400][practice-2] list v0.1.5 as enabled.
+- **Field testing** — [Scenario A][practice-field] (`NotCovered`) with C# on macOS 27.2, .NET SDK 11.0.100, `LocalImplementation`. The reference report contains no dedicated constitution test.
+- **Continuous improvement** — Following local Git origin issues, the next check should verify parent binding separately. [Runbook follow-up checks][practice-next-en]
+- **Evidence boundaries** — The registries establish installation. Scenario A does not identify the tested preset version. Creation and inheritance are unverified in this report.
+
+[practice-1]: https://github.com/hindermath/TinyCalc/blob/ccdd4c7e485866bc1f71e9214739cac19cf354e2/.specify/presets/.registry
+[practice-2]: https://github.com/hindermath/Show-CommandTui400/blob/23ea9610ebe285dbbf437d86482b57db2714759b/.specify/presets/.registry
+[practice-field]: https://github.com/hindermath/home-baseline/blob/13e2a2aea8d8a602f99ba8fcbbebb72129aa4f6b/docs/runbooks/preset-e2e/evidence/scenario-a-mac-b-csharp.md#evidence-coverage-limits
+[practice-next-de]: https://github.com/hindermath/home-baseline/blob/aee99015dae1104203b55abf166aa67f89993fd1/docs/runbooks/preset-e2e/README.md#gegenproben-aus-dem-gemeinsamen-ac-lauf
+[practice-next-en]: https://github.com/hindermath/home-baseline/blob/aee99015dae1104203b55abf166aa67f89993fd1/docs/runbooks/preset-e2e/README.md#follow-up-checks-from-the-joint-ac-run

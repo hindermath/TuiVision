@@ -18,7 +18,7 @@ historische Evidence-Aenderungen loesen keinen Live-Lauf aus.
 
 ## Voraussetzungen und Autoritaet
 
-- PowerShell 7.3 oder neuer, Node.js/npm, Git und .NET SDK 10;
+- PowerShell 7.3 oder neuer, Node.js/npm, Git und .NET SDK 11 sowie .NET-10-Laufzeit und -Zielpakete;
 - `agy`, `claude`, `codex`, `copilot` und `opencode` im `PATH`;
 - vorhandene interaktive Anmeldung in jedem Harness beziehungsweise Provider;
 - ein sauberer Kandidaten-Worktree;
@@ -123,7 +123,7 @@ Worktree `write_file(<physischer Pfad>)`; diese Freigabe schliesst Lesen ein
 und gilt ausschliesslich fuer die Sitzung.
 
 Der modellfreie Regressionstest dafuer lautet:
-`pwsh -NoProfile -File tests/test-live-smoke-dotnet.ps1` (.NET SDK 10).
+`pwsh -NoProfile -File tests/test-live-smoke-dotnet.ps1` (.NET SDK 11 sowie .NET-10-Laufzeit und -Zielpakete).
 
 Bei einem fehlgeschlagenen Versuch sichert der Runner vor dem Cleanup
 redigiertes stdout/stderr fuer Preflight, Agent, Build und Run, das geparste

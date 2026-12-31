@@ -111,6 +111,25 @@ does not create a new, unvalidated head.
 - Residual risk: `[risk]`
 - Out-of-scope follow-up: `[owner/path/trigger]`
 
+## Fortschritt / Progress
+
+DE: Lies den Status ohne Start, Schreibzugriff oder Bestätigung. Ergänze den gespeicherten
+Zustand um die belegte Aktivität im Bericht. `Pending` wartet auf Abhängigkeiten, `Running`
+arbeitet, `AwaitingEvidence` erwartet Nachweise, `AwaitingReview` eine unabhängige Prüfung
+und `AwaitingApproval` eine konkrete Entscheidung. `Retrying` verlangt eine laufende
+befristete Wiederholung. Trenne `PausedByUser`, `Blocked` und `Failed`. Bei technisch
+`Completed` bleibt die persönliche Abnahme gegebenenfalls `AwaitingAcceptance`. Benenne
+Beleg, letzte Aktion, Ursache und nächsten zulässigen Schritt. Der abgeleitete Wert erteilt
+keine Rechte.
+
+EN: Read status without launching, writing or approving. Report evidenced activity alongside
+stored state. `Pending` waits for prerequisites, `Running` executes, `AwaitingEvidence`
+needs evidence, `AwaitingReview` needs independent review and `AwaitingApproval` needs a
+specific decision. Use `Retrying` only during a bounded retry. Distinguish `PausedByUser`,
+`Blocked` and `Failed`. Technical `Completed` can still mean `AwaitingAcceptance` for
+personal acceptance. Give evidence, last action, cause and next permitted step. Derived
+progress grants no authority.
+
 ## Nutzungshilfe / Reader help
 
 DE: Genau einen ausdrücklich beauftragten Feature-Lauf kontrolliert durch seine Phasen führen. Diese Vorlage ist ein auszufüllender Starter, kein bestandener Nachweis. Vorhandene passende Evidence weiterverwenden.
@@ -122,3 +141,45 @@ EN: Guide one explicitly authorized feature run through controlled phases. This 
 Keep technical field names and states unchanged; never alter them just to pass.
 See the [English reader path](https://github.com/hindermath/spec-kit-preset-autonomous-run-governance/blob/main/docs/user-guide.EN.md)
 for introduction, terms, example, result and troubleshooting.
+
+## Übergabe / Handoff
+
+- Auftrag, Repo, Feature, Versuch / Request, repository, feature, attempt
+- Vorgänger und Eingabeprüfung / Predecessor and input digest
+- Werkzeug und beobachtete Version / Tool and actual version
+- Ergebnis, Nutzdatei, Roh- und normalisierter SHA-256 / Result, payload, raw and normalized SHA-256
+- Sollfälle, Start, Exitcode, Istfälle, Auslassungen, Fehler / Expected cases, start, exit code, executed cases, skips, failures
+- Technischer Abschluss und ggf. persönliche Entscheidung / Technical completion and any separately required human decision
+- Veröffentlichung und Bereinigung jeweils separat / Publication and cleanup separately
+
+## Optionale Laufstatistik / Optional run statistics
+
+DE: Bei aktivierter Laufstatistik pro Feature die stabile Lauf-, Serien- und
+Feature-ID, den erreichten Stand (gestartet, ausgeführt, abgeschlossen)
+und die SHA-256 des jeweiligen Nachweises sichern. Belege die Ausführung
+außerhalb einer Kampagne durch den geprüften Einzellauf. Bei Wiederaufnahme
+die Identität beibehalten. Ohne eindeutigen Modusbeleg bleibt der Modus offen.
+
+EN: When run statistics are enabled, retain stable run, series and feature IDs,
+the highest evidenced stage (started, executed, completed) and the SHA-256 of
+the supporting record. Document standalone execution outside a campaign with
+the reviewed individual run. Reuse the identity on resume. Leave the mode
+unknown if execution evidence is inconclusive.
+
+DE: Bei bloßem Start bleibt der Modus `unknown`. Ein geprüfter autonomer
+Einzellauf erhält `serial`, auch wenn ein unabhängiger Lauf zeitgleich
+arbeitet. Ein Abschluss nach Wiederaufnahme zählt für dieselbe Identität
+je einmal als `started`, `executed` und `completed`. Prüfe vor dem Aufräumen
+den Beleg am Original. Die Vorlage startet keine Messung.
+
+EN: Use `unknown` for a start alone. Use `serial` for a reviewed standalone
+autonomous execution, even if an independent run overlaps. Completion after
+resume contributes once each to `started`, `executed` and `completed` under
+the same identity. Verify the original evidence before cleanup. This template
+does not start measurement.
+
+## Dokumentation / Documentation
+
+Ausgangscommit, Planprüfung, Aufgaben, Entscheidung je Änderung, Endprüfung und Prüfsumme verknüpfen. Link starting commit, planning review, tasks, decision per change, final review and digest.
+
+`specs/<feature>/documentation-impact.json` · `documentationImpact` · `Verified`

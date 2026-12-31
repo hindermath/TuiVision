@@ -1,32 +1,38 @@
-# Architecture Governance Preset
+# Architecture Governance
 
-<!-- current-package: 0.6.6 -->
+<!-- current-package: 0.6.8 -->
 
-Paketkennung: **v0.6.6**. [Vorbereitung und Veröffentlichungsgrenze](docs/release-0.6.6-validation.md). Die Release-Seite und der externe Archivnachweis belegen die Veröffentlichung, nicht dieser Vorbereitungsstand. Frühere Versionsnachweise unten bleiben historisch.
+[Anleitung auf Deutsch](docs/user-guide.md) · [English overview](README.EN.md) · [English guide](docs/user-guide.EN.md)
 
-<span lang="en">Package identity: v0.6.6. The release page and external archive evidence prove publication, not this preparation snapshot. Earlier version records below remain historical.</span>
+Beschreibe, wie die Teile eines Systems zusammenarbeiten und warum du sie so verbindest.
 
-[Release-Abschluss und Verbesserungsprofil / Publication closeout and improvement profile](docs/release-0.6.4-validation.md).
+<a id="preset-start"></a>
 
-Der unten verlinkte Basispaket-Nachweis bleibt historisch; dieses Paket nimmt die Quellenkorrekturen als neue Version auf.
+## Einstieg / Getting started
 
-<span lang="en">The linked base-package evidence remains historical; this package includes the source corrections as a new version.</span>
+**v0.6.8** · Spec Kit `>=0.8.0` · Priorität / Priority **20**
 
-**Leserpfad / Reader path:** [Deutsch: Einstieg, Begriffe und Fehlerhilfe](docs/user-guide.md) · [English: start, terms and troubleshooting](docs/user-guide.EN.md).
+1. Öffne den Hauptordner deines Spec-Kit-Projekts mit `.specify`. Prüfe den Pfad mit `Get-Location` in PowerShell 7 oder `pwd` in Bash.
+2. Prüfe mit `specify preset list`, was bereits installiert ist. Wenn das Preset aufgelistet ist, vergleiche die Ausgabe von `specify preset info architecture-governance` mit der [Paketbeschreibung](preset.yml).
+3. Fehlt das Preset, prüfe die Voraussetzungen und das freigegebene Archiv vor der [Installation](#preset-install). Ist es vorhanden, beginne mit dem [Beispiel](docs/user-guide.md#example).
 
-Historisches Basispaket **v0.6.4**. Der [Release-Stand](https://github.com/hindermath/spec-kit-preset-architecture-governance/releases) wird getrennt geprüft; ein Commit auf main ist noch keine Veröffentlichung oder Installation.
+[Veröffentlichung](https://github.com/hindermath/spec-kit-preset-architecture-governance/releases) · [Versionshinweise v0.6.8](docs/release-0.6.8-validation.md) · [Früherer Nachweis v0.6.4](docs/release-0.6.4-validation.md)
 
-*Historical base package v0.6.4. The release page records actual publication separately; a main-branch commit is not publication or installation.*
+Installiere v0.6.8 erst, wenn die Version und ihr geprüftes Archiv auf der Release-Seite verfügbar sind.
 
+Install v0.6.8 only once the release page lists this version and its verified archive.
 
-Patch **0.6.4** liefert die verbesserte zweisprachige Einstiegs- und
-Kompositionsdokumentation. Verhalten und Berechtigungsgrenzen bleiben erhalten.
-[Release-Nachweis / Release record](docs/release-0.6.4-validation.md).
+**English**
 
-*Patch 0.6.4 packages the improved bilingual getting-started and composition
-guide. Behavior and authority boundaries remain unchanged.*
+Describe how parts of a system work together and why you connect them this way. Start in the project folder containing `.specify`. Check `specify preset list` before installing. [Follow the English instructions](README.EN.md) or [try the example](docs/user-guide.EN.md#example).
 
-Version: `0.6.5`
+## Technische Referenz / Technical reference
+
+Versionsangaben zu früheren Änderungen gelten für den jeweils genannten Stand. Das Paket und die installierte Version können voneinander abweichen.
+
+Earlier changes apply to the versions named there. Your installation may differ from this package.
+
+Version: `0.6.8`
 Status: Veröffentlichung über die Release-Seite prüfen / verify publication on the release page
 Priority: `20`
 Requires: Spec-Kit `>=0.8.0` (uses the `wrap` and `append` composition
@@ -170,18 +176,16 @@ integrations, and operating model.*
 
 ## Installation / Installation
 
+<a id="preset-install"></a>
+
 ### Veröffentlichter Tag / Published Tag
 
-v0.6.2 bindet die einzeilige Installation an das exakte aktuelle Tag-ZIP.
-Architektur- und regulatorische Inhalte bleiben gegenueber v0.6.1 unveraendert.
-Historische Tags und Archive bleiben erhalten; Release und Integration sind
-getrennte Nachweise. Siehe [Patch-Nachweis](docs/release-0.6.2-validation.md).
-*v0.6.2 binds the one-line installation command to its exact tag archive.
-Architecture and regulatory contents are unchanged from v0.6.1. Historical
-tags and archives remain immutable; release and integration are separate.*
+Prüfe das veröffentlichte Archiv für v0.6.8 vor der Installation. Der [frühere Nachweis für v0.6.2](docs/release-0.6.2-validation.md) gilt nur für die damalige Version.
+
+Check the published archive for v0.6.8 before installing. The earlier record covers v0.6.2 only.
 
 ```bash
-specify preset add --from https://github.com/hindermath/spec-kit-preset-architecture-governance/archive/refs/tags/v0.6.6.zip --priority 20
+specify preset add --from https://github.com/hindermath/spec-kit-preset-architecture-governance/archive/refs/tags/v0.6.8.zip --priority 20
 specify preset info architecture-governance
 ```
 
@@ -193,6 +197,10 @@ specify preset info architecture-governance
 ```
 
 ### Empfohlene Kombination / Recommended Composition
+
+Diese Auswahl zeigt ein Beispiel. Prüfe die für dein Projekt festgelegten Presets.
+
+This is an example selection. Check the presets chosen for your project.
 
 | Priority | Preset |
 |---:|---|
@@ -427,3 +435,19 @@ Security-Nachweis. EN: v0.6.1 clarifies existing architecture records without
 new template IDs, commands or schemas; Security owns applicability.
 
 [Quellenbindung, Grenzen und Pruefung / Sources, boundaries and checks](docs/regulatory-architecture-contract.md).
+
+## Einsatz und Feldtests / Practical use and field testing
+
+- **Praktischer Einsatz** — [TinyCalc][practice-1] und [Show-CommandTui400][practice-2] führen v0.6.6 als aktiviert.
+- **Feldtest** — [Szenario A][practice-field] (`Partial`) mit C# auf macOS 27.2, .NET SDK 11.0.100, `LocalImplementation`. Es gab lokale Architekturprüfungen für einzelne Features.
+- **Kontinuierliche Verbesserung** — Die Prüfanzahl allein lässt die Wirkung offen. Die nächste Prüfung sollte eine konkrete Architekturentscheidung belegen.
+- **Aussagegrenzen** — Die Register belegen die Installation. Szenario A nennt keine getestete Preset-Version. Die Einzelabnahme des Presets bleibt offen.
+
+- **Practical use** — [TinyCalc][practice-1] and [Show-CommandTui400][practice-2] list v0.6.6 as enabled.
+- **Field testing** — [Scenario A][practice-field] (`Partial`) with C# on macOS 27.2, .NET SDK 11.0.100, `LocalImplementation`. Local architecture reviews covered individual features.
+- **Continuous improvement** — Review counts leave the outcome unclear. The next check should document a specific architecture decision.
+- **Evidence boundaries** — The registries establish installation. Scenario A does not identify the tested preset version. Standalone preset acceptance remains open.
+
+[practice-1]: https://github.com/hindermath/TinyCalc/blob/ccdd4c7e485866bc1f71e9214739cac19cf354e2/.specify/presets/.registry
+[practice-2]: https://github.com/hindermath/Show-CommandTui400/blob/23ea9610ebe285dbbf437d86482b57db2714759b/.specify/presets/.registry
+[practice-field]: https://github.com/hindermath/home-baseline/blob/13e2a2aea8d8a602f99ba8fcbbebb72129aa4f6b/docs/runbooks/preset-e2e/evidence/scenario-a-mac-b-csharp.md#evidence-scoped-reviews

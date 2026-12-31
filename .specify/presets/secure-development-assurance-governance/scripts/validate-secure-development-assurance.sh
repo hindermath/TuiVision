@@ -379,38 +379,62 @@ validate_baseline_contract() {
   expected_ids="$(printf 'CL-%02d\n' {1..12})"
   [[ "$actual_ids" == "$expected_ids" ]] || die 'Checklisten-IDs müssen eindeutig CL-01 bis CL-12 entsprechen.'
 
-  "${SDA_JQ[@]}" -e '.baselineBinding.documentBindings | type == "array" and length > 0' "$baseline_file" >/dev/null ||
-    die 'baselineBinding.documentBindings fehlt.'
-  local duplicate_paths
-  duplicate_paths="$("${SDA_JQ[@]}" -r '.baselineBinding.documentBindings[].path // empty' "$baseline_file" | LC_ALL=C sort | uniq -d)"
-  [[ -z "$duplicate_paths" ]] || die "Doppelte Dokumentbindung: $duplicate_paths"
-
-  local expected_count binding_count
-  expected_count="$("${SDA_JQ[@]}" '1 + 1 + (.checklists | length) + (.relatedDocuments | length) + (.learningDocuments | length)' "$manifest_file")"
-  binding_count="$("${SDA_JQ[@]}" '.baselineBinding.documentBindings | length' "$baseline_file")"
-  [[ "$binding_count" -eq "$expected_count" ]] || die "Dokumentbindungen unvollständig: erwartet $expected_count, gefunden $binding_count."
-
-  while IFS=$'\t' read -r relative version kind; do
-    validate_relative_path "$relative" 'Manifest-Dokumentpfad'
-    local binding_count_for_path bound_version bound_hash full_path actual_hash
-    binding_count_for_path="$("${SDA_JQ[@]}" --arg path "$relative" '[.baselineBinding.documentBindings[] | select(.path == $path)] | length' "$baseline_file")"
-    [[ "$binding_count_for_path" -eq 1 ]] || die "Dokumentbindung fehlt oder ist doppelt: $relative"
-    bound_version="$("${SDA_JQ[@]}" -r --arg path "$relative" '.baselineBinding.documentBindings[] | select(.path == $path) | .version // empty' "$baseline_file")"
-    bound_hash="$("${SDA_JQ[@]}" -r --arg path "$relative" '.baselineBinding.documentBindings[] | select(.path == $path) | .normalizedSha256 // empty' "$baseline_file")"
-    [[ "$bound_version" == "$version" ]] || die "Versionsbindung stimmt nicht: $relative"
-    [[ "$bound_hash" =~ ^[0-9a-f]{64}$ ]] || die "Hashbindung ist ungültig: $relative"
-    full_path="$(resolve_confined_file "$(dirname "$manifest_file")/$relative" "$(dirname "$manifest_file")" 'Kontrolliertes Dokument')"
-    actual_hash="$(normalized_sha256 "$full_path")"
-    [[ "$actual_hash" == "$bound_hash" ]] || die "Dokument-Hashdrift: $relative"
-    validate_document_version "$full_path" "$relative" "$version" "$kind"
-  done < <("${SDA_JQ[@]}" -r '
-    [.guideline.path,.guideline.version,"guideline"],
-    [.compendium.path,.compendium.version,"compendium"],
-    (.checklists[] | [.path,.version,"checklist"]),
-    (.relatedDocuments[] | [.path,.version,"related"]),
-    (.learningDocuments[] | [.path,.version,"learning"])
-    | @tsv
-  ' "$manifest_file")
+  # DE: Erst das gebundene Manifest prüfen. Danach alle unabhängigen Dokumentbefunde sammeln.
+  # EN: Trust the bound manifest first, then collect independent document findings.
+  local inventory failed=0 doc_root relative version kind bound_hash full_path actual_hash
+  doc_root="$(dirname "$manifest_file")"
+  inventory="$("${SDA_JQ[@]}" -r --slurpfile evidence "$baseline_file" '
+    [(.guideline | {path,version,kind:"guideline"}),
+     (.compendium | {path,version,kind:"compendium"}),
+     (.checklists[] | {path,version,kind:"checklist"}),
+     (.relatedDocuments[] | {path,version,kind:"related"}),
+     (.learningDocuments[] | {path,version,kind:"learning"})] as $docs |
+    ($evidence[0].baselineBinding.documentBindings // []) as $bindings |
+    if ($bindings | type) != "array" then error("baselineBinding.documentBindings") else
+      ($docs[] | select((.path | type) != "string" or (.path | length) == 0 or (.version | type) != "string" or (.version | length) == 0) | ["invalid", .path]),
+      ($docs | group_by(.path)[] | select(length>1) | ["duplicate", .[0].path]),
+      ($bindings[] | .path as $path | select(all($docs[]; .path != $path)) | ["extra", $path]),
+      ($docs[] | . as $doc | [$bindings[] | select(.path == $doc.path)] as $matches |
+        [ .kind, .path, .version,
+          (if ($matches|length) != 1 then "binding"
+           elif ($matches[0].version != .version) then "version"
+           elif ($matches[0].normalizedSha256 | type) != "string" then "hash"
+           else $matches[0].normalizedSha256 end) ]),
+      ((.managedBinaryFiles + .managedReferenceFiles)[] | ["reference", .])
+    end | @tsv
+  ' "$manifest_file")" || die 'Dokumentinventar ungültig.'
+  while IFS=$'\t' read -r kind relative version bound_hash; do
+    case "$kind" in
+      invalid) printf 'Blocked: Manifest-Dokument ungültig: %s\n' "$relative" >&2; failed=1; continue ;;
+      duplicate) printf 'Blocked: Doppelter Dokumentpfad: %s\n' "$relative" >&2; failed=1; continue ;;
+      extra) printf 'Blocked: Unerwartete Dokumentbindung: %s\n' "$relative" >&2; failed=1; continue ;;
+      reference)
+        if ! (validate_relative_path "$relative" 'Verwalteter Referenzpfad' &&
+              resolve_confined_file "$doc_root/$relative" "$doc_root" 'Verwaltete Referenz' >/dev/null); then
+          failed=1
+        fi
+        continue ;;
+    esac
+    if ! (validate_relative_path "$relative" 'Manifest-Dokumentpfad'); then failed=1; continue; fi
+    if [[ -z "$version" ]]; then printf 'Blocked: Manifest-Version fehlt: %s\n' "$relative" >&2; failed=1; fi
+    if [[ "$bound_hash" == binding ]]; then
+      printf 'Blocked: Dokumentbindung fehlt oder ist doppelt: %s\n' "$relative" >&2; failed=1
+    elif [[ "$bound_hash" == version ]]; then
+      printf 'Blocked: Versionsbindung stimmt nicht: %s\n' "$relative" >&2; failed=1
+    elif [[ ! "$bound_hash" =~ ^[0-9a-f]{64}$ ]]; then
+      printf 'Blocked: Hashbindung ist ungültig: %s\n' "$relative" >&2; failed=1
+    fi
+    if ! full_path="$(resolve_confined_file "$doc_root/$relative" "$doc_root" 'Kontrolliertes Dokument')"; then
+      failed=1; continue
+    fi
+    if [[ "$bound_hash" =~ ^[0-9a-f]{64}$ ]]; then
+      if ! actual_hash="$(normalized_sha256 "$full_path")" || [[ "$actual_hash" != "$bound_hash" ]]; then
+        printf 'Blocked: Dokument-Hashdrift: %s\n' "$relative" >&2; failed=1
+      fi
+    fi
+    if ! (validate_document_version "$full_path" "$relative" "$version" "$kind"); then failed=1; fi
+  done <<< "$inventory"
+  [[ "$failed" == 0 ]] || die 'Baseline-Inventar unvollständig oder abweichend.'
 
   local ids_file compendium_ids_file
   ids_file="$(mktemp)"
@@ -436,11 +460,6 @@ validate_baseline_contract() {
   [[ "$(LC_ALL=C sort "$ids_file")" == "$(LC_ALL=C sort "$compendium_ids_file")" ]] || die 'Sammelbanddrift gegenüber den zwölf Einzelchecklisten.'
   validate_active_metadata "$compendium_file" "$compendium_path" '**Baseline-Version / Baseline version:**' "**Baseline-Version / Baseline version:** $baseline_version" '' 'embedded-baseline'
   rm -f "$ids_file" "$compendium_ids_file"
-
-  while IFS= read -r relative; do
-    validate_relative_path "$relative" 'Verwalteter Referenzpfad'
-    resolve_confined_file "$(dirname "$manifest_file")/$relative" "$(dirname "$manifest_file")" 'Verwaltete Referenz' >/dev/null
-  done < <("${SDA_JQ[@]}" -r '(.managedBinaryFiles + .managedReferenceFiles)[]' "$manifest_file")
 }
 
 validate_image_impact() {

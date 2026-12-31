@@ -1,5 +1,17 @@
 # Erste Kampagne / First Campaign
 
+„Preset 7“ meint Autonomous Run im jeweiligen Arbeitsprojekt, „Preset 8“ Parallel Autonomous Run im Koordinator. Das Beispiel verwendet 0.7.1 und 0.5.1. Die Prioritäten 70 und 80 ordnen Vorlagen. Jede Ausführung braucht eine eigene Berechtigung.
+
+“Preset 7” refers to Autonomous Run in each worker project and “Preset 8” to Parallel Autonomous Run in the coordinator. The example uses 0.7.1 and 0.5.1. Priorities 70 and 80 order templates. Running work requires separate authority.
+
+DE: Ab 0.4.0 je Worker oder Serienschritt `documentationWrites` angeben und [Dokumentationsnachweise prüfen](documentation-impact.md).
+
+EN: From 0.4.0 declare `documentationWrites` per worker or series step and [verify documentation evidence](documentation-impact.md).
+
+Ab 0.3.0 kann ein Worker mehrere Aufträge nacheinander im selben Arbeitsordner bearbeiten. [Serien einrichten und fortsetzen](worker-series.md).
+
+From 0.3.0 a worker can process ordered requests in the same worktree. [Configure and resume a series](worker-series.md).
+
 [Handbuch / Manual](README.md) | [Topologien / Topologies](topologies-and-scheduling.md)
 
 ## Deutsch
@@ -7,18 +19,20 @@
 ### Voraussetzungen
 
 1. Spec Kit `>=0.8.3` ist installiert.
-2. Preset 7 `>=0.2.2` ist in jedem Worker-Repository aktiv.
-3. Preset 8 `>=0.2.8` ist im Koordinatorprojekt aktiv.
+2. Preset 7 `>=0.7.0` ist in jedem Worker-Repository aktiv.
+3. Preset 8 `>=0.4.0` ist im Koordinatorprojekt aktiv.
 4. Jedes Repository ist ein Git-Worktree mit bekanntem sauberem Ausgangsstand.
 5. Manifest und Runner-Konfiguration enthalten keine Secrets.
 6. Delivery-Modus und Remote-Berechtigungen sind ausdruecklich delegiert.
 7. `maxConcurrency` liegt zwischen `1` und `3`.
 
-### Installationsreihenfolge
+### Installationsreihenfolge nach Archivfreigabe / Install after archive release
 
 ```bash
-specify preset add --from https://github.com/hindermath/spec-kit-preset-autonomous-run-governance/archive/refs/tags/v0.4.12.zip --priority 70
-specify preset add --from https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance/archive/refs/tags/v0.2.13.zip --priority 80
+# Je Arbeitsprojekt / In each worker project
+specify preset add --from https://github.com/hindermath/spec-kit-preset-autonomous-run-governance/archive/refs/tags/v0.7.0.zip --priority 70
+# Im Koordinatorprojekt / In the coordinator project
+specify preset add --from https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance/archive/refs/tags/v0.5.1.zip --priority 80
 ```
 
 ```bash
@@ -91,8 +105,8 @@ Parallelitaet, Runner-Familien, Stop-Status und naechsten exakten Schritt.
 
 ### Prerequisites
 
-Spec Kit `>=0.8.3`, Preset 7 `>=0.2.2` in every worker repository, and Preset
-8 `>=0.2.8` in the coordinator project are required. Repositories have known
+Spec Kit `>=0.8.3`, Preset 7 `>=0.7.0` in every worker repository, and Preset
+8 `>=0.4.0` in the coordinator project are required. Repositories have known
 clean bases, manifest and local runners contain no secrets, authority is
 explicit, and `maxConcurrency` is between `1` and `3`.
 

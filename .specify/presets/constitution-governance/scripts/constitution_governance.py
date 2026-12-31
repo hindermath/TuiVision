@@ -239,6 +239,7 @@ def git_value(repo, *args):
         ("rev-parse", "--is-inside-work-tree"),
         ("rev-parse", "HEAD"),
         ("rev-parse", "--is-shallow-repository"),
+        ("remote",),
         ("remote", "get-url", "origin"),
         ("remote", "get-url", "upstream"),
     }
@@ -440,6 +441,23 @@ def normative_must_rules(data):
     return [line for line in active_markdown_lines(data) if re.search(r"\bMUST\b", line)]
 
 
+def verify_local_row(row, entries, repo, workspace_root):
+    """Only explicit, unambiguous local rows may replace origin verification."""
+    repo_id = row.get("id")
+    if (row.get("registrationMode") != "LocalRegistered" or
+            not isinstance(repo_id, str) or not repo_id or repo_id != repo_id.strip() or
+            any(row.get(k) not in (None, "") for k in ("remote", "upstreamUrl", "upstream")) or
+            row.get("externalKind") not in (None, "Manual") or git_value(repo, "remote")):
+        fail("local registration requires an ID and no remotes or fork", "NeedsClarification")
+    active = [r for r in entries if isinstance(r, dict) and r.get("active") is True]
+    def same_path(r):
+        path = r.get("path")
+        return isinstance(path, str) and Path(os.path.normpath(workspace_root / path)) == repo
+    if (sum(r.get("id") == repo_id for r in active) != 1 or
+            sum(same_path(r) for r in active) != 1):
+        fail("local repository ID or path is ambiguous", "NeedsClarification")
+
+
 def verify_registration(repo, level0_root, workspace_root, obj):
     if level0_root is None or not level0_root.is_absolute() or has_link_component(level0_root):
         fail("trusted Level-0 root must be supplied separately", "NeedsClarification")
@@ -462,7 +480,12 @@ def verify_registration(repo, level0_root, workspace_root, obj):
         fail("invalid Level-0 repository registry", "NeedsClarification")
     if not isinstance(entries, list):
         fail("invalid Level-0 repository registry", "NeedsClarification")
-    if not matches_committed(registry_bytes, committed_bytes(level0_root, relative.as_posix(), limit=MIB)):
+    local = obj["repositoryMode"] == "LocalRegistered"
+    revision = git_value(level0_root, "rev-parse", "HEAD")
+    if local and (revision != obj.get("registryCommit") or
+                  Path(git_value(level0_root, "rev-parse", "--show-toplevel")).resolve() != level0_root.resolve()):
+        fail("trusted registry root or commit differs", "NeedsClarification")
+    if not matches_committed(registry_bytes, committed_bytes(level0_root, relative.as_posix(), revision, limit=MIB)):
         fail("Level-0 registry has uncommitted changes", "NeedsClarification")
     matching = []
     for row in entries:
@@ -479,8 +502,12 @@ def verify_registration(repo, level0_root, workspace_root, obj):
     row = matching[0]
     if Path(git_value(repo, "rev-parse", "--show-toplevel")).resolve() != repo.resolve():
         fail("repository Git top-level differs from trusted workspace path", "NeedsClarification")
-    validated_origin = git_value(repo, "remote", "get-url", "origin")
-    if validated_origin != row.get("remote"):
+    if local:
+        verify_local_row(row, entries, repo, workspace_root)
+        if obj.get("repositoryId") != row.get("id"):
+            fail("local repository ID differs from registry", "NeedsClarification")
+    validated_origin = None if local else git_value(repo, "remote", "get-url", "origin")
+    if not local and validated_origin != row.get("remote"):
         fail("repository origin differs from Level-0 registry", "NeedsClarification")
     validated_upstream = None
     if obj["repositoryMode"] == "ExternalRegistered":
@@ -501,8 +528,9 @@ def verify_registration(repo, level0_root, workspace_root, obj):
             fail("Level-1 parent must be selected Level-0 constitution", "NeedsClarification")
         parent_identity = trusted_root_identity(parent_path.parent)
     else:
-        parent_rel = str(Path(row["path"]).parent)
-        parent_rows = [item for item in entries if isinstance(item, dict) and item.get("path") == parent_rel
+        parent_rel = Path(row["path"]).parent.as_posix()
+        parent_rows = [item for item in entries if isinstance(item, dict) and isinstance(item.get("path"), str)
+                       and Path(item["path"]).as_posix() == parent_rel
                        and item.get("level") == 1 and item.get("active") is True]
         expected_parent = repo.parent
         if len(parent_rows) != 1 or declared_parent != parent_path or workspace_root / parent_rel != expected_parent:
@@ -511,11 +539,14 @@ def verify_registration(repo, level0_root, workspace_root, obj):
         if Path(git_value(expected_parent, "rev-parse", "--show-toplevel")).resolve() != expected_parent.resolve():
             fail("Level-2 parent Git top-level differs from trusted workspace path", "NeedsClarification")
         parent_row = parent_rows[0]
-        validated_parent_origin = git_value(parent_path.parent, "remote", "get-url", "origin")
-        if validated_parent_origin != parent_row.get("remote"):
+        if local:
+            verify_local_row(parent_row, entries, expected_parent, workspace_root)
+        else:
+            validated_parent_origin = git_value(expected_parent, "remote", "get-url", "origin")
+        if not local and validated_parent_origin != parent_row.get("remote"):
             fail("Level-1 parent origin differs from registry", "NeedsClarification")
     registry_commit = git_value(level0_root, "rev-parse", "HEAD")
-    if (trusted_root_identity(level0_root) != level0_identity or
+    if (revision != registry_commit or trusted_root_identity(level0_root) != level0_identity or
             trusted_root_identity(workspace_root) != workspace_identity or
             trusted_root_identity(parent_path.parent) != parent_identity):
         fail("selected trust root changed during validation", "NeedsClarification")
@@ -531,7 +562,7 @@ def verify_registration(repo, level0_root, workspace_root, obj):
             if parent_row is not None else None}
 
 
-def context_from(path, repo, level0_root, workspace_root=None):
+def context_from(path, repo, level0_root, workspace_root=None, local_registered=False):
     data = safe_file(path, MAX_CONTEXT)
     if data is None:
         fail("context file missing")
@@ -543,7 +574,12 @@ def context_from(path, repo, level0_root, workspace_root=None):
         fail("context must be a JSON object", "NeedsClarification")
     if obj.get("schemaVersion") != "1.0" or obj.get("level") not in (0, 1, 2):
         fail("invalid context schema or level", "NeedsClarification")
-    if obj.get("repositoryMode") not in ("ManagedHierarchy", "ExternalRegistered"):
+    if local_registered != (obj.get("repositoryMode") == "LocalRegistered"):
+        fail("local mode requires both LocalRegistered and --local-registered", "NeedsClarification")
+    if local_registered and (type(obj["level"]) is not int or obj["level"] == 0 or
+                             obj.get("externalKind") not in (None, "Manual") or obj.get("upstreamUrl")):
+        fail("local registration requires a non-fork Level 1 or 2", "NeedsClarification")
+    if obj.get("repositoryMode") not in ("ManagedHierarchy", "ExternalRegistered", "LocalRegistered"):
         fail("repository mode missing", "NeedsClarification")
     for key in ("projectName", "purpose", "audience", "ratified"):
         if not isinstance(obj.get(key), str) or not obj[key].strip():
@@ -1312,6 +1348,8 @@ def main():
                         help="Operator-selected trusted Level-0 source checkout, required for levels 1 and 2")
     parser.add_argument("--workspace-root", type=Path,
                         help="Operator-selected trusted workspace root, required for levels 1 and 2")
+    parser.add_argument("--local-registered", action="store_true",
+                        help="Explicitly confirm LocalRegistered mode for isolated repositories without remotes")
     parser.add_argument("--candidate", type=Path)
     parser.add_argument("--adopt-legacy", action="store_true",
                         help="Explicit update of an unmarked, committed Level 2 pair")
@@ -1333,7 +1371,7 @@ def main():
             pinned_roots = _pin_windows_validation_roots(repo, args.context,
                                                          args.level0_root, args.workspace_root)
         approved_repo_identity = _repository_identity(repo)
-        ctx = context_from(args.context, repo, args.level0_root, args.workspace_root)
+        ctx = context_from(args.context, repo, args.level0_root, args.workspace_root, args.local_registered)
         ctx["_repoIdentity"] = _repository_identity(repo)
         if ctx["_repoIdentity"] != approved_repo_identity:
             fail("repository changed during validation", "NeedsClarification")
@@ -1398,7 +1436,7 @@ def main():
                     fail("parent changed before apply")
                 payload = candidate.rstrip(b"\n") + b"\n\n" + marker(ctx)
                 def preflight():
-                    observed = context_from(args.context, repo, args.level0_root, args.workspace_root)
+                    observed = context_from(args.context, repo, args.level0_root, args.workspace_root, args.local_registered)
                     observed["_repoIdentity"] = _repository_identity(repo)
                     if observed != {key: value for key, value in ctx.items() if key != "addenda"}:
                         fail("context or registration changed during apply")

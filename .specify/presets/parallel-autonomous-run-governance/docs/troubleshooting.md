@@ -1,5 +1,9 @@
 # Fehlersuche / Troubleshooting
 
+DE: Ab 0.4.0 je Worker oder Serienschritt `documentationWrites` angeben und [Dokumentationsnachweise prüfen](documentation-impact.md).
+
+EN: From 0.4.0 declare `documentationWrites` per worker or series step and [verify documentation evidence](documentation-impact.md).
+
 [Handbuch / Manual](README.md) | [Kompatibilitaet / Compatibility](compatibility.md)
 
 ## Deutsch
@@ -9,7 +13,7 @@
 Symptom:
 
 ```text
-autonomous-run-governance >= 0.2.2 fehlt oder ist deaktiviert
+autonomous-run-governance >= 0.7.0 fehlt oder ist deaktiviert
 ```
 
 Pruefe im betroffenen Worker-Repository:

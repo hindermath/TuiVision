@@ -23,7 +23,7 @@ function Assert-ReleaseStatus {
     $script:releaseChecks++
 }
 function Test-ReleasePreparation {
-    param($Value, [string]$Id, [string]$PackageVersion, [string]$HistoricalVersion, [bool]$MetadataCorrection)
+    param($Value, [string]$Id, [string]$PackageVersion, [string]$HistoricalVersion, [bool]$RuntimeChanged)
     try {
         $null = [DateTimeOffset]::Parse([string]$Value.preparedAt, [Globalization.CultureInfo]::InvariantCulture)
         return $Value.schemaVersion -eq 1 -and $Value.presetId -ceq $Id -and
@@ -35,9 +35,9 @@ function Test-ReleasePreparation {
             $Value.sourceCommit -cmatch '^[a-f0-9]{40}$' -and
             $Value.externalPublicationEvidence -ceq
                 "https://github.com/hindermath/spec-kit-preset-$Id/releases/tag/v$PackageVersion" -and
-            $Value.runtimeChanged -is [bool] -and $Value.runtimeChanged -eq $MetadataCorrection -and
-            (-not $MetadataCorrection -or ($Value.metadataCorrectionApproved -is [bool] -and
-                $Value.metadataCorrectionApproved -and -not [string]::IsNullOrWhiteSpace($Value.authorizationReference))) -and
+            $Value.runtimeChanged -is [bool] -and $Value.runtimeChanged -eq $RuntimeChanged -and
+            ($Value.changeKind -ceq 'DocumentationPatch' -and $Value.previousReleaseVersion -ceq '0.6.0' -and
+                -not [string]::IsNullOrWhiteSpace($Value.authorizationReference)) -and
             $Value.generatorSchemaChanged -is [bool] -and -not $Value.generatorSchemaChanged
     } catch { return $false }
 }
@@ -102,20 +102,23 @@ $id = [regex]::Match($manifest, '(?m)^  id: "([^"]+)"').Groups[1].Value
 $packageVersion = [regex]::Match($manifest, '(?m)^  version: "([^"]+)"').Groups[1].Value
 $fixture = Get-Content (Join-Path $PSScriptRoot 'fixtures/documentation-package.json') -Raw | ConvertFrom-Json
 $version = $fixture.publicationEvidenceVersion
-$expectedMetadataCorrection = $id -cin @('intake-authoring-governance', 'intake-sequencing-governance')
-if ($packageVersion -ceq '0.4.6') { $expectedMetadataCorrection = $false }
+$expectedRuntimeChange = $id -ceq 'agent-parity-governance' -and $packageVersion -ceq '0.6.0'
+Assert-ReleaseStatus ($id -ceq 'agent-parity-governance' -and $packageVersion -ceq '0.6.1' -and (Test-Path -LiteralPath (Join-Path $root 'scripts/check-documentation-parity.py') -PathType Leaf)) 'standalone parity verifier'
 Assert-ReleaseStatus ($fixture.version -ceq $packageVersion -and [version]$version -lt [version]$packageVersion) 'explicit earlier publication record, not current-package publication'
 $preparation = Get-Content (Join-Path $root "docs/release-$packageVersion-preparation.json") -Raw | ConvertFrom-Json
 Assert-ReleaseStatus ($preparation.presetId -ceq $id -and $preparation.packageVersion -ceq $packageVersion -and
     $preparation.historicalPublicationVersion -ceq $version -and $preparation.candidate_status -ceq 'Prepared' -and
-    $preparation.release_status -ceq 'NotEstablishedAtPreparation' -and $preparation.runtimeChanged -eq $expectedMetadataCorrection -and
+    $preparation.release_status -ceq 'NotEstablishedAtPreparation' -and $preparation.runtimeChanged -eq $expectedRuntimeChange -and
     -not $preparation.generatorSchemaChanged) 'preparation is separate from actual publication'
-Assert-ReleaseStatus (Test-ReleasePreparation $preparation $id $packageVersion $version $expectedMetadataCorrection) 'strict preparation binding'
+Assert-ReleaseStatus (Test-ReleasePreparation $preparation $id $packageVersion $version $expectedRuntimeChange) 'strict preparation binding'
 foreach ($mutate in @(
     { param($x) $x.packageVersion = '99.99.99' },
     { param($x) $x.historicalPublicationVersion = '99.99.99' },
     { param($x) $x.candidate_status = 'Published' },
     { param($x) $x.release_status = 'Published' },
+    { param($x) $x.changeKind = 'WorkflowGuidance' },
+    { param($x) $x.previousReleaseVersion = '0.4.0' },
+    { param($x) $x.authorizationReference = ' ' },
     { param($x) $x.runtimeChanged = -not $x.runtimeChanged },
     { param($x) $x.generatorSchemaChanged = 'false' },
     { param($x) $x.sourceCommit = 'invalid' },
@@ -124,7 +127,7 @@ foreach ($mutate in @(
 )) {
     $copy = $preparation | ConvertTo-Json | ConvertFrom-Json
     & $mutate $copy
-    Assert-ReleaseStatus (-not (Test-ReleasePreparation $copy $id $packageVersion $version $expectedMetadataCorrection)) 'false preparation/publication fixture rejected'
+    Assert-ReleaseStatus (-not (Test-ReleasePreparation $copy $id $packageVersion $version $expectedRuntimeChange)) 'false preparation/publication fixture rejected'
 }
 $sourceCommit = @(& git -C $root rev-parse --verify "$($preparation.sourceCommit)^{commit}" 2>$null)
 Assert-ReleaseStatus ($LASTEXITCODE -eq 0 -and $sourceCommit.Count -eq 1 -and

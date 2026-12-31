@@ -31,21 +31,21 @@ Workspace-Familie ist:
 
 | Preset-ID | Name | Version | Priorität |
 |---|---|---:|---:|
-| `constitution-governance` | Constitution Governance | `v0.1.6` | `5` |
-| `security-governance` | Security Governance | `v0.7.5` | `10` |
-| `secure-development-assurance-governance` | Secure Development Assurance Governance | `v0.1.11` | `15` |
-| `architecture-governance` | Architecture Governance | `v0.6.6` | `20` |
-| `isaqb-architecture-governance` | iSAQB Architecture Governance | `v0.2.6` | `30` |
-| `a11y-governance` | A11Y Governance | `v0.4.7` | `40` |
-| `cross-platform-governance` | Cross-Platform Governance | `v0.2.6` | `50` |
-| `agent-parity-governance` | Agent Parity Governance | `v0.4.6` | `60` |
-| `model-routing-governance` | Model Routing Governance | `v0.2.9` | `61` |
-| `intake-authoring-governance` | Intake Authoring Governance | `v0.3.14` | `64` |
-| `intake-review-governance` | Intake Review Governance | `v0.2.9` | `65` |
-| `intake-sequencing-governance` | Intake Sequencing Governance | `v0.2.14` | `66` |
-| `autonomous-run-governance` | Autonomous Run Governance | `v0.4.12` | `70` |
-| `parallel-autonomous-run-governance` | Parallel Autonomous Run Governance | `v0.2.13` | `80` |
-| `project-statistics-governance` | Project Statistics Governance | `v0.1.5` | `90` |
+| `constitution-governance` | Constitution Governance | `v0.2.2` | `5` |
+| `security-governance` | Security Governance | `v0.7.7` | `10` |
+| `secure-development-assurance-governance` | Secure Development Assurance Governance | `v0.1.13` | `15` |
+| `architecture-governance` | Architecture Governance | `v0.6.8` | `20` |
+| `isaqb-architecture-governance` | iSAQB Architecture Governance | `v0.2.7` | `30` |
+| `a11y-governance` | A11Y Governance | `v0.4.10` | `40` |
+| `cross-platform-governance` | Cross-Platform Governance | `v0.2.9` | `50` |
+| `agent-parity-governance` | Agent Parity Governance | `v0.6.1` | `60` |
+| `model-routing-governance` | Model Routing Governance | `v0.3.2` | `61` |
+| `intake-authoring-governance` | Intake Authoring Governance | `v0.3.17` | `64` |
+| `intake-review-governance` | Intake Review Governance | `v0.2.12` | `65` |
+| `intake-sequencing-governance` | Intake Sequencing Governance | `v0.4.1` | `66` |
+| `autonomous-run-governance` | Autonomous Run Governance | `v0.7.1` | `70` |
+| `parallel-autonomous-run-governance` | Parallel Autonomous Run Governance | `v0.5.1` | `80` |
+| `project-statistics-governance` | Project Statistics Governance | `v0.1.8` | `90` |
 
 
 Authoring erzeugt aus ausdruecklich benannten geordneten UTF-8-Quellen genau
@@ -140,7 +140,7 @@ begründete Ausnahme dokumentiert ist. Nach Installation oder Update prüfen:
 `specify preset info <id>` und bei Template-Fragen `specify preset resolve
 <template>`. `.specify/presets/` wird committed, `.specify/presets/.cache/`
 nicht. Alle acht Presets erzeugen oder verlangen audit-ready Spec-Kit-Run-Evidenz mit `Applicable` / `N/A` / `Open`, Begruendung, Evidenzpfad, Reviewer, Restrisiko und Follow-up.
-`parallel-autonomous-run-governance` v0.2.13 ist eigenstaendig veroeffentlicht;
+`parallel-autonomous-run-governance` v0.5.1 ist eigenstaendig veroeffentlicht;
 v0.2.2 wurde mit `github/spec-kit#3591` fuer den Community-Katalog eingereicht.
 Bei jeder Preset-Version oder Prioritätsänderung zuerst die zentrale Matrix
 aktualisieren und danach README-Tabellen, Constitution, Agenten-Dateien und
@@ -200,21 +200,21 @@ zero-write values. A partial proof is not a full regression pass.
 
 | Preset ID | Name | Version | Priority |
 |---|---|---:|---:|
-| `constitution-governance` | Constitution Governance | `v0.1.6` | `5` |
-| `security-governance` | Security Governance | `v0.7.5` | `10` |
-| `secure-development-assurance-governance` | Secure Development Assurance Governance | `v0.1.11` | `15` |
-| `architecture-governance` | Architecture Governance | `v0.6.6` | `20` |
-| `isaqb-architecture-governance` | iSAQB Architecture Governance | `v0.2.6` | `30` |
-| `a11y-governance` | A11Y Governance | `v0.4.7` | `40` |
-| `cross-platform-governance` | Cross-Platform Governance | `v0.2.6` | `50` |
-| `agent-parity-governance` | Agent Parity Governance | `v0.4.6` | `60` |
-| `model-routing-governance` | Model Routing Governance | `v0.2.9` | `61` |
-| `intake-authoring-governance` | Intake Authoring Governance | `v0.3.14` | `64` |
-| `intake-review-governance` | Intake Review Governance | `v0.2.9` | `65` |
-| `intake-sequencing-governance` | Intake Sequencing Governance | `v0.2.14` | `66` |
-| `autonomous-run-governance` | Autonomous Run Governance | `v0.4.12` | `70` |
-| `parallel-autonomous-run-governance` | Parallel Autonomous Run Governance | `v0.2.13` | `80` |
-| `project-statistics-governance` | Project Statistics Governance | `v0.1.5` | `90` |
+| `constitution-governance` | Constitution Governance | `v0.2.2` | `5` |
+| `security-governance` | Security Governance | `v0.7.7` | `10` |
+| `secure-development-assurance-governance` | Secure Development Assurance Governance | `v0.1.13` | `15` |
+| `architecture-governance` | Architecture Governance | `v0.6.8` | `20` |
+| `isaqb-architecture-governance` | iSAQB Architecture Governance | `v0.2.7` | `30` |
+| `a11y-governance` | A11Y Governance | `v0.4.10` | `40` |
+| `cross-platform-governance` | Cross-Platform Governance | `v0.2.9` | `50` |
+| `agent-parity-governance` | Agent Parity Governance | `v0.6.1` | `60` |
+| `model-routing-governance` | Model Routing Governance | `v0.3.2` | `61` |
+| `intake-authoring-governance` | Intake Authoring Governance | `v0.3.17` | `64` |
+| `intake-review-governance` | Intake Review Governance | `v0.2.12` | `65` |
+| `intake-sequencing-governance` | Intake Sequencing Governance | `v0.4.1` | `66` |
+| `autonomous-run-governance` | Autonomous Run Governance | `v0.7.1` | `70` |
+| `parallel-autonomous-run-governance` | Parallel Autonomous Run Governance | `v0.5.1` | `80` |
+| `project-statistics-governance` | Project Statistics Governance | `v0.1.8` | `90` |
 
 Authoring creates one intake
 and receipt from explicit ordered UTF-8 sources without starting a downstream
@@ -300,7 +300,7 @@ update, verify with `install-spec-kit-governance-presets.* --check-only` /
 `-CheckOnly`, `specify preset list`, `specify preset info <id>`, and for template questions
 `specify preset resolve <template>`. Commit `.specify/presets/`, but not
 `.specify/presets/.cache/`. All eight presets produce or require audit-ready Spec-Kit run evidence with `Applicable` / `N/A` / `Open`, rationale, evidence path, reviewer, residual risk, and follow-up.
-`parallel-autonomous-run-governance` v0.2.13 is published independently;
+`parallel-autonomous-run-governance` v0.5.1 is published independently;
 v0.2.2 was submitted to the community catalog as `github/spec-kit#3591`.
 For every preset version or priority change, update the central matrix first,
 then review README tables, constitution, agent guidance files, and templates

@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "presetId": "intake-review-governance",
+  "packageVersion": "0.2.10",
+  "historicalPublicationVersion": "0.2.6",
+  "candidate_status": "Prepared",
+  "release_status": "NotEstablishedAtPreparation",
+  "sourceCommit": "53bc9f6eeb84b1a51b8967a2c9e45e9be210c021",
+  "previousReleaseVersion": "0.2.9",
+  "externalPublicationEvidence": "https://github.com/hindermath/spec-kit-preset-intake-review-governance/releases/tag/v0.2.10",
+  "runtimeChanged": false,
+  "generatorSchemaChanged": false,
+  "changeKind": "WorkflowGuidance",
+  "authorizationReference": "Approved generic preset implementation and PR preparation, 2026-12-27. No release authority.",
+  "preparedAt": "2026-12-27T00:57:42.689212+01:00"
+}

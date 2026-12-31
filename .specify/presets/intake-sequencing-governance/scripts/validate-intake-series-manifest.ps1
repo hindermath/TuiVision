@@ -6,6 +6,10 @@ Validiert ein Intake-Serienmanifest ohne Schreibzugriff.
 Prueft UTF-8, Pfade, Hashes, Lifecycle, Roots und typisierte Kanten mit dem
 portablen Validator. Validates UTF-8, paths, hashes, lifecycle, roots, and
 typed edges without modifying files.
+DE: Bei requireHandoffs werden Originalbytes aller abgeschlossenen Ergebnisse
+über handoffPath und handoffSha256 geprüft. ISG010 meldet Abweichungen.
+EN: With requireHandoffs, verify raw bytes for every completed output using
+handoffPath and handoffSha256. ISG010 identifies invalid handoffs.
 
 .PARAMETER File
 Pfad zum Manifest. Path to the manifest.

@@ -1,13 +1,13 @@
 {
   "id": "parallel-autonomous-run-governance",
-  "version": "0.2.13",
+  "version": "0.5.1",
   "priority": 80,
   "readers": [
     "docs/user-guide.md",
     "docs/user-guide.EN.md",
     "docs/documentation-closeout.md"
   ],
-  "sourceBaseCommit": "8d5f9b46105740d9efe45461fb6e4c04487dcf5d",
+  "sourceBaseCommit": "ea14d652c4da04575c43dc2f5f11d1caafea6794",
   "preserveHistoricalEvidence": true,
   "publicationEvidenceVersion": "0.2.8"
 }

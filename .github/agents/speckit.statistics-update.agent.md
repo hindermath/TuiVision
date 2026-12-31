@@ -22,6 +22,23 @@ tools, fetch history, stash, commit, push, merge or grant human approvals.
 Reference estimates remain opt-in and are not measured AI productivity.
 Follow the resolved `project-statistics-contract`.
 
+## Messgrenzen / Measurement boundaries
+
+DE: Ergänze den Laufbericht getrennt vom Git-Ledger um Lauf-, Worker-, Schritt- und
+Versuchs-ID, Basis-Commit und Hash des uncommitteten Diffs. Trenne Produktarbeit von
+generierten Nachweisen. Erfasse Start, Ende, aktive Intervalle, Wartezeiten, Prüfhalt,
+Wiederholung mit Ursache und endgültigen Fehler jeweils gesondert. Bilde für die Gesamtdauer
+die Vereinigung überlappender Intervalle und weise Worker-Zeit separat aus. Unbekannte
+Zeiten bleiben offen. Zähle pro Schritt nur einen Abschluss. Eine Messkopie oder ein Commit
+benötigt eigene Befugnis.
+
+EN: In the run report, separately from the Git ledger, record run, worker, step and attempt
+IDs, base commit and uncommitted diff digest. Separate product work from generated evidence.
+Distinguish start, finish, active intervals, waiting, planned gates, retries with cause and
+terminal failure. Use the union of overlapping intervals for total elapsed activity and show
+worker time separately. Leave unknown times open. Count one completion per step. A
+measurement copy or commit needs distinct authority.
+
 ## Nutzungshilfe / Reader help
 
 DE: Reproduzierbare Projekttransparenz aus Git-Daten zeigen, nicht KI-Produktivität messen. Diese Command-Erklärung ändert keine Berechtigungen oder Voraussetzungen.

@@ -63,6 +63,40 @@ states are errors. Existing receipt targets and repository file sources undergo
 containment checks, including parent directories, before reading. A failure
 grants no repair/execution authority and changes no historical evidence.
 
+## Geprüfte Vorgängerergebnisse / Verified predecessor outputs
+
+DE: Prüfe vor jedem Wechsel und nach Unterbrechungen erneut die freigegebene Reihenfolge, verbindliche Vorgänger und Ergebnisse. Für geprüfte Übergaben im Manifest requireHandoffs auf true setzen. Binde je abgeschlossenem Ziel eine eigene Ergebnisdatei mit handoffPath relativ zum Repository und handoffSha256 über die Originalbytes. Bei ISG010 anhalten. Die Anzeige des nächsten Ziels erteilt keine Startfreigabe.
+
+EN: Before every transition and after interruptions revalidate approved order, binding predecessors and outputs. Set requireHandoffs to true in the manifest for verified handoffs. Bind a distinct output per completed target using repository-relative handoffPath and handoffSha256 over raw bytes. Stop on ISG010. Showing the next eligible target never authorizes starting it.
+
+- [ ] DE: Auftrag · Repository · Feature · Versuch · Eingabestand · eingesetzte Werkzeuge · Ergebnis · Prüfsumme. Ohne Pflichtmodus bleiben bisherige Manifeste gültig. Angegebene Paare werden immer geprüft. Nach Änderung neue Freigabe einholen, alte Versuche getrennt erhalten. Archivprüfung prüft nur die Struktur der Übergabe.
+- [ ] EN: Task · repository · feature · attempt · input revision · tools used · output · digest. Legacy manifests default to false. Supplied pairs are always validated. Seek renewed approval after changes and preserve earlier attempts separately. Archived validation checks handoff structure only.
+
+## Gemeinsame Fachregeln / Shared requirements
+
+DE: Nutze für jede gemeinsame Regel eine stabile ID, eine maßgebliche Quelle und deren
+freigegebene Version mit SHA-256. Ordne jeder betroffenen Stufe die Regel-ID, den
+anwendbaren Fall, den Sollwert und die Nachweisstelle zu. Änderungen machen die betroffenen
+Prüfungen bis zur erneuten Bestätigung ungültig. Erhalte frühere Fassungen.
+
+EN: Give each shared rule a stable ID, one authoritative source and its approved version
+with SHA-256. Map each applicable step to the rule ID, case, expected value and evidence
+location. Changes invalidate affected checks until reconfirmed. Preserve earlier versions.
+
+## Übergabe prüfen / Verify handoff
+
+DE: Setze bei autonomen Serien `requireHandoffs` beim Erstellen. Prüfe vor jedem Wechsel
+alle direkten Vorgänger, deren aktuelle Übergabedateien, SHA-256, Review- und Ablaufstatus.
+Sperre bei Abweichung die abhängigen Schritte. `next` bleibt lesend. Der beauftragte
+Koordinator startet den eindeutig zulässigen Nachfolger nach erfolgreicher Prüfung im
+freigegebenen Umfang selbst. Bei fehlendem Auftrag nur die nächste Aktion anzeigen.
+
+EN: Set `requireHandoffs` when creating autonomous series. Before each transition check all
+direct predecessors, current handoff files, SHA-256, review status and expiry. Hold
+dependent steps on drift. `next` remains read-only. The authorized coordinator starts the
+unique eligible successor automatically after validation within its mandate. Without
+authority show only the next action.
+
 ## Nutzungshilfe / Reader help
 
 DE: Abhängigkeiten und Reihenfolge vorhandener Arbeitsaufträge erklären, ohne ihre Arbeit zu starten. Diese Vorlage ist ein auszufüllender Starter, kein bestandener Nachweis. Vorhandene passende Evidence weiterverwenden.
@@ -74,3 +108,11 @@ EN: Explain dependencies and order of existing work requests without starting th
 Keep technical field names and states unchanged; never alter them just to pass.
 See the [English reader path](https://github.com/hindermath/spec-kit-preset-intake-sequencing-governance/blob/main/docs/user-guide.EN.md)
 for introduction, terms, example, result and troubleshooting.
+
+DE: Bei gemeinsamen Regeln enthält `sharedRequirements` den relativen `path` und
+`normalizedSha256`. Jedes Mitglied bindet denselben Wert in `sharedRequirementsSha256`.
+Der Validator prüft die Bindung. Das fachliche Review bleibt erforderlich.
+
+EN: For shared rules set `sharedRequirements` with relative `path` and
+`normalizedSha256`. Set each member's `sharedRequirementsSha256` to that digest.
+The validator checks this binding. Semantic review remains required.

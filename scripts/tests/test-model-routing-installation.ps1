@@ -73,6 +73,11 @@ try {
         $presetStatus=& (Join-Path $package 'scripts/resolve-model-routing.ps1') @arguments
         Assert-Installation ($LASTEXITCODE -eq 0 -and ($rootStatus -join "`n") -ceq ($presetStatus -join "`n")) "$family root/preset status differs."
         Assert-Installation ((Get-FileHash $config).Hash -ceq $before) "$family status changed profile."
+        # DE: Ein passendes Profil ist kein Nachweis für eine erfolgreiche Modellanfrage.
+        # EN: Profile alignment alone provides no evidence of a successful model request.
+        $access=($rootStatus -join "`n" | ConvertFrom-Json -AsHashtable).accessEvidence
+        Assert-Installation ($access.profile -ceq 'Aligned' -and $access.roleBinding -ceq 'Aligned' -and
+            $access.authentication -ceq 'NotChecked' -and $access.modelAccess -ceq 'NotChecked') "$family access evidence drift."
         $data=$status -join "`n"|ConvertFrom-Json -AsHashtable
         Assert-Installation ($data.roles.Count -eq 4) "$family did not expose four roles."
     }

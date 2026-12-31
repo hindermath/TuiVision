@@ -5,6 +5,7 @@
   "title": "Example intake series",
   "policy": "default",
   "status": "Draft",
+  "requireHandoffs": false,
   "orderedTargets": [
     {
       "path": "intakes/example.md",
