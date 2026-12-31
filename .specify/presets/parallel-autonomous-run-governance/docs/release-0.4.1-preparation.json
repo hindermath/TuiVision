@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "presetId": "parallel-autonomous-run-governance",
+  "packageVersion": "0.4.1",
+  "historicalPublicationVersion": "0.2.8",
+  "candidate_status": "Prepared",
+  "release_status": "NotEstablishedAtPreparation",
+  "sourceCommit": "2184a0e08b49701395291a184511b583cefe3b37",
+  "previousReleaseVersion": "0.4.0",
+  "externalPublicationEvidence": "https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance/releases/tag/v0.4.1",
+  "runtimeChanged": false,
+  "generatorSchemaChanged": false,
+  "changeKind": "PowerShellTestCompatibility",
+  "authorizationReference": "Approved v0.4.1 correction of the test variable for Level 0 integration.",
+  "preparedAt": "2026-12-27T15:25:14.980940+00:00"
+}

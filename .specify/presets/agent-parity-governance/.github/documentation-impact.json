@@ -1,0 +1,104 @@
+{
+  "schemaVersion": "1.2",
+  "feature": "coordinated-documentation-patch",
+  "entries": [
+    {
+      "changeId": "CHG001",
+      "scope": "Prepare agent-parity-governance v0.6.1",
+      "decision": "UpdateRequired",
+      "rationale": "Readers need instructions for the current release.",
+      "documents": [
+        "README.EN.md",
+        "README.md",
+        "docs/documentation-closeout.md",
+        "docs/release-0.6.1-validation.md",
+        "docs/user-guide.EN.md",
+        "docs/user-guide.md"
+      ],
+      "owner": "Maintainer",
+      "audiences": [
+        "Apprentices",
+        "Trainers",
+        "Contributors"
+      ],
+      "readerPaths": [
+        "README.md -> docs/user-guide.md",
+        "README.EN.md -> docs/user-guide.EN.md"
+      ],
+      "canonicalSource": "README.md",
+      "navigationImpact": "Check the paired learner guides.",
+      "documentClass": "ActiveSemantic",
+      "languageStrategy": "German first, equivalent English text.",
+      "languagePartners": [
+        "README.EN.md",
+        "docs/user-guide.EN.md"
+      ],
+      "platformAndExampleProof": "macOS documentation checks. No new runtime or assistive technology test.",
+      "distributionClass": "sourceOnly",
+      "homeSyncRequired": false,
+      "evidence": "README.md",
+      "risk": "Evidence for an earlier version could be mistaken for a current acceptance result.",
+      "criticality": "Usage",
+      "reevaluationTrigger": "Package, linked examples or supporting evidence change.",
+      "planningReview": "Check README entry points, guides, package versions and the scope of examples.",
+      "finalReview": "Reviewed the package version, paired guides, examples, compatibility notes and historical field evidence against the source changes.",
+      "affectedDocuments": [
+        "README.EN.md",
+        "README.md",
+        "docs/documentation-closeout.md",
+        "docs/release-0.6.1-validation.md",
+        "docs/user-guide.EN.md",
+        "docs/user-guide.md"
+      ],
+      "reviewedDocuments": [
+        "README.EN.md",
+        "README.md",
+        "docs/documentation-closeout.md",
+        "docs/release-0.6.1-validation.md",
+        "docs/user-guide.EN.md",
+        "docs/user-guide.md"
+      ],
+      "validationResults": [
+        "PASS Package versions, linked guides, release records and bilingual examples match preset.yml. Documentation closeout and the cohort check passed on macOS."
+      ],
+      "exampleVerification": "Reviewed the two introductions, installation links and example versions against preset.yml.",
+      "languageParity": "Reviewed the German and English claims together. Manual accessibility acceptance remains open.",
+      "exampleChecks": [
+        {
+          "document": "docs/user-guide.md",
+          "contains": [
+            "specify preset info agent-parity-governance",
+            "specify preset resolve ",
+            "v0.6.1"
+          ],
+          "workingDirectory": ".",
+          "file": "preset.yml"
+        },
+        {
+          "document": "docs/user-guide.EN.md",
+          "contains": [
+            "specify preset info agent-parity-governance",
+            "specify preset resolve ",
+            "v0.6.1"
+          ],
+          "workingDirectory": ".",
+          "file": "preset.yml"
+        }
+      ]
+    }
+  ],
+  "changedPaths": [
+    "README.EN.md",
+    "README.md",
+    "docs/documentation-closeout.md",
+    "docs/release-0.6.1-preparation.json",
+    "docs/release-0.6.1-validation.md",
+    "docs/user-guide.EN.md",
+    "docs/user-guide.md",
+    "preset.yml",
+    "tests/fixtures/documentation-package.json",
+    "tests/fixtures/documentation-targets.json",
+    "tests/test-release-status.ps1"
+  ],
+  "changeSetSha256": "164b7aa68bd1403ff4ed2d2a29cfaae3ac5d8ef180a22134f247b5982bb53dc2"
+}

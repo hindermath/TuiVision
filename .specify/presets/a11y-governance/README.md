@@ -1,32 +1,44 @@
-# A11Y Governance Preset
+# A11Y Governance
 
-<!-- current-package: 0.4.7 -->
+<!-- current-package: 0.4.10 -->
 
-Paketkennung: **v0.4.7**. [Vorbereitung und Veröffentlichungsgrenze](docs/release-0.4.7-validation.md). Die Release-Seite und der externe Archivnachweis belegen die Veröffentlichung, nicht dieser Vorbereitungsstand. Frühere Versionsnachweise unten bleiben historisch.
+[Anleitung auf Deutsch](docs/user-guide.md) · [English overview](README.EN.md) · [English guide](docs/user-guide.EN.md)
 
-<span lang="en">Package identity: v0.4.7. The release page and external archive evidence prove publication, not this preparation snapshot. Earlier version records below remain historical.</span>
+Prüfe, ob Menschen die Anleitung und die Bedienoberfläche mit unterschiedlichen Hilfsmitteln nutzen können.
 
-[Release-Abschluss und Verbesserungsprofil / Publication closeout and improvement profile](docs/release-0.4.5-validation.md).
+<a id="preset-start"></a>
 
-Der unten verlinkte Basispaket-Nachweis bleibt historisch; dieses Paket nimmt die Quellenkorrekturen als neue Version auf.
+## Einstieg / Getting started
 
-<span lang="en">The linked base-package evidence remains historical; this package includes the source corrections as a new version.</span>
+**v0.4.10** · Spec Kit `>=0.8.0` · Priorität / Priority **40**
 
-**Leserpfad / Reader path:** [Deutsch: Einstieg, Begriffe und Fehlerhilfe](docs/user-guide.md) · [English: start, terms and troubleshooting](docs/user-guide.EN.md).
+1. Öffne den Hauptordner deines Spec-Kit-Projekts mit `.specify`. Prüfe den Pfad mit `Get-Location` in PowerShell 7 oder `pwd` in Bash.
+2. Prüfe mit `specify preset list`, was bereits installiert ist. Wenn das Preset aufgelistet ist, vergleiche die Ausgabe von `specify preset info a11y-governance` mit der [Paketbeschreibung](preset.yml).
+3. Fehlt das Preset, prüfe die Voraussetzungen und das freigegebene Archiv vor der [Installation](#preset-install). Ist es vorhanden, beginne mit dem [Beispiel](docs/user-guide.md#example).
 
-Historisches Basispaket **v0.4.5**. Der [Release-Stand](https://github.com/hindermath/spec-kit-preset-a11y-governance/releases) wird getrennt geprüft; ein Commit auf main ist noch keine Veröffentlichung oder Installation.
+[Veröffentlichung](https://github.com/hindermath/spec-kit-preset-a11y-governance/releases) · [Versionshinweise v0.4.10](docs/release-0.4.10-validation.md) · [Früherer Nachweis v0.4.5](docs/release-0.4.5-validation.md)
 
-*Historical base package v0.4.5. The release page records actual publication separately; a main-branch commit is not publication or installation.*
+Installiere v0.4.10 erst, wenn die Version und ihr geprüftes Archiv auf der Release-Seite verfügbar sind.
 
+Install v0.4.10 only once the release page lists this version and its verified archive.
 
-Patch **0.4.5** liefert die verbesserte zweisprachige Einstiegs- und
-Kompositionsdokumentation. Verhalten und Berechtigungsgrenzen bleiben erhalten.
-[Release-Nachweis / Release record](docs/release-0.4.5-validation.md).
+**English**
 
-*Patch 0.4.5 packages the improved bilingual getting-started and composition
-guide. Behavior and authority boundaries remain unchanged.*
+Check whether people can use the instructions and interface with different tools. Start in the project folder containing `.specify`. Check `specify preset list` before installing. [Follow the English instructions](README.EN.md) or [try the example](docs/user-guide.EN.md#example).
 
-Version: `0.4.6`
+## Technische Referenz / Technical reference
+
+Versionsangaben zu früheren Änderungen gelten für den jeweils genannten Stand. Das Paket und die installierte Version können voneinander abweichen.
+
+Earlier changes apply to the versions named there. Your installation may differ from this package.
+
+**Bedienung und Fehlerkorrektur / Interaction and recovery**
+
+Prüfe je Bedienweg Fokus, Eingabe, Auswahl, ausgelöste Aktion, Rückmeldung und Korrektur. Erfasse je nach Oberfläche Größenänderung und Rückkehr zum Terminal sowie Lesereihenfolge, Sprachwechsel, Sprungziel und Rückweg im fertigen Dokument. Trenne automatische Prüfung, Simulation, persönliche Bedienung und Hilfsmittel. Ein Werkzeugwert allein belegt keine Konformität.
+
+<span lang="en">For each interaction record focus, input, selection, actual action, feedback and recovery. Where applicable check resize and terminal restoration, reading order, language changes, destinations and return links in the final document. Separate automated checks, simulation, personal use and assistive technology. A score alone cannot establish conformance.</span>
+
+Version: `0.4.10`
 Status: Veröffentlichung über die Release-Seite prüfen / verify publication on the release page
 Priority: `40`
 Requires: Spec-Kit `>=0.8.0` (uses the `wrap` and `append` composition
@@ -180,10 +192,12 @@ location, and known target audiences, artifact types, and language level.*
 
 ## Installation / Install
 
+<a id="preset-install"></a>
+
 ### Veröffentlichter Tag / Published Tag
 
 ```bash
-specify preset add --from https://github.com/hindermath/spec-kit-preset-a11y-governance/archive/refs/tags/v0.4.7.zip --priority 40
+specify preset add --from https://github.com/hindermath/spec-kit-preset-a11y-governance/archive/refs/tags/v0.4.10.zip --priority 40
 specify preset info a11y-governance
 ```
 
@@ -195,6 +209,10 @@ specify preset info a11y-governance
 ```
 
 ### Empfohlene Kombination / Recommended Composition
+
+Diese Auswahl zeigt ein Beispiel. Prüfe die für dein Projekt festgelegten Presets.
+
+This is an example selection. Check the presets chosen for your project.
 
 | Priority | Preset |
 |---:|---|
@@ -346,3 +364,21 @@ Trade-offs sonst schwer verständlich bleiben.
 ## License
 
 MIT. See `LICENSE`.
+
+## Einsatz und Feldtests / Practical use and field testing
+
+- **Praktischer Einsatz** — [TuiVision][practice-1] und [Agent Operations Cockpit][practice-2] führen v0.4.7 als aktiviert.
+- **Feldtest** — [Szenario A][practice-field] (`Partial`) mit C# auf macOS 27.2, .NET SDK 11.0.100, `LocalImplementation`. Beim Terminalformular wurden die Tastaturbedienung und die Wiederherstellung des Terminalmodus geprüft. Im fertigen PDF wurden Struktur und Navigation geprüft.
+- **Kontinuierliche Verbesserung** — Nach einer fehlerhaften Auswahl soll die nächste Prüfung den Wert bis zur tatsächlichen Ansage verfolgen. [Gegenproben im Runbook][practice-next-de]
+- **Aussagegrenzen** — Die Register belegen die Installation. Szenario A nennt keine getestete Preset-Version. Screenreader, Braille und umfassende Konformität bleiben offen.
+
+- **Practical use** — [TuiVision][practice-1] and [Agent Operations Cockpit][practice-2] list v0.4.7 as enabled.
+- **Field testing** — [Scenario A][practice-field] (`Partial`) with C# on macOS 27.2, .NET SDK 11.0.100, `LocalImplementation`. Checks covered keyboard operation and terminal mode restoration in the terminal interface. The final PDF was checked for structure and navigation.
+- **Continuous improvement** — After an incorrect selection, the next check should trace the value through to the spoken result. [Runbook follow-up checks][practice-next-en]
+- **Evidence boundaries** — The registries establish installation. Scenario A does not identify the tested preset version. Screen readers, Braille and overall conformance remain open.
+
+[practice-1]: https://github.com/hindermath/TuiVision/blob/756eedb00bfc99cc9907bf55cd0a74c7bca60ffb/.specify/presets/.registry
+[practice-2]: https://github.com/hindermath/agent-operations-cockpit/blob/1d5d9e73a3ab9d1b3fa81858389ed20185b56e47/.specify/presets/.registry
+[practice-field]: https://github.com/hindermath/home-baseline/blob/13e2a2aea8d8a602f99ba8fcbbebb72129aa4f6b/docs/runbooks/preset-e2e/evidence/scenario-a-mac-b-csharp.md#evidence-accessibility
+[practice-next-de]: https://github.com/hindermath/home-baseline/blob/aee99015dae1104203b55abf166aa67f89993fd1/docs/runbooks/preset-e2e/README.md#gegenproben-aus-dem-gemeinsamen-ac-lauf
+[practice-next-en]: https://github.com/hindermath/home-baseline/blob/aee99015dae1104203b55abf166aa67f89993fd1/docs/runbooks/preset-e2e/README.md#follow-up-checks-from-the-joint-ac-run

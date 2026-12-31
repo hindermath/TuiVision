@@ -89,6 +89,30 @@
 - Required fixes and owners:
 - Re-review trigger (date, release, scope change):
 
+## Bedienung und Fehlerkorrektur / Interaction and recovery
+
+DE: Prüfe je Bedienweg Fokus, Eingabe, Auswahl, ausgelöste Aktion, Rückmeldung und Korrektur. Erfasse je nach Oberfläche Größenänderung und Rückkehr zum Terminal sowie Lesereihenfolge, Sprachwechsel, Sprungziel und Rückweg im fertigen Dokument. Trenne automatische Prüfung, Simulation, persönliche Bedienung und Hilfsmittel. Ein Werkzeugwert allein belegt keine Konformität.
+
+EN: For each interaction record focus, input, selection, actual action, feedback and recovery. Where applicable check resize and terminal restoration, reading order, language changes, destinations and return links in the final document. Separate automated checks, simulation, personal use and assistive technology. A score alone cannot establish conformance.
+
+- [ ] DE: Umgebung · Methode · Schritte · Erwartung · Beobachtung · Beleg · offene Prüfung. Bei abweichender Aktion oder veraltetem Ergebnis nach einem Fehler den Ablauf korrigieren und erneut prüfen.
+- [ ] EN: Environment · method · steps · expected · observed · evidence · gaps. An action differing from the selection or stale output after failure requires correction and retest.
+
+## Getrennte Prüfergebnisse / Separate results
+
+DE: Führe je Ausgabe vier eigene Nachweise. Prüfe erst eine vollständige Bedienaufgabe mit
+Fehlerkorrektur, dann Tastaturzugang, Fokus und Rückkehr. Prüfe anschließend Überschriften,
+Lesereihenfolge, Sprachen und Alternativtexte. Teste zuletzt mit konkreter Assistenztechnik.
+Nenne pro Prüfung Artefakt, Plattform, Hilfsmittelversion, Bedienfolge, Soll, Ist und
+Grenze. Fehlende Praxisprüfung bleibt offen. Ein Werkzeugwert allein bestätigt keine
+Konformität.
+
+EN: Keep four records per output. Exercise a complete user task with recovery, then keyboard
+access, focus and exit. Check headings, reading order, languages and text alternatives.
+Finally test with actual assistive technology. Record artifact, platform, tool version,
+actions, expected and actual results and limits per check. Missing practical tests stay
+open. A tool score alone cannot establish compliance.
+
 ## Nutzungshilfe / Reader help
 
 DE: Nutzbare Oberflächen und verständliche zweisprachige Dokumentation von Anfang an einplanen. Diese Vorlage ist ein auszufüllender Starter, kein bestandener Nachweis. Vorhandene passende Evidence weiterverwenden.

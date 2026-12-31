@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "presetId": "project-statistics-governance",
+  "packageVersion": "0.1.8",
+  "historicalPublicationVersion": "0.1.2",
+  "candidate_status": "Prepared",
+  "release_status": "NotEstablishedAtPreparation",
+  "sourceCommit": "0fead61894cd729d0485062655b83e39fa03eca0",
+  "previousReleaseVersion": "0.1.7",
+  "externalPublicationEvidence": "https://github.com/hindermath/spec-kit-preset-project-statistics-governance/releases/tag/v0.1.8",
+  "runtimeChanged": false,
+  "generatorSchemaChanged": false,
+  "changeKind": "DocumentationPatch",
+  "authorizationReference": "Maintainer request for coordinated patch PRs and MergeAndSync. Publication is separate.",
+  "preparedAt": "2026-12-30T18:13:01.925265+00:00",
+  "commandsChanged": false,
+  "authorizationScope": "MergeAndSync"
+}

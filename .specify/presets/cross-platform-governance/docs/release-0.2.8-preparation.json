@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "presetId": "cross-platform-governance",
+  "packageVersion": "0.2.8",
+  "historicalPublicationVersion": "0.2.4",
+  "candidate_status": "Prepared",
+  "release_status": "NotEstablishedAtPreparation",
+  "sourceCommit": "961c81db63979e6f14a7ceec8f07c44228e02655",
+  "previousReleaseVersion": "0.2.7",
+  "externalPublicationEvidence": "https://github.com/hindermath/spec-kit-preset-cross-platform-governance/releases/tag/v0.2.8",
+  "runtimeChanged": false,
+  "generatorSchemaChanged": false,
+  "changeKind": "WorkflowGuidance",
+  "authorizationReference": "Maintainer request for field review changes and publication of the reviewed preset versions.",
+  "preparedAt": "2026-12-29T15:06:10.143166+00:00"
+}

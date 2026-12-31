@@ -1,5 +1,9 @@
 # Lebenszyklus und Operationen / Lifecycle and Operations
 
+DE: Ab 0.4.0 je Worker oder Serienschritt `documentationWrites` angeben und [Dokumentationsnachweise prüfen](documentation-impact.md).
+
+EN: From 0.4.0 declare `documentationWrites` per worker or series step and [verify documentation evidence](documentation-impact.md).
+
 [Handbuch / Manual](README.md) | [Konsolidierung / Consolidation](consolidation-and-recovery.md)
 
 ## Kampagnenlebenszyklus / Campaign lifecycle

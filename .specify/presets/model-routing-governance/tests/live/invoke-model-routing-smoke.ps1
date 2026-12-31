@@ -407,7 +407,7 @@ try {
     foreach ($command in @('git','node','npm','pwsh','dotnet','agy','claude','codex','copilot','opencode')) {
         if ($null -eq (Get-Command $command -ErrorAction SilentlyContinue)) { throw "Required command is missing: $command" }
     }
-    if (-not ((& dotnet --version).Trim().StartsWith('10.'))) { throw 'The live smoke test requires .NET SDK 10.' }
+    if (-not ((& dotnet --version).Trim().StartsWith('11.'))) { throw 'The live smoke test requires .NET SDK 11.' }
     $temporaryRoot = Join-Path ([IO.Path]::GetTempPath()) "model-routing-smoke-$([guid]::NewGuid().ToString('N'))"
     [void](New-Item -ItemType Directory -Path $temporaryRoot)
     $temporaryRoot = Resolve-MRSmokePhysicalPath $temporaryRoot

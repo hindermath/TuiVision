@@ -428,12 +428,21 @@ function New-MRConfig {
 
 function Write-MRResult {
     param([Parameter(Mandatory)][hashtable] $Result, [Parameter(Mandatory)][string] $Format)
+    # Local discovery compares the profile, never account or model availability.
+    $Result['accessEvidence'] = [ordered]@{
+        profile = $Result.status
+        authentication = 'NotChecked'
+        roleBinding = if ($Result.status -eq 'Aligned') { 'Aligned' } else { 'Unverified' }
+        modelAccess = 'NotChecked'
+    }
     if ($Format -eq 'Json') { $Result | ConvertTo-Json -Depth 20; return }
     Write-Output "Model routing: $($Result.status)"
     Write-Output "Harness: $($Result.harness)"
     Write-Output "Discovery: $($Result.discoveryMode)"
     Write-Output "Models: $($Result.modelCount)"
     Write-Output "Config: $($Result.configPath)"
+    $access = $Result.accessEvidence
+    Write-Output "Evidence: profile=$($access.profile) roleBinding=$($access.roleBinding) authentication=$($access.authentication) modelAccess=$($access.modelAccess)"
     Write-Output "Next action: $($Result.nextAction)"
 }
 

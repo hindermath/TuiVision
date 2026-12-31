@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "presetId": "intake-review-governance",
+  "packageVersion": "0.2.12",
+  "historicalPublicationVersion": "0.2.6",
+  "candidate_status": "Prepared",
+  "release_status": "NotEstablishedAtPreparation",
+  "sourceCommit": "8e03a47c5d6bf99850a4121c4f98beb70759316e",
+  "previousReleaseVersion": "0.2.11",
+  "externalPublicationEvidence": "https://github.com/hindermath/spec-kit-preset-intake-review-governance/releases/tag/v0.2.12",
+  "runtimeChanged": false,
+  "generatorSchemaChanged": false,
+  "changeKind": "DocumentationPatch",
+  "authorizationReference": "Maintainer request for coordinated patch PRs and MergeAndSync. Publication is separate.",
+  "preparedAt": "2026-12-30T18:13:01.925265+00:00",
+  "commandsChanged": false,
+  "authorizationScope": "MergeAndSync"
+}

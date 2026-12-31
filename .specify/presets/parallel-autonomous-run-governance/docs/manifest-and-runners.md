@@ -1,5 +1,13 @@
 # Manifest und Runner-Profile / Manifest and Runner Profiles
 
+DE: Ab 0.4.0 je Worker oder Serienschritt `documentationWrites` angeben und [Dokumentationsnachweise prüfen](documentation-impact.md).
+
+EN: From 0.4.0 declare `documentationWrites` per worker or series step and [verify documentation evidence](documentation-impact.md).
+
+Ab 0.3.0 kann ein Worker mehrere Aufträge nacheinander im selben Arbeitsordner bearbeiten. [Serien einrichten und fortsetzen](worker-series.md).
+
+From 0.3.0 a worker can process ordered requests in the same worktree. [Configure and resume a series](worker-series.md).
+
 ## Optionales Intake-Review in Schema 1.2 / Optional intake review in schema 1.2
 
 ```json
@@ -103,7 +111,7 @@ Das Manifest ist der gepruefte Kampagnenvertrag. Wichtige Felder:
 
 | Feld | Bedeutung |
 |---|---|
-| `schemaVersion` | Kampagnenvertrag `1.0` oder `1.1` |
+| `schemaVersion` | Kampagnenvertrag `1.0`, `1.1` oder `1.2` |
 | `campaignId` | Stabile UUID |
 | `topology` | Eine der vier Topologien |
 | `deliveryMode` | `LocalImplementation`, `PublishPR` oder `MergeAndSync` |

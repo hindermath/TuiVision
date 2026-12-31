@@ -1,32 +1,44 @@
-# Intake Review Governance Preset
+# Intake Review Governance
 
-<!-- current-package: 0.2.9 -->
+<!-- current-package: 0.2.12 -->
 
-Paketkennung: **v0.2.9**. [Vorbereitung und Veröffentlichungsgrenze](docs/release-0.2.9-validation.md). Die Release-Seite und der externe Archivnachweis belegen die Veröffentlichung, nicht dieser Vorbereitungsstand. Frühere Versionsnachweise unten bleiben historisch.
+[Anleitung auf Deutsch](docs/user-guide.md) · [English overview](README.EN.md) · [English guide](docs/user-guide.EN.md)
 
-<span lang="en">Package identity: v0.2.9. The release page and external archive evidence prove publication, not this preparation snapshot. Earlier version records below remain historical.</span>
+Finde Lücken und Widersprüche im Auftrag vor der Umsetzung.
 
-[Release-Abschluss und Verbesserungsprofil / Publication closeout and improvement profile](docs/release-0.2.6-validation.md).
+<a id="preset-start"></a>
 
-Der unten verlinkte Basispaket-Nachweis bleibt historisch; dieses Paket nimmt die Quellenkorrekturen als neue Version auf.
+## Einstieg / Getting started
 
-<span lang="en">The linked base-package evidence remains historical; this package includes the source corrections as a new version.</span>
+**v0.2.12** · Spec Kit `>=0.8.3` · Priorität / Priority **65**
 
-**Leserpfad / Reader path:** [Deutsch: Einstieg, Begriffe und Fehlerhilfe](docs/user-guide.md) · [English: start, terms and troubleshooting](docs/user-guide.EN.md).
+1. Öffne den Hauptordner deines Spec-Kit-Projekts mit `.specify`. Prüfe den Pfad mit `Get-Location` in PowerShell 7 oder `pwd` in Bash.
+2. Prüfe mit `specify preset list`, was bereits installiert ist. Wenn das Preset aufgelistet ist, vergleiche die Ausgabe von `specify preset info intake-review-governance` mit der [Paketbeschreibung](preset.yml).
+3. Fehlt das Preset, prüfe die Voraussetzungen und das freigegebene Archiv vor der [Installation](#preset-install). Ist es vorhanden, beginne mit dem [Beispiel](docs/user-guide.md#example).
 
-Historisches Basispaket **v0.2.6**. Der [Release-Stand](https://github.com/hindermath/spec-kit-preset-intake-review-governance/releases) wird getrennt geprüft; ein Commit auf main ist noch keine Veröffentlichung oder Installation.
+[Veröffentlichung](https://github.com/hindermath/spec-kit-preset-intake-review-governance/releases) · [Versionshinweise v0.2.12](docs/release-0.2.12-validation.md) · [Früherer Nachweis v0.2.6](docs/release-0.2.6-validation.md)
 
-*Historical base package v0.2.6. The release page records actual publication separately; a main-branch commit is not publication or installation.*
+Installiere v0.2.12 erst, wenn die Version und ihr geprüftes Archiv auf der Release-Seite verfügbar sind.
 
+Install v0.2.12 only once the release page lists this version and its verified archive.
 
-Patch **0.2.6** liefert die verbesserte zweisprachige Einstiegs- und
-Kompositionsdokumentation. Verhalten und Berechtigungsgrenzen bleiben erhalten.
-[Release-Nachweis / Release record](docs/release-0.2.6-validation.md).
+**English**
 
-*Patch 0.2.6 packages the improved bilingual getting-started and composition
-guide. Behavior and authority boundaries remain unchanged.*
+Find gaps and conflicts in a request before implementation. Start in the project folder containing `.specify`. Check `specify preset list` before installing. [Follow the English instructions](README.EN.md) or [try the example](docs/user-guide.EN.md#example).
 
-Paketversion / Package version: **0.2.8**. Laufende `Active`-Serien mit
+## Technische Referenz / Technical reference
+
+Versionsangaben zu früheren Änderungen gelten für den jeweils genannten Stand. Das Paket und die installierte Version können voneinander abweichen.
+
+Earlier changes apply to the versions named there. Your installation may differ from this package.
+
+**Konsistenz zwischen Schnittstellen / Consistency across interfaces**
+
+Vergleiche pro Anforderung die Voraussetzungen, Grenzwerte, erwarteten Ergebnisse und Korrekturschritte aller betroffenen Schnittstellen. Belege Widersprüche mit beiden Fundstellen. Fehlt ein prüfbares Abnahmekriterium oder ist ein Unterschied ungeklärt, fordere eine fachliche Entscheidung an. Lege keine Regel selbst fest.
+
+<span lang="en">Compare prerequisites, boundaries, expected outcomes and recovery steps for each affected interface. Cite both sources of a contradiction. Request a domain decision for an unexplained difference or a missing testable acceptance criterion. Never choose the business rule automatically.</span>
+
+Paketversion / Package version: **0.2.12**. Laufende `Active`-Serien mit
 mindestens einem `Active`-Mitglied bleiben ohne weiteren `Eligible`-Kandidaten
 gueltig; `eligibleCandidate` ist dann `N/A`. `Ready` verlangt weiterhin genau
 einen Kandidaten. Mehrfachkandidaten, Hash-, Pfad- und Abhaengigkeitsfehler
@@ -35,7 +47,10 @@ bleiben gesperrt. Schema, Commands und Prioritaet bleiben gleich.
 Running Active series with an Active member may have no additional Eligible
 candidate. The candidate remains N/A; this grants no execution authority.
 Ready still requires exactly one candidate, and all integrity checks remain.
-Documentation target combination (not a new field-test claim): Authoring 0.3.10, Review 0.2.7, Sequencing 0.2.11.
+
+Beispiel für das Zusammenspiel von Authoring 0.3.17, Review 0.2.12 und Sequencing 0.4.1. Das frühere Beispiel mit 0.3.10, 0.2.7 und 0.2.11 ist historisch. Die Versionsliste belegt keinen Feldtest.
+
+Example with Authoring 0.3.17, Review 0.2.12 and Sequencing 0.4.1. The earlier example with 0.3.10, 0.2.7 and 0.2.11 is historical. A version list provides no field test evidence.
 
 Fuer die Python-basierten Pruefungen eine gepflegte Python-Version verwenden.
 macOS-System-Python 3.9 kann gueltige UTC-Zeitstempel mit sieben Nachkommastellen
@@ -79,7 +94,9 @@ audience and prior knowledge, first-use explanations, language and readability,
 and text-first dependencies, status, decisions, and next actions without
 making those project choices itself.
 
-## Commands
+<a id="commands"></a>
+
+## Befehle / Commands
 
 ### Einstieg und Ergebnisdateien / Getting Started and Result Files
 
@@ -139,19 +156,28 @@ Leserpfad / Reader path: [Install](#install) → [Commands](#commands) →
   full re-review.
 - `$speckit-intake-review-status`: read-only freshness and consumer-gate check.
 
-## Install
+<a id="install"></a>
+
+<a id="preset-install"></a>
+
+## Installation / Install
 
 ```bash
-specify preset add --from https://github.com/hindermath/spec-kit-preset-intake-review-governance/archive/refs/tags/v0.2.9.zip --priority 65
+specify preset add --from https://github.com/hindermath/spec-kit-preset-intake-review-governance/archive/refs/tags/v0.2.12.zip --priority 65
 specify preset list
 specify preset resolve intake-review-policy-template
 ```
 
-Installing the preset does not silently change the standard eight-preset
-profile. Projects activate the gate through the policy template; campaigns may
+Das Projekt legt die Regeln für die Prüfung fest. Bei einer Kampagne gilt die Einstellung `intakeReview`.
+
+Your project defines the review policy. Projects activate the gate through the policy template; campaigns may
 activate it through their schema-1.2 `intakeReview` object.
 
-## Safety
+<a id="safety"></a>
+
+## Schutzregeln / Safety
+
+Prüfung und Status lesen den Auftrag. Eine Reparatur braucht eine eigene Freigabe. Nur Menschen dürfen Restrisiken akzeptieren. Prüfe bei Serien die aktuelle Anfrage, die Reihenfolge und alle Abhängigkeiten.
 
 Review and status never modify intake targets. Repair needs explicit mutation
 authority. An agent cannot accept residual risk or invent an operator
@@ -161,7 +187,9 @@ An accepted Series result must use schema 1.1 and bind its repository-relative
 request through `requestEvidence`. The validators reject request drift,
 identity or role mismatch, incomplete ordering, unknown or duplicate edges,
 cycles, and roots that differ from the graph's zero-indegree targets.
-## Requirements Collections / Requirements-Sammlungen
+<a id="requirements-collections--requirements-sammlungen"></a>
+
+## Anforderungssammlungen / Requirements Collections
 
 Version 0.2.1 reviews `requirements/intake-governance-config.json` schema 2.0
 together with the selected intake or Series. It validates BCP-47 documentation
@@ -204,3 +232,21 @@ with active series members. RIG017 reports lifecycle mismatches without moving
 files or granting repair authority.*
 
 Pruefnachweis und Release-Grenzen / Validation and release boundaries: [Lifecycle evidence](docs/completed-series-lifecycle.md).
+
+## Einsatz und Feldtests / Practical use and field testing
+
+- **Praktischer Einsatz** — [Show-CommandTui400][practice-1] und [absdd-image-sandbox][practice-2] führen v0.2.9 als aktiviert.
+- **Feldtest** — [Szenario A][practice-field] (`Positive`) mit C# auf macOS 27.2, .NET SDK 11.0.100, `LocalImplementation`. Vier geprüfte Lastenhefte erreichten Ready.
+- **Kontinuierliche Verbesserung** — Nach unterschiedlichen Rechenergebnissen soll das Review Präzision und Rundung ausdrücklich prüfen. [Gegenproben im Runbook][practice-next-de]
+- **Aussagegrenzen** — Die Register belegen die Installation. Szenario A nennt keine getestete Preset-Version. Die Ablehnung widersprüchlicher Anforderungen bleibt offen.
+
+- **Practical use** — [Show-CommandTui400][practice-1] and [absdd-image-sandbox][practice-2] list v0.2.9 as enabled.
+- **Field testing** — [Scenario A][practice-field] (`Positive`) with C# on macOS 27.2, .NET SDK 11.0.100, `LocalImplementation`. Four reviewed briefs reached Ready.
+- **Continuous improvement** — After two results differed, reviewers should check precision and rounding explicitly. [Runbook follow-up checks][practice-next-en]
+- **Evidence boundaries** — The registries establish installation. Scenario A does not identify the tested preset version. Rejection of conflicting requirements remains open.
+
+[practice-1]: https://github.com/hindermath/Show-CommandTui400/blob/23ea9610ebe285dbbf437d86482b57db2714759b/.specify/presets/.registry
+[practice-2]: https://github.com/hindermath/absdd-image-sandbox/blob/6b9d216d52f3e45bab8395c3b4827d6807e79c5e/.specify/presets/.registry
+[practice-field]: https://github.com/hindermath/home-baseline/blob/13e2a2aea8d8a602f99ba8fcbbebb72129aa4f6b/docs/runbooks/preset-e2e/evidence/scenario-a-mac-b-csharp.md#evidence-intake-and-series
+[practice-next-de]: https://github.com/hindermath/home-baseline/blob/aee99015dae1104203b55abf166aa67f89993fd1/docs/runbooks/preset-e2e/README.md#gegenproben-aus-dem-gemeinsamen-ac-lauf
+[practice-next-en]: https://github.com/hindermath/home-baseline/blob/aee99015dae1104203b55abf166aa67f89993fd1/docs/runbooks/preset-e2e/README.md#follow-up-checks-from-the-joint-ac-run

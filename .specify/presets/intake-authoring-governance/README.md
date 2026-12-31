@@ -1,41 +1,53 @@
-# Intake Authoring Governance Preset
+# Intake Authoring Governance
 
-<!-- current-package: 0.3.14 -->
+<!-- current-package: 0.3.17 -->
 
-Paketkennung: **v0.3.14**. [Vorbereitung und Veröffentlichungsgrenze](docs/release-0.3.14-validation.md). Die Release-Seite und der externe Archivnachweis belegen die Veröffentlichung, nicht dieser Vorbereitungsstand. Frühere Versionsnachweise unten bleiben historisch.
+[Anleitung auf Deutsch](docs/user-guide.md) · [English overview](README.EN.md) · [English guide](docs/user-guide.EN.md)
 
-<span lang="en">Package identity: v0.3.14. The release page and external archive evidence prove publication, not this preparation snapshot. Earlier version records below remain historical.</span>
+Erstelle aus einer Quelle einen klaren Arbeitsauftrag mit prüfbarem Ziel.
 
-[Release-Abschluss und Verbesserungsprofil / Publication closeout and improvement profile](docs/release-0.3.9-validation.md).
+<a id="preset-start"></a>
 
-Der unten verlinkte Basispaket-Nachweis bleibt historisch; dieses Paket nimmt die Quellenkorrekturen als neue Version auf.
+## Einstieg / Getting started
 
-<span lang="en">The linked base-package evidence remains historical; this package includes the source corrections as a new version.</span>
+**v0.3.17** · Spec Kit `>=0.8.3` · Priorität / Priority **64**
 
-**Leserpfad / Reader path:** [Deutsch: Einstieg, Begriffe und Fehlerhilfe](docs/user-guide.md) · [English: start, terms and troubleshooting](docs/user-guide.EN.md).
+1. Öffne den Hauptordner deines Spec-Kit-Projekts mit `.specify`. Prüfe den Pfad mit `Get-Location` in PowerShell 7 oder `pwd` in Bash.
+2. Prüfe mit `specify preset list`, was bereits installiert ist. Wenn das Preset aufgelistet ist, vergleiche die Ausgabe von `specify preset info intake-authoring-governance` mit der [Paketbeschreibung](preset.yml).
+3. Fehlt das Preset, prüfe die Voraussetzungen und das freigegebene Archiv vor der [Installation](#preset-install). Ist es vorhanden, beginne mit dem [Beispiel](docs/user-guide.md#example).
 
-Historisches Basispaket **v0.3.9**. Der [Release-Stand](https://github.com/hindermath/spec-kit-preset-intake-authoring-governance/releases) wird getrennt geprüft; ein Commit auf main ist noch keine Veröffentlichung oder Installation.
+[Veröffentlichung](https://github.com/hindermath/spec-kit-preset-intake-authoring-governance/releases) · [Versionshinweise v0.3.17](docs/release-0.3.17-validation.md) · [Früherer Nachweis v0.3.9](docs/release-0.3.9-validation.md)
 
-*Historical base package v0.3.9. The release page records actual publication separately; a main-branch commit is not publication or installation.*
+Installiere v0.3.17 erst, wenn die Version und ihr geprüftes Archiv auf der Release-Seite verfügbar sind.
 
+Install v0.3.17 only once the release page lists this version and its verified archive.
 
-Patch **0.3.9** liefert die verbesserte zweisprachige Einstiegs- und
-Kompositionsdokumentation. Verhalten und Berechtigungsgrenzen bleiben erhalten.
-[Release-Nachweis / Release record](docs/release-0.3.9-validation.md).
+**English**
 
-*Patch 0.3.9 packages the improved bilingual getting-started and composition
-guide. Behavior and authority boundaries remain unchanged.*
+Turn one source into a work request with a testable goal. Start in the project folder containing `.specify`. Check `specify preset list` before installing. [Follow the English instructions](README.EN.md) or [try the example](docs/user-guide.EN.md#example).
 
-Paketversion / Package version: **0.3.14**. Der Installationsbefehl steht
+## Technische Referenz / Technical reference
+
+Versionsangaben zu früheren Änderungen gelten für den jeweils genannten Stand. Das Paket und die installierte Version können voneinander abweichen.
+
+Earlier changes apply to the versions named there. Your installation may differ from this package.
+
+**Prüfbare Abnahmekriterien / Observable acceptance criteria**
+
+Beschreibe je Bedienweg die nötige Laufzeit, Eingaben, Grenzen, beobachtbare Ergebnisse, Fehler und Korrekturschritte. Benenne Übergabeprodukte und prüfbare Abnahmekriterien mit Beispielen. Frage Einheiten, Genauigkeit und Rundung nur bei fachlichem Bedarf ab. Kläre fehlende Kriterien vor Freigabe. Die Vorbereitung mehrerer Lastenhefte erlaubt keinen Umsetzungsstart.
+
+<span lang="en">For each interface specify runtime, inputs, boundaries, observable outcomes, errors and recovery steps. Name deliverables and testable acceptance criteria with examples. Ask about units, precision and rounding only when relevant. Clarify missing criteria before approval. Preparing multiple intakes does not authorize implementation.</span>
+
+Paketversion / Package version: **0.3.17**. Der Installationsbefehl steht
 auf einer Zeile und bindet das genaue Release-ZIP, damit die automatische
 Community-Prüfung ihn direkt auswerten kann. Die Generatorvorlage bindet
-0.3.14; bekannte Schema-2-Receipts einschließlich 0.3.6, 0.3.7, 0.3.8, 0.3.9, 0.3.10, 0.3.11 und 0.3.12 bleiben
+0.3.17; bekannte Schema-2-Receipts einschließlich 0.3.6, 0.3.7, 0.3.8, 0.3.9, 0.3.10, 0.3.11 bis 0.3.16 bleiben
 gültig und unverändert. Dieser Patch gleicht die DE-/EN-Anleitung aneinander an.
 Keine neue Command-, Schema-, Prioritäts- oder Ausführungsberechtigung.
 
 The installation command is a single line bound to the exact release ZIP for
-automatic community validation. The generator template binds 0.3.14 and keeps
-known schema-2 receipts, including 0.3.6 through 0.3.12, valid without rewriting
+automatic community validation. The generator template binds 0.3.17 and keeps
+known schema-2 receipts, including 0.3.6 through 0.3.16, valid without rewriting
 them. This patch aligns the German/English instructions. No new command,
 schema, priority or execution authority is introduced.
 See [patch preparation and documentation](docs/release-0.3.9-validation.md).
@@ -49,7 +61,10 @@ bleiben gesperrt. Schema, Commands und Prioritaet bleiben gleich.
 Running Active series with an Active member may have no additional Eligible
 candidate. The candidate remains N/A; this grants no execution authority.
 Ready still requires exactly one candidate, and all integrity checks remain.
-Documentation target combination (not a new field-test claim): Authoring 0.3.10, Review 0.2.7, Sequencing 0.2.11.
+
+Beispiel für das Zusammenspiel von Authoring 0.3.17, Review 0.2.12 und Sequencing 0.4.1. Das frühere Beispiel mit 0.3.10, 0.2.7 und 0.2.11 ist historisch. Die Versionsliste belegt keinen Feldtest.
+
+Example with Authoring 0.3.17, Review 0.2.12 and Sequencing 0.4.1. The earlier example with 0.3.10, 0.2.7 and 0.2.11 is historical. A version list provides no field test evidence.
 
 Fuer die Python-basierten Pruefungen eine gepflegte Python-Version verwenden.
 macOS-System-Python 3.9 kann gueltige UTC-Zeitstempel mit sieben Nachkommastellen
@@ -100,7 +115,9 @@ Recommended priority: `64`, after Agent Parity (`60`) and before Intake Review
 (`65`), Autonomous Run (`70`), and Parallel Autonomous Run (`80`). Spec Kit
 `>=0.8.3` is required.
 
-## Why This Preset Exists / Warum dieses Preset existiert
+<a id="why-this-preset-exists--warum-dieses-preset-existiert"></a>
+
+## Zweck / Why This Preset Exists
 
 ### Einstieg und Phasengrenzen / Getting Started and Phase Boundaries
 
@@ -156,7 +173,9 @@ decides whether that intake is actually ready.*
 Creating an intake starts no review, feature, implementation, campaign, commit,
 push, pull request, or merge.
 
-## Commands / Befehle
+<a id="commands--befehle"></a>
+
+## Befehle / Commands
 
 - `$speckit-intake-create`: erzeugt einen neuen Intake oder eine ausdrücklich
   freigegebene Intake-Serie.
@@ -173,10 +192,14 @@ push, pull request, or merge.
 normal changes. Delete uses archive plus tombstone. Status verifies provenance
 and freshness without writing.*
 
-## Install
+<a id="install"></a>
+
+<a id="preset-install"></a>
+
+## Installation / Install
 
 ```bash
-specify preset add --from https://github.com/hindermath/spec-kit-preset-intake-authoring-governance/archive/refs/tags/v0.3.14.zip --priority 64
+specify preset add --from https://github.com/hindermath/spec-kit-preset-intake-authoring-governance/archive/refs/tags/v0.3.17.zip --priority 64
 specify preset list
 specify preset info intake-authoring-governance
 specify preset resolve intake-authoring-policy-template
@@ -185,7 +208,9 @@ specify preset resolve intake-authoring-policy-template
 The preset is optional. Installation alone does not require authoring or make
 Intake Review mandatory. Repository policy chooses when either gate applies.
 
-## Quick Start / Schnellstart
+<a id="quick-start--schnellstart"></a>
+
+## Schnellstart / Quick Start
 
 ### Direct prompt / Direkter Prompt
 
@@ -219,7 +244,9 @@ $speckit-intake-create Nutze in dieser Reihenfolge docs/problem.txt, docs/securi
 $speckit-intake-create Nutze planning/baseline.md, danach den folgenden Zusatztext und zuletzt tests/expected-cases.txt. Der Zusatztext ist eine neue Stakeholder-Entscheidung, aber keine pauschale Ueberschreibregel: [text]
 ```
 
-## Output / Ausgabe
+<a id="output--ausgabe"></a>
+
+## Ausgabe / Output
 
 The generic fallback writes:
 
@@ -243,7 +270,9 @@ The intake contains:
 - assumptions and open decisions;
 - copy-ready Specify and Autonomous prompts.
 
-## Clarification / Klaerung
+<a id="clarification--klaerung"></a>
+
+## Klärung / Clarification
 
 The command asks only questions whose answers change scope, security, delivery,
 acceptance, or another material contract. It asks exactly one at a time and no
@@ -262,7 +291,9 @@ The blocked prompt sections contain canonical command IDs and open decision
 IDs, but no executable invocation line. A later authorized update can complete
 the same intake without losing provenance.
 
-## Read / Lesen
+<a id="read--lesen"></a>
+
+## Lesen / Read
 
 ```text
 $speckit-intake-read intakes/order-import-validation.md
@@ -280,7 +311,9 @@ ungefragt Quelldokumente vollständig. Read ist hashbeweisbar schreibfrei.
 and hashes. JSON emits the same structured fields. Read never changes files or
 copies source bodies wholesale.*
 
-## Explicit Updates / Ausdrückliche Updates
+<a id="explicit-updates--ausdrückliche-updates"></a>
+
+## Ausdrückliche Änderungen / Explicit Updates
 
 Create refuses existing targets and reports Update as the exact safe action.
 Update requires the exact target plus explicit current authority. It hashes and
@@ -294,7 +327,9 @@ $speckit-intake-update Aktualisiere intakes/order-import-validation.md ausdrück
 General autonomy, an earlier delivery mode, or write permission elsewhere is
 not update authority for an intake.
 
-## Logical Delete / Logisches Löschen
+<a id="logical-delete--logisches-löschen"></a>
+
+## Logisches Löschen / Logical Delete
 
 ```text
 $speckit-intake-delete Lösche intakes/order-import-validation.md logisch. Grund: Der Auftrag wurde nachweisbar zurückgezogen.
@@ -330,7 +365,9 @@ unveraendert; ein frueheres Receipt wird nicht erfunden.
 Die Validatoren lesen Git-Blobs nur bis 8 MiB; bei groesseren historischen
 Blobs ist begrenzte Snapshot-Evidence oder eine Aufteilung der Quelle noetig.
 
-## Source Contract / Quellenvertrag
+<a id="source-contract--quellenvertrag"></a>
+
+## Regeln für Quellen / Source Contract
 
 - Sources are processed in the order supplied.
 - No later source silently overrides an earlier one.
@@ -363,7 +400,9 @@ shows the exact URL set, topic coverage, depth, and limits. Defaults are depth
 1, 25 pages, 2 MiB per response, 20 MiB aggregate, and five redirects. There is
 no silent truncation.
 
-## Approved Intake Series / Freigegebene Intake-Serie
+<a id="approved-intake-series--freigegebene-intake-serie"></a>
+
+## Freigegebene Auftragsserie / Approved Intake Series
 
 Large input is not split by size alone. Independent goals, scope boundaries, or
 acceptance contracts may justify a series. Before writing, Create or Update
@@ -395,7 +434,9 @@ Dateiinhalte und den vollständigen Receipt samt `operationId`.
 Bei Delete-/DeleteSeries-Operationen ohne neu veröffentlichte Ziele ist
 `targets` eine leere Liste.
 
-## Language And Accessibility / Sprache und Barrierefreiheit
+<a id="language-and-accessibility--sprache-und-barrierefreiheit"></a>
+
+## Sprache und Barrierefreiheit / Language And Accessibility
 
 Repository guidance controls the language. Without a project rule, the
 dominant source language is retained. Explanatory content targets CEFR B2.
@@ -405,7 +446,9 @@ stable reading order, and information that does not depend on color or visual
 position. Applicable WCAG 2.2 Level AA expectations remain part of the intake,
 including when the intake describes a later CLI, document, or user interface.
 
-## Prompt Safety / Prompt-Sicherheit
+<a id="prompt-safety--prompt-sicherheit"></a>
+
+## Sichere Eingaben / Prompt Safety
 
 The Specify prompt binds the exact saved intake and explicitly stops before
 implementation or remote writes.
@@ -427,7 +470,9 @@ speckit.specify
 speckit.autonomous
 ```
 
-## Receipt / Receipt
+<a id="receipt--receipt"></a>
+
+## Quittung / Receipt
 
 New writes use receipt schema 2.0. It records stable intake identity, operation
 identity/type, normalized source and target hashes, URL evidence, profile,
@@ -474,7 +519,9 @@ implementation or remote authority. `DirectoryStrict` validates a dedicated
 active directory; `SeriesManifest` supports established flat or mixed layouts
 without trusting manual counts.*
 
-## Status / Statuspruefung
+<a id="status--statuspruefung"></a>
+
+## Statusprüfung / Status
 
 ```text
 $speckit-intake-create-status specs/intake-authoring-receipts/order-import-validation.json
@@ -496,7 +543,9 @@ Inline and external sources are snapshot-only after creation. Status reports
 that proof boundary rather than pretending to re-read an unavailable path.
 URL revalidation requires an explicit request and remains read-only.
 
-## Review Handoff / Uebergabe an Review
+<a id="review-handoff--uebergabe-an-review"></a>
+
+## Übergabe zur Prüfung / Review Handoff
 
 After a valid `ReadyForReview` result, the command reports exactly one next
 action:
@@ -508,7 +557,9 @@ $speckit-intake-review intakes/order-import-validation.md
 It does not run that command. Intake Review stays independent and may still
 return `NeedsClarification`, `NeedsRemediation`, or `Rejected`.
 
-## Composition / Komposition
+<a id="composition--komposition"></a>
+
+## Zusammenspiel / Composition
 
 Recommended optional stack:
 
@@ -520,11 +571,13 @@ Autonomous Run Governance           70
 Parallel Autonomous Run Governance  80
 ```
 
-The public standard eight-preset profile remains unchanged. Projects can
+Your project defines the preset profile. Projects can
 install Authoring without Review, and Presets 7/8 remain usable without either
 optional intake preset.
 
-## Validation
+<a id="validation"></a>
+
+## Prüfung / Validation
 
 Read-only artifact validators are included for Bash and PowerShell. They accept
 legacy receipts plus schema-2.0 receipts, series, operations, and tombstones:
@@ -543,7 +596,9 @@ pwsh -NoProfile -File scripts/validate-intake-authoring-receipt.ps1 `
 
 The validators grant no authoring, review, implementation, or remote authority.
 
-## License
+<a id="license"></a>
+
+## Lizenz / License
 
 MIT License. See `LICENSE`.
 
@@ -614,3 +669,21 @@ prueft den gueltigen Quellenumzug und eine abweichende Quellhash-Bindung.
 *The same unique archive proof applies to missing repository file sources in
 historical receipts. The recorded source hash must still match; other missing
 sources remain errors. Lifecycle tests cover valid source archival and hash drift.*
+
+## Einsatz und Feldtests / Practical use and field testing
+
+- **Praktischer Einsatz** — [TinyCalc][practice-1] und [Show-CommandTui400][practice-2] führen v0.3.14 als aktiviert.
+- **Feldtest** — [Szenario A][practice-field] (`Positive`) mit C# auf macOS 27.2, .NET SDK 11.0.100, `LocalImplementation`. Vier Lastenhefte wurden erstellt.
+- **Kontinuierliche Verbesserung** — Nach abweichenden Rechenergebnissen sollen Lastenhefte Präzision und Rundung vorgeben. [Gegenproben im Runbook][practice-next-de]
+- **Aussagegrenzen** — Die Register belegen die Installation. Szenario A nennt keine getestete Preset-Version. Offen bleibt die Behandlung unvollständiger Entwürfe.
+
+- **Practical use** — [TinyCalc][practice-1] and [Show-CommandTui400][practice-2] list v0.3.14 as enabled.
+- **Field testing** — [Scenario A][practice-field] (`Positive`) with C# on macOS 27.2, .NET SDK 11.0.100, `LocalImplementation`. Four feature briefs were created.
+- **Continuous improvement** — After two results differed, the next briefs should specify precision and rounding. [Runbook follow-up checks][practice-next-en]
+- **Evidence boundaries** — The registries establish installation. Scenario A does not identify the tested preset version. Incomplete drafts remain untested.
+
+[practice-1]: https://github.com/hindermath/TinyCalc/blob/ccdd4c7e485866bc1f71e9214739cac19cf354e2/.specify/presets/.registry
+[practice-2]: https://github.com/hindermath/Show-CommandTui400/blob/23ea9610ebe285dbbf437d86482b57db2714759b/.specify/presets/.registry
+[practice-field]: https://github.com/hindermath/home-baseline/blob/13e2a2aea8d8a602f99ba8fcbbebb72129aa4f6b/docs/runbooks/preset-e2e/evidence/scenario-a-mac-b-csharp.md#evidence-intake-and-series
+[practice-next-de]: https://github.com/hindermath/home-baseline/blob/aee99015dae1104203b55abf166aa67f89993fd1/docs/runbooks/preset-e2e/README.md#gegenproben-aus-dem-gemeinsamen-ac-lauf
+[practice-next-en]: https://github.com/hindermath/home-baseline/blob/aee99015dae1104203b55abf166aa67f89993fd1/docs/runbooks/preset-e2e/README.md#follow-up-checks-from-the-joint-ac-run

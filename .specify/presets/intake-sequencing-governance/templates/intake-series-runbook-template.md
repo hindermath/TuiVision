@@ -90,6 +90,15 @@ Im Modus SeriesManifest darf eine Idle-Serie neben aktiven Standalone-Intakes
 bestehen. Physischer Aktivbestand und Serienmitgliedschaft bleiben getrennt.
 DirectoryStrict verlangt fuer Idle einen leeren aktiven Bestand.
 
+## Geprüfte Vorgängerergebnisse / Verified predecessor outputs
+
+DE: Prüfe vor jedem Wechsel und nach Unterbrechungen erneut die freigegebene Reihenfolge, verbindliche Vorgänger und Ergebnisse. Für geprüfte Übergaben im Manifest requireHandoffs auf true setzen. Binde je abgeschlossenem Ziel eine eigene Ergebnisdatei mit handoffPath relativ zum Repository und handoffSha256 über die Originalbytes. Bei ISG010 anhalten. Die Anzeige des nächsten Ziels erteilt keine Startfreigabe.
+
+EN: Before every transition and after interruptions revalidate approved order, binding predecessors and outputs. Set requireHandoffs to true in the manifest for verified handoffs. Bind a distinct output per completed target using repository-relative handoffPath and handoffSha256 over raw bytes. Stop on ISG010. Showing the next eligible target never authorizes starting it.
+
+- [ ] DE: Auftrag · Repository · Feature · Versuch · Eingabestand · eingesetzte Werkzeuge · Ergebnis · Prüfsumme. Ohne Pflichtmodus bleiben bisherige Manifeste gültig. Angegebene Paare werden immer geprüft. Nach Änderung neue Freigabe einholen, alte Versuche getrennt erhalten. Archivprüfung prüft nur die Struktur der Übergabe.
+- [ ] EN: Task · repository · feature · attempt · input revision · tools used · output · digest. Legacy manifests default to false. Supplied pairs are always validated. Seek renewed approval after changes and preserve earlier attempts separately. Archived validation checks handoff structure only.
+
 ## Nutzungshilfe / Reader help
 
 DE: Abhängigkeiten und Reihenfolge vorhandener Arbeitsaufträge erklären, ohne ihre Arbeit zu starten. Diese Vorlage ist ein auszufüllender Starter, kein bestandener Nachweis. Vorhandene passende Evidence weiterverwenden.

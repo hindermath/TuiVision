@@ -1,93 +1,91 @@
-# User guide: cross-platform-governance
+# Cross-Platform Governance – User guide
 
-<!-- current-package: 0.2.6 -->
+<!-- current-package: 0.2.9 -->
 
-Package identity: **v0.2.6**. [Preparation and publication boundary](release-0.2.6-validation.md). The release page, not this preparation snapshot, proves publication and the external archive hash. Earlier version records below remain historical.
+[Deutsch](user-guide.md) · [English overview](../README.EN.md) · [Technical reference](../README.md)
 
-[Release-Abschluss und Verbesserungsprofil / Publication closeout and improvement profile](release-0.2.4-validation.md).
+**v0.2.9** · [Release](https://github.com/hindermath/spec-kit-preset-cross-platform-governance/releases) · [Version notes v0.2.9](release-0.2.9-validation.md) · [Earlier record v0.2.4](release-0.2.4-validation.md)
 
-The linked base-package evidence remains historical; this package includes the source corrections as a new version.
-
-[Deutsch](user-guide.md) · [Preset reference](../README.md)
-
-Historical base package **v0.2.4**. Verify the actually published version on the [release page](https://github.com/hindermath/spec-kit-preset-cross-platform-governance/releases). This guide grants no merge, release or project authority.
-
-Contents: [Start](#start) · [Example](#example) · [Terms](#terms) · [Routing](#routing) · [Troubleshooting](#help) · [References](#references)
+[Start](#start) · [Example](#example) · [Terms](#terms) · [Roles](#routing) · [Troubleshooting](#help) · [Sources](#references)
 
 <a id="start"></a>
 
-## Start and audience
+## First steps
 
-Check the same functional behaviour on named platforms without claiming unperformed tests.
+Compare how the same task works on different operating systems.
 
-For apprentices in all four IHK IT occupations: IT specialists (application development, systems integration, data/process analysis, digital networking), IT systems electronics technicians, digitalisation management specialists and IT systems management specialists. Also for developers without specialist governance knowledge. You do not need to edit hashes or invent model IDs to ask for the next step. Ask the maintainer to check technical bindings.
+For first-year apprentices and above in all four IHK IT occupations. No Spec Kit experience is needed. A preset adds templates or rules to your project.
 
-Use an already initialized Spec Kit target repository. Read the prerequisites and installation instructions in the preset reference first; replace example paths. A template is a starter, not completed evidence. Installation adds instructions and files; it does not start a feature or grant approval.
+For IT specialists (application development, systems integration, data and process analysis, digital networking), IT systems electronics technicians, IT systems management trainees and digitalisation management trainees.
 
-Input: Name the script, target platforms and existing Bash/PowerShell variants.
+Open the root of your initialized Spec Kit project, the folder containing `.specify`. Check the path with `Get-Location` in PowerShell 7 or `pwd` in Bash.
 
-<a id="example"></a>
-
-## One complete example
-
-1. Describe the bounded task and existing files. Do not silently widen scope.
-2. Use the following example in the agent chat. It is a prompt, not a shell command:
-
-~~~text
-Use script-parity-checklist-template for check-example.sh and check-example.ps1. Plan docs/cross-platform/check-example.md, a man page and bilingual PowerShell help with native tests.
-~~~
-
-3. Equivalent behaviour, preview, exit codes and help are documented comparably. Justified native exceptions and untested platforms stay visible.
-4. Check the result and recorded next action. Changes, repair, feature execution and delivery each need their applicable authority. A passing technical check is not human acceptance.
-
-Read-only installation check in the initialized target repository:
+Check the installation with these two terminal commands first. If the preset is missing, see [installation](../README.EN.md).
 
 ~~~text
 specify preset info cross-platform-governance
 specify preset resolve script-parity-checklist-template
 ~~~
 
-Resolve reports the selected template source; it does not fill in or execute that template.
+Expect `info` to show `cross-platform-governance` at v0.2.9. `resolve` shows which source provides the template. Check that source before use. If it differs, check the project profile first.
+
+<a id="example"></a>
+
+## Worked example
+
+Use a test file called `Mai 01.csv`. Check that the PowerShell and Bash versions both read that exact file. Compare the output and exit code. List only the systems you actually tested.
+
+Name the script, target platforms and existing Bash/PowerShell variants.
+
+Example for your AI assistant chat. Replace sample paths and use only approved data.
+
+~~~text
+Use script-parity-checklist-template for check-example.sh and check-example.ps1. Plan docs/cross-platform/check-example.md, a man page and bilingual PowerShell help with native tests.
+~~~
+
+**Check the result**
+
+Equivalent behaviour, preview, exit codes and help are documented comparably. Justified native exceptions and untested platforms stay visible.
+
+Discuss open questions. Get the required approval before making changes or delivering work.
 
 <a id="terms"></a>
 
 ## Terms and evidence
 
-- **Parität:** Equivalent functional behaviour, not identical source code.
+- **Parity:** Equivalent functional behaviour, not identical source code.
 - **Manpage:** Locally readable Unix manual page, usually opened with man.
 - **WhatIf / Dry-Run:** Preview of planned changes; inspect the tool's actual side-effect contract.
 
-Where the existing contract uses these values: Applicable means relevant, not passed; N/A needs a reason; Open needs the recorded next action and responsible person. This explanation adds no fields to existing schemas. Keep genuine historical evidence; never edit a hash or approval just to make a check pass.
+A checksum (hash) helps you detect changes to a file. Keep the original evidence. Where used, `Applicable` means relevant, `N/A` needs a reason and `Open` means unresolved. Record who will follow up and what they should do.
 
 <a id="routing"></a>
 
-## Stable routing and explicit actions
+## Commands and roles
 
-| Command | Declared role |
+A role describes the type of task. The table shows the assignments in [model-routing.json](../model-routing.json).
+
+| Command | Role |
 |---|---|
 | `speckit.specify` | `frontier-reasoning` |
 | `speckit.plan` | `frontier-reasoning` |
 | `speckit.tasks` | `frontier-reasoning` |
 
-Roles describe tasks, not a model name or quality guarantee. Read the actual model-routing.json contract; generic examples such as coding-review do not override a stronger command requirement. The existing autonomous runner retains the strongest overlapping role, independently of installation priority. Merely installing a role contract does not switch a live chat or configure personal profiles.
-
-A model-free script check and an agent assessment are different activities. Model calls, including model-access preflights, can consume quota even when they are read-only. No probe or provider switch is authorized by this documentation. No new dynamic-routing implementation is included.
-
-Package version, schema version and historical field test are different facts. Earlier acceptance applies only to its recorded scope and source state.
+Installation leaves the model unchanged. Where roles overlap, the autonomous workflow uses the strongest required role. Priority orders templates. Even an access check can use quota and needs separate approval.
 
 <a id="help"></a>
 
-## Troubleshooting and safe next action
+## Troubleshooting
 
 Syntax checking is not native Windows/Linux/macOS evidence. Give rationale and scope for a single-platform exception; do not remove required checks.
 
-If a command or template is missing, inspect preset info and the manifest below. Check the documented minimum tools and enabled installation. Resolve ambiguity with the maintainer; do not change policy, disable validators or claim an unperformed test. A safety blocker remains a blocker.
+If a command is missing, compare the installed version with the package details. Ask your mentor if unsure. Keep the checks enabled.
 
-This language/accessibility pass targets CEFR B2 and applicable WCAG 2.2 AA. Static tests do not certify that target. Screen-reader, Braille and representative-user tests not actually performed remain unverified.
+The goals are clear language at CEFR B2 and the applicable WCAG 2.2 AA criteria. Check keyboard navigation and screen reader output. List any tests you could not perform.
 
 <a id="references"></a>
 
-## Templates and deeper reference
+## Sources and templates
 
 - [`script-parity-checklist-template`](../templates/script-parity-checklist-template.md)
 - [`man-page-template`](../templates/man-page-template.md)
@@ -98,3 +96,9 @@ These names identify available starters; they are not an instruction to create e
 - [Manifest and prerequisites](../preset.yml)
 - [Stable command-role contract](../model-routing.json)
 - [Documentation scope, review and test limits](documentation-closeout.md)
+
+## Packaged startup
+
+Copy examples from the final manual. In each supported environment launch the delivered package under a fresh user profile from an unrelated working directory, including a path with spaces. Record the resolved runtime, loaded components, expected and actual output, recovery and exit. Failure to start is a failure.
+
+Package digest · platform · shell · directory change · command · launch · output · exit code. Removing a required library in a test copy must fail startup even with an unchanged launcher. Repeat with the complete package.

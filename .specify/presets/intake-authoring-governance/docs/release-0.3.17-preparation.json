@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "presetId": "intake-authoring-governance",
+  "packageVersion": "0.3.17",
+  "historicalPublicationVersion": "0.3.9",
+  "candidate_status": "Prepared",
+  "release_status": "NotEstablishedAtPreparation",
+  "sourceCommit": "4deda0656852ad72154d9e110032c27743fe6b3e",
+  "previousReleaseVersion": "0.3.16",
+  "externalPublicationEvidence": "https://github.com/hindermath/spec-kit-preset-intake-authoring-governance/releases/tag/v0.3.17",
+  "runtimeChanged": true,
+  "generatorSchemaChanged": false,
+  "changeKind": "PriorReceiptCompatibility",
+  "authorizationReference": "Maintainer request for coordinated patch PRs and MergeAndSync. Publication is separate.",
+  "preparedAt": "2026-12-30T18:13:01.925265+00:00",
+  "commandsChanged": false,
+  "authorizationScope": "MergeAndSync",
+  "metadataCorrectionApproved": true,
+  "runtimeChangeScope": "Keep accepting schema 2 receipts from 0.3.16 after the generator version changes."
+}

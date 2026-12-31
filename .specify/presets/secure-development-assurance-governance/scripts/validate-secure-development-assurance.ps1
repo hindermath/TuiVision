@@ -540,33 +540,59 @@ function Test-SDABaselineContract {
     foreach ($item in @($manifest.learningDocuments)) {
         $documents.Add([pscustomobject]@{ path = $item.path; version = $item.version; kind = 'learning' })
     }
-    if ($bindings.Count -ne $documents.Count) {
-        Stop-SDAValidation "Dokumentbindungen unvollständig: erwartet $($documents.Count), gefunden $($bindings.Count)."
-    }
-    $duplicateBindings = $bindings | Group-Object path | Where-Object Count -gt 1
-    if ($duplicateBindings) {
-        Stop-SDAValidation "Doppelte Dokumentbindung: $($duplicateBindings.Name -join ', ')"
-    }
+    # Erst das gebundene Manifest prüfen. Dann unabhängige Befunde je Datei sammeln.
+    # Trust the bound manifest before collecting independent findings per file.
+    $findings = [Collections.Generic.List[string]]::new()
     $docRoot = Split-Path -Parent $fullManifestPath
+    foreach ($group in @($documents | Group-Object path -CaseSensitive | Where-Object Count -gt 1)) {
+        $findings.Add("Doppelter Dokumentpfad: $($group.Name)")
+    }
+    foreach ($entry in $bindings) {
+        if ($entry.path -cnotin $documents.path) {
+            $findings.Add("Unerwartete Dokumentbindung: $($entry.path)")
+        }
+    }
     foreach ($document in $documents) {
-        Test-SDARelativePath $document.path 'Manifest-Dokumentpfad'
-        $bindingMatches = @($bindings | Where-Object path -eq $document.path)
-        if ($bindingMatches.Count -ne 1) {
-            Stop-SDAValidation "Dokumentbindung fehlt oder ist doppelt: $($document.path)"
+        $relative = $document.path
+        $boundHash = $null
+        try {
+            Test-SDARelativePath $relative 'Manifest-Dokumentpfad'
+            if ($document.version -isnot [string] -or [string]::IsNullOrWhiteSpace($document.version)) {
+                Stop-SDAValidation "Manifest-Version fehlt: $relative"
+            }
+        } catch {
+            $findings.Add("$relative - $($_.Exception.Message)")
+            continue
         }
-        $boundVersion = Get-SDAText $bindingMatches[0] 'version' "documentBindings[$($document.path)].version"
-        $boundHash = Get-SDAText $bindingMatches[0] 'normalizedSha256' "documentBindings[$($document.path)].normalizedSha256"
-        if ($boundVersion -ne $document.version) {
-            Stop-SDAValidation "Versionsbindung stimmt nicht: $($document.path)"
-        }
-        if ($boundHash -notmatch '^[0-9a-f]{64}$') {
-            Stop-SDAValidation "Hashbindung ist ungültig: $($document.path)"
-        }
-        $fullPath = Resolve-SDAConfinedFile (Join-Path $docRoot $document.path) $docRoot 'Kontrolliertes Dokument'
-        if ((Get-SDANormalizedSha256 $fullPath) -ne $boundHash) {
-            Stop-SDAValidation "Dokument-Hashdrift: $($document.path)"
-        }
-        Test-SDADocumentVersion $fullPath $document.path $document.version $document.kind
+        try {
+            $bindingMatches = @($bindings | Where-Object { $_.path -ceq $relative })
+            if ($bindingMatches.Count -ne 1) {
+                Stop-SDAValidation "Dokumentbindung fehlt oder ist doppelt: $relative"
+            }
+            $boundVersion = Get-SDAText $bindingMatches[0] 'version' "documentBindings[$relative].version"
+            if ($boundVersion -cne $document.version) { Stop-SDAValidation "Versionsbindung stimmt nicht: $relative" }
+            $boundHash = Get-SDAText $bindingMatches[0] 'normalizedSha256' "documentBindings[$relative].normalizedSha256"
+            if ($boundHash -cnotmatch '^[0-9a-f]{64}$') {
+                $boundHash = $null
+                Stop-SDAValidation "Hashbindung ist ungültig: $relative"
+            }
+        } catch { $findings.Add($_.Exception.Message) }
+        try {
+            $fullPath = Resolve-SDAConfinedFile (Join-Path $docRoot $relative) $docRoot 'Kontrolliertes Dokument'
+            if ($boundHash -and (Get-SDANormalizedSha256 $fullPath) -cne $boundHash) {
+                $findings.Add("Dokument-Hashdrift: $relative")
+            }
+            Test-SDADocumentVersion $fullPath $relative $document.version $document.kind
+        } catch { $findings.Add("$relative - $($_.Exception.Message)") }
+    }
+    foreach ($relative in @($manifest.managedBinaryFiles) + @($manifest.managedReferenceFiles)) {
+        try {
+            Test-SDARelativePath $relative 'Verwalteter Referenzpfad'
+            $null = Resolve-SDAConfinedFile (Join-Path $docRoot $relative) $docRoot 'Verwaltete Referenz'
+        } catch { $findings.Add("$relative - $($_.Exception.Message)") }
+    }
+    if ($findings.Count -gt 0) {
+        Stop-SDAValidation ("Baseline-Inventar unvollständig oder abweichend." + [Environment]::NewLine + ($findings -join [Environment]::NewLine))
     }
 
     $itemIds = [Collections.Generic.List[string]]::new()
@@ -594,10 +620,6 @@ function Test-SDABaselineContract {
         Stop-SDAValidation 'Sammelbanddrift gegenüber den zwölf Einzelchecklisten.'
     }
     Test-SDAActiveMetadataField $compendiumPath $manifest.compendium.path '**Baseline-Version / Baseline version:**' "**Baseline-Version / Baseline version:** ${baselineVersion}" -AllowEmbeddedBaseline
-    foreach ($relative in @($manifest.managedBinaryFiles) + @($manifest.managedReferenceFiles)) {
-        Test-SDARelativePath $relative 'Verwalteter Referenzpfad'
-        $null = Resolve-SDAConfinedFile (Join-Path $docRoot $relative) $docRoot 'Verwaltete Referenz'
-    }
 }
 
 function Test-SDAImageImpact {

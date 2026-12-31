@@ -1,55 +1,59 @@
-# Nutzungsleitfaden: parallel-autonomous-run-governance
+# Parallel Autonomous Run Governance – Anleitung
 
-<!-- current-package: 0.2.13 -->
+<!-- current-package: 0.5.1 -->
 
-Paketkennung: **v0.2.13**. [Vorbereitung und Veröffentlichungsgrenze](release-0.2.13-validation.md). Die Release-Seite und der externe Archivnachweis belegen die Veröffentlichung, nicht dieser Vorbereitungsstand. Frühere Versionsnachweise unten bleiben historisch.
+[English](user-guide.EN.md) · [Technische Referenz](../README.md)
 
-<span lang="en">Package identity: v0.2.13. The release page and external archive evidence prove publication, not this preparation snapshot. Earlier version records below remain historical.</span>
+**v0.5.1** · [Veröffentlichung](https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance/releases) · [Versionshinweise v0.5.1](release-0.5.1-validation.md) · [Früherer Nachweis v0.2.8](release-0.2.8-validation.md)
 
-[Release-Abschluss und Verbesserungsprofil / Publication closeout and improvement profile](release-0.2.8-validation.md).
-
-Der unten verlinkte Basispaket-Nachweis bleibt historisch; dieses Paket nimmt die Quellenkorrekturen als neue Version auf.
-
-[English](user-guide.EN.md) · [Preset-Referenz](../README.md)
-
-Historisches Basispaket **v0.2.8**. Den tatsächlich veröffentlichten Stand auf der [Release-Seite](https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance/releases) prüfen. Dieser Leitfaden erteilt keine Merge-, Release- oder Projektfreigabe.
-
-Inhalt: [Start](#start) · [Beispiel](#example) · [Begriffe](#terms) · [Routing](#routing) · [Fehlerhilfe](#help) · [Referenzen](#references)
+[Start](#start) · [Beispiel](#example) · [Begriffe](#terms) · [Rollen](#routing) · [Fehlerhilfe](#help) · [Quellen](#references)
 
 <a id="start"></a>
 
-## Start und Zielgruppe
+## Erste Schritte
 
-Mehrere autorisierte Feature-Läufe mit getrennten Arbeitskopien koordinieren.
+Koordiniere unabhängige Arbeiten und prüfe vor dem Zusammenführen, ob sie zusammenpassen.
 
-Für Auszubildende aller vier IHK-IT-Berufe: Fachinformatiker*innen (Anwendungsentwicklung, Systemintegration, Daten- und Prozessanalyse, Digitale Vernetzung), IT-System-Elektroniker*innen, Kaufleute für Digitalisierungsmanagement und Kaufleute für IT-System-Management. Ebenso für Entwickelnde ohne Governance-Spezialwissen. Du musst zum Einstieg keine Hashes bearbeiten oder Modell-IDs erfinden. Technische Bindungen mit der Betreuung prüfen.
+Ab dem ersten Ausbildungsjahr in allen vier IHK-IT-Berufen. Du brauchst keine Erfahrung mit Spec Kit. Ein Preset ergänzt dein Projekt um Vorlagen oder Regeln.
 
-Nutze ein bereits mit Spec Kit initialisiertes Ziel-Repository. Lies zuerst Voraussetzungen und Installation in der Preset-Referenz; ersetze Beispielpfade. Eine Vorlage ist ein Starter, kein ausgefüllter Nachweis. Installation ergänzt Anweisungen und Dateien; sie startet kein Feature und erteilt keine Freigabe.
+Für Fachinformatiker*innen (Anwendungsentwicklung, Systemintegration, Daten- und Prozessanalyse, Digitale Vernetzung), IT-System-Elektroniker*innen sowie Kaufleute für IT-System-Management und für Digitalisierungsmanagement.
 
-Eingabe: Benenne Kampagne, Worker, gemeinsame Schreibziele, Delivery-Modus und lokale Runner.
+Öffne den Hauptordner des mit Spec Kit eingerichteten Zielprojekts. Dort liegt `.specify`. Prüfe den Ordner mit `Get-Location` in PowerShell 7 oder `pwd` in Bash.
 
-<a id="example"></a>
-
-## Ein vollständiges Beispiel
-
-1. Beschreibe den begrenzten Auftrag und vorhandene Dateien. Scope nicht still erweitern.
-2. Nutze das folgende Beispiel im Agentenchat. Es ist ein Prompt, kein Shell-Befehl:
-
-~~~text
-$speckit-parallel-autonomous-status — Kampagne nur lesen, Worker-Blocker und nächste Aktion berichten. Keine Worker starten und nicht konsolidieren.
-~~~
-
-3. Kampagnenstatus, isolierte Worker, Abhängigkeiten und Konsolidierungsgrenze sind sichtbar. Parallele Worker bedeuten keine parallele Schreibfreigabe für dieselbe Datei.
-4. Prüfe Ergebnis und dokumentierte nächste Aktion. Änderungen, Reparatur, Feature-Ausführung und Lieferung brauchen jeweils die passende Autorität. Ein grüner technischer Check ist keine menschliche Abnahme.
-
-Lesende Installationsprüfung im initialisierten Ziel-Repository:
+Prüfe zuerst die Installation mit den folgenden beiden Terminalbefehlen. Falls das Preset fehlt, lies die [Installationshinweise](../README.md#preset-start).
 
 ~~~text
 specify preset info parallel-autonomous-run-governance
 specify preset resolve parallel-campaign-template
 ~~~
 
-Resolve zeigt die ausgewählte Vorlagenquelle; es füllt die Vorlage nicht aus und führt sie nicht aus.
+`info` soll `parallel-autonomous-run-governance` in Version v0.5.1 zeigen. `resolve` zeigt, aus welcher Quelle die Vorlage stammt. Prüfe diese Quelle vor der Nutzung. Bei Abweichungen kläre zuerst das Projektprofil.
+
+<a id="example"></a>
+
+## Praxisbeispiel
+
+Zwei Teams arbeiten getrennt an Import und Export. Beide wollen dieselbe Anleitung ändern. Lege fest, wer die Beiträge nacheinander übernimmt. Prüfe danach beide Beispiele zusammen.
+
+Eine Kampagne fasst mehrere Arbeitsabläufe zusammen. Nenne die einzelnen Abläufe (Worker), gemeinsam genutzte Dateien, lokale Werkzeuge und Lieferrechte.
+
+Beispiel für den Chat mit deinem KI-Assistenten. Ersetze Beispielpfade und nutze nur freigegebene Daten.
+
+~~~text
+$speckit-parallel-autonomous-status — Kampagne nur lesen, Worker-Blocker und nächste Aktion berichten. Keine Worker starten und nicht konsolidieren.
+~~~
+
+**Ergebnis prüfen**
+
+Prüfe für jeden Ablauf, welche Ergebnisse noch fehlen und wann das Team sie zusammenführen darf. Ändert eine gemeinsame Datei nur nacheinander.
+
+Besprich offene Fragen. Hole vor Änderungen oder einer Lieferung die nötige Freigabe ein.
+
+DE: Ab 0.4.0 je Worker oder Serienschritt `documentationWrites` angeben und [Dokumentationsnachweise prüfen](documentation-impact.md).
+
+Ab 0.3.0 kann ein Worker mehrere Aufträge nacheinander im selben Arbeitsordner bearbeiten. [Serien einrichten und fortsetzen](worker-series.md).
+
+Parallel **0.5.1** erfordert Autonomous **>=0.7.0**. Aktuelle Beispiele sind keine Behauptung eines neuen Live-Kampagnentests.
 
 <a id="terms"></a>
 
@@ -59,13 +63,15 @@ Resolve zeigt die ausgewählte Vorlagenquelle; es füllt die Vorlage nicht aus u
 - **Worktree:** Getrennte Git-Arbeitskopie für eine definierte Aufgabe.
 - **Konsolidierung:** Geordnete Zusammenführung geprüfter Worker-Ergebnisse nach eigener Autorität.
 
-Wo der bestehende Vertrag diese Werte verwendet: Applicable bedeutet anwendbar, nicht bestanden; N/A braucht einen Grund; Open braucht die dokumentierte nächste Aktion und zuständige Person. Diese Erklärung ergänzt keine Schema-Felder. Echte historische Evidence erhalten; Hash oder Freigabe niemals nur zum Bestehen einer Prüfung ändern.
+Eine Prüfsumme (Hash) hilft dir, Änderungen an einer Datei zu erkennen. Bewahre die ursprünglichen Belege auf. Wo diese Kürzel vorkommen, bedeutet `Applicable` „betrifft uns“, `N/A` „trifft aus diesem Grund nicht zu“ und `Open` „noch zu klären“. Halte bei offenen Fragen Zuständigkeit und nächsten Schritt fest.
 
 <a id="routing"></a>
 
-## Stabiles Routing und ausdrückliche Aktionen
+## Befehle und Rollen
 
-| Command | Deklarierte Rolle |
+Die Rolle beschreibt die Art der Aufgabe. Die Tabelle zeigt die Zuordnung in [model-routing.json](../model-routing.json).
+
+| Befehl | Rolle |
 |---|---|
 | `speckit.parallel-autonomous` | `frontier-reasoning` |
 | `speckit.parallel-autonomous-status` | `fast-mechanical` |
@@ -73,25 +79,23 @@ Wo der bestehende Vertrag diese Werte verwendet: Applicable bedeutet anwendbar, 
 | `speckit.parallel-autonomous-resume` | `frontier-reasoning` |
 | `speckit.parallel-autonomous-consolidate` | `coding-review` |
 
-Rollen beschreiben Aufgaben, keinen Modellnamen und keine Qualitätsgarantie. Maßgeblich ist model-routing.json; allgemeine Beispiele wie coding-review ersetzen keine stärkere Command-Anforderung. Der bestehende autonome Runner verwendet die stärkste überlappende Rolle, unabhängig von der Installationspriorität. Die Installation eines Rollenvertrags stellt keinen laufenden Chat um und richtet keine persönlichen Profile ein.
+`script-only` bedeutet, dass ein Skript die Aufgabe ohne Modell erledigt. Die Installation wechselt kein Modell. Treffen mehrere Vorgaben zusammen, beachtet der autonome Ablauf die stärkste erforderliche Rolle. Die Priorität regelt die Reihenfolge der Vorlagen. Auch ein reiner Zugriffstest kann Kontingent verbrauchen und braucht eine eigene Freigabe.
 
-Eine modellfreie Skriptprüfung und eine Agentenbewertung sind verschiedene Tätigkeiten. Modellaufrufe, auch Zugangs-Preflights, können trotz read-only-Verhalten Kontingent verbrauchen. Diese Dokumentation beauftragt keine Probe und keinen Anbieterwechsel. Sie enthält keine neue dynamische Routing-Implementierung.
-
-Dokumentations-Zielkombination: Autonomous **0.4.6**, Parallel **0.2.8**. Die Laufzeit-Mindestanforderung von Parallel bleibt Autonomous **>=0.2.2**. Aktuelle Beispiele sind keine Behauptung eines neuen Live-Kampagnentests.
+Parallel **0.5.1** erfordert Autonomous **>=0.7.0**. Aktuelle Beispiele sind keine Behauptung eines neuen Live-Kampagnentests.
 
 <a id="help"></a>
 
-## Fehlerhilfe und sichere nächste Aktion
+## Fehlerhilfe
 
-Fehlt Autonomous im Worker oder ist ein Ergebnis veraltet, nicht weiterplanen wie bei einem fertigen Worker. Gemeinsame Schreibziele ausdrücklich serialisieren.
+Fehlt Autonomous Run in einem Arbeitsprojekt oder ist ein Ergebnis veraltet, halte die Übergabe an. Prüfe zuerst den betroffenen Ablauf.
 
-Fehlt ein Command oder eine Vorlage, zuerst preset info und das unten verlinkte Manifest prüfen. Mindestwerkzeuge und aktive Installation prüfen. Unklarheit mit der Betreuung klären; weder Policy ändern, Validatoren abschalten noch einen nicht ausgeführten Test behaupten. Eine Schutzsperre bleibt eine Sperre.
+Fehlt ein Befehl, vergleiche die installierte Version mit der Paketbeschreibung. Frage bei Unklarheiten deine Betreuung. Lass die Prüfungen eingeschaltet.
 
-Diese Sprach- und Zugänglichkeitsrunde zielt auf CEFR B2 und anwendbare WCAG 2.2 AA. Statische Tests bescheinigen das Ziel nicht. Nicht tatsächlich ausgeführte Screenreader-, Braille- und Nutzendentests bleiben ungeprüft.
+Ziele sind verständliche Sprache auf CEFR B2 und die anwendbaren Kriterien der WCAG 2.2 AA. Prüfe die Tastaturbedienung und die Ausgabe mit einem Vorleseprogramm. Halte fest, was du noch nicht testen konntest.
 
 <a id="references"></a>
 
-## Vorlagen und Vertiefung
+## Quellen und Vorlagen
 
 - [`parallel-campaign-template`](../templates/parallel-campaign-template.json)
 - [`parallel-runner-profiles-template`](../templates/parallel-runner-profiles-template.json)
@@ -102,8 +106,27 @@ Diese Sprach- und Zugänglichkeitsrunde zielt auf CEFR B2 und anwendbare WCAG 2.
 - [`parallel-autonomous-evidence-template`](../templates/parallel-autonomous-evidence-template.md)
 - [`parallel-autonomous-retrospective-template`](../templates/parallel-autonomous-retrospective-template.md)
 
-Diese Namen bezeichnen verfügbare Starter; sie sind kein Auftrag, jede Datei anzulegen. Vorhandene passende Evidence weiterverwenden. JSON-Feldnamen bleiben technische Bezeichner, keine zu übersetzenden Schlüssel.
+Wähle die Vorlage, die du für deine Aufgabe brauchst. Nutze vorhandene Belege, wenn sie passen. JSON-Feldnamen bleiben technische Bezeichner, keine zu übersetzenden Schlüssel.
 
 - [Manifest und Voraussetzungen](../preset.yml)
-- [Stabiler Command-Rollenvertrag](../model-routing.json)
+- [Zuordnung der Befehle zu Rollen](../model-routing.json)
 - [Dokumentationsumfang, Sichtung und Prüfgrenzen](documentation-closeout.md)
+
+## Optionale Feature-Prüfung
+
+Falls das vertrauenswürdige Projektprofil `security-scan-governance` aktiviert,
+vor der Implementierung `speckit.security-scan-status` aufrufen. Bei fehlendem
+Preset anhalten. Nach den Funktionstests jedes Features, auch bei
+`LocalImplementation`, den aktuellen Stand über `speckit.security-scan` erfassen.
+Den Befehl `speckit.security-scan-review` als Pflichtprüfung mit den Tokens
+`Test-FeatureEvidence` und `review` deklarieren. Nur ein aktuelles `Pass`
+erlaubt Abschluss und abhängige Übergabe. Ergebnis außerhalb des Prüfumfangs
+unveränderlich ablegen und über `handoffPath` und `handoffSha256` referenzieren.
+Vor Fortsetzung Vorgänger, Prüfsumme, Gültigkeit und Ausgangsstand prüfen.
+Bei Änderungen und vor dem Merge den gemeinsamen PR-Stand neu bewerten.
+Kein Admin-Bypass für technische Befunde. Ohne aktiviertes Profil bleiben
+bestehende Regeln unverändert.
+Bei ausstehenden Nachweisen nur abhängige Worker pausieren. Unabhängige
+Serien dürfen fortfahren. Übergreifende Integritäts- und Sicherheitsstopps
+bleiben verbindlich. Im Worker-Beleg die Prüfsumme mitführen und bei
+Konsolidierung das Gesamtergebnis erneut prüfen.

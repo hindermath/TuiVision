@@ -25,6 +25,34 @@ its success is neither an assessment nor human approval. Edit only explicitly
 authorized review evidence. Missing contracts or unsuitable local profiles
 block without a weaker fallback role.*
 
+## Vor der ersten Änderung / Before the first change
+
+Prüfe vor der ersten Änderung im gewählten Kontext das Gate `baseline`.
+Nach erfolgreicher Prüfung des gebundenen Manifests meldet das Inventar
+fehlende Dateien, abweichende Versionen und fehlerhafte Bindungen je Pfad.
+Ein Beispiel sind eine fehlende Checkliste und ein geändertes Projektdokument
+im selben Lauf. Die Prüfung endet dann mit Code 2. Bei ungültigem Manifest
+stoppt sie vor dem Lesen der referenzierten Dateien.
+
+Die Projektintegration pflegt die Quellen und Bindungen. Der Validator
+ändert sie nicht. Zusätzliche mitgeltende Dokumente im Manifest benötigen
+eine eigene Bindung. Dateien außerhalb des Inventars bleiben unberührt.
+Prüfe nach einer autorisierten Korrektur erneut. Ein gültiges Inventar
+ersetzt weder die Prüfung des Gate-Ergebnisses noch `delta`,
+`image-impact`, `closure` oder eine menschliche Entscheidung.
+
+Review `baseline` in the selected context before the first change.
+After verifying the bound manifest, the inventory reports missing files,
+version drift and binding errors by path. For example, a missing checklist
+and a changed project document are reported in the same run with exit code 2.
+An invalid manifest stops the check before it reads the referenced files.
+
+The project integration maintains sources and bindings. The validator leaves
+both intact. Extra related documents in the manifest need their own binding.
+Files outside the inventory remain untouched. Recheck after an authorized
+correction. A valid inventory still requires checking the gate outcome.
+Evaluate `delta`, `image-impact`, `closure` and human decisions separately.
+
 Syntax:
 
 ~~~text

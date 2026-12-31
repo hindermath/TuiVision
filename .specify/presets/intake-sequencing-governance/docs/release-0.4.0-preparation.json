@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "presetId": "intake-sequencing-governance",
+  "packageVersion": "0.4.0",
+  "historicalPublicationVersion": "0.2.10",
+  "candidate_status": "Prepared",
+  "release_status": "NotEstablishedAtPreparation",
+  "sourceCommit": "03db8ce47550e0285f07b419d80fcece6b1d61b2",
+  "previousReleaseVersion": "0.3.0",
+  "externalPublicationEvidence": "https://github.com/hindermath/spec-kit-preset-intake-sequencing-governance/releases/tag/v0.4.0",
+  "runtimeChanged": true,
+  "generatorSchemaChanged": false,
+  "changeKind": "SharedRequirements",
+  "authorizationReference": "Maintainer request for field review changes and publication of the reviewed preset versions.",
+  "preparedAt": "2026-12-29T15:06:10.088714+00:00",
+  "runtimeChangeApproved": true,
+  "metadataCorrectionApproved": true
+}

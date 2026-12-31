@@ -20,7 +20,7 @@ $ErrorActionPreference = 'Stop'
 $live = Join-Path $PSScriptRoot 'live'
 Import-Module (Join-Path $live 'model-routing-smoke-core.psm1') -Force
 if($VerifyCompilerCleanup){Enable-MRSmokeCompilerTracking}
-if (-not ((& dotnet --version).Trim().StartsWith('10.'))) { throw '.NET SDK 10 required.' }
+if (-not ((& dotnet --version).Trim().StartsWith('11.'))) { throw '.NET SDK 11 required.' }
 $temporary = Join-Path ([IO.Path]::GetTempPath()) "routing-dotnet-contract-$([guid]::NewGuid().ToString('N'))"
 [void](New-Item -ItemType Directory -Path $temporary)
 $regressionCompleted=$false

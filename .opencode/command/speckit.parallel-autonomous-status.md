@@ -32,3 +32,19 @@ EN: Coordinate multiple authorized feature runs with isolated working copies. Th
 Keep technical field names and states unchanged; never alter them just to pass.
 See the [English reader path](https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance/blob/main/docs/user-guide.EN.md)
 for introduction, terms, example, result and troubleshooting.
+
+## Lokale Serien / Local series
+
+Bei `workers[].series` die Reihenfolge im zugeordneten Arbeitsordner wahren.
+Pro Schritt Eingabe, Versuch, Ergebnis und unveränderte Übergaben prüfen.
+Stop hält vor dem nächsten Start an. Resume erhält frühere Versuche.
+Technischer Abschluss erteilt keine Commit- oder Veröffentlichungsrechte.
+
+For `workers[].series` keep the declared order in the assigned worktree.
+Verify input, attempt, result and unchanged handoffs per step. Stop pauses
+before another start. Resume retains past attempts. Technical completion
+grants no commit or publication authority.
+
+DE: `documentationReview` und die Prüfsumme je Feature prüfen. Bei Drift keinen Abschluss melden.
+
+EN: Check `documentationReview` and each feature digest. Do not report completion on drift.

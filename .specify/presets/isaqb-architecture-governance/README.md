@@ -1,32 +1,38 @@
-# iSAQB Architecture Governance Preset
+# iSAQB Architecture Governance
 
-<!-- current-package: 0.2.6 -->
+<!-- current-package: 0.2.7 -->
 
-Paketkennung: **v0.2.6**. [Vorbereitung und Veröffentlichungsgrenze](docs/release-0.2.6-validation.md). Die Release-Seite und der externe Archivnachweis belegen die Veröffentlichung, nicht dieser Vorbereitungsstand. Frühere Versionsnachweise unten bleiben historisch.
+[Anleitung auf Deutsch](docs/user-guide.md) · [English overview](README.EN.md) · [English guide](docs/user-guide.EN.md)
 
-<span lang="en">Package identity: v0.2.6. The release page and external archive evidence prove publication, not this preparation snapshot. Earlier version records below remain historical.</span>
+Mache ein Qualitätsziel anhand einer konkreten Situation prüfbar.
 
-[Release-Abschluss und Verbesserungsprofil / Publication closeout and improvement profile](docs/release-0.2.4-validation.md).
+<a id="preset-start"></a>
 
-Der unten verlinkte Basispaket-Nachweis bleibt historisch; dieses Paket nimmt die Quellenkorrekturen als neue Version auf.
+## Einstieg / Getting started
 
-<span lang="en">The linked base-package evidence remains historical; this package includes the source corrections as a new version.</span>
+**v0.2.7** · Spec Kit `>=0.8.0` · Priorität / Priority **30**
 
-**Leserpfad / Reader path:** [Deutsch: Einstieg, Begriffe und Fehlerhilfe](docs/user-guide.md) · [English: start, terms and troubleshooting](docs/user-guide.EN.md).
+1. Öffne den Hauptordner deines Spec-Kit-Projekts mit `.specify`. Prüfe den Pfad mit `Get-Location` in PowerShell 7 oder `pwd` in Bash.
+2. Prüfe mit `specify preset list`, was bereits installiert ist. Wenn das Preset aufgelistet ist, vergleiche die Ausgabe von `specify preset info isaqb-architecture-governance` mit der [Paketbeschreibung](preset.yml).
+3. Fehlt das Preset, prüfe die Voraussetzungen und das freigegebene Archiv vor der [Installation](#preset-install). Ist es vorhanden, beginne mit dem [Beispiel](docs/user-guide.md#example).
 
-Historisches Basispaket **v0.2.4**. Der [Release-Stand](https://github.com/hindermath/spec-kit-preset-isaqb-architecture-governance/releases) wird getrennt geprüft; ein Commit auf main ist noch keine Veröffentlichung oder Installation.
+[Veröffentlichung](https://github.com/hindermath/spec-kit-preset-isaqb-architecture-governance/releases) · [Versionshinweise v0.2.7](docs/release-0.2.7-validation.md) · [Früherer Nachweis v0.2.4](docs/release-0.2.4-validation.md)
 
-*Historical base package v0.2.4. The release page records actual publication separately; a main-branch commit is not publication or installation.*
+Installiere v0.2.7 erst, wenn die Version und ihr geprüftes Archiv auf der Release-Seite verfügbar sind.
 
+Install v0.2.7 only once the release page lists this version and its verified archive.
 
-Patch **0.2.4** liefert die verbesserte zweisprachige Einstiegs- und
-Kompositionsdokumentation. Verhalten und Berechtigungsgrenzen bleiben erhalten.
-[Release-Nachweis / Release record](docs/release-0.2.4-validation.md).
+**English**
 
-*Patch 0.2.4 packages the improved bilingual getting-started and composition
-guide. Behavior and authority boundaries remain unchanged.*
+Turn a quality goal into a situation you can test. Start in the project folder containing `.specify`. Check `specify preset list` before installing. [Follow the English instructions](README.EN.md) or [try the example](docs/user-guide.EN.md#example).
 
-Version: `0.2.5`
+## Technische Referenz / Technical reference
+
+Versionsangaben zu früheren Änderungen gelten für den jeweils genannten Stand. Das Paket und die installierte Version können voneinander abweichen.
+
+Earlier changes apply to the versions named there. Your installation may differ from this package.
+
+Version: `0.2.7`
 Status: Veröffentlichung über die Release-Seite prüfen / verify publication on the release page
 Priority: `30`
 Requires: Spec-Kit `>=0.8.0` (uses the `wrap` and `append` composition
@@ -166,10 +172,12 @@ preset's source repository. The single-line commands need no shell-specific
 continuation in Bash or PowerShell. Replace the development path placeholder
 below with your actual checkout path.*
 
+<a id="preset-install"></a>
+
 ### Veröffentlichter Tag / Published Tag
 
 ```bash
-specify preset add --from https://github.com/hindermath/spec-kit-preset-isaqb-architecture-governance/archive/refs/tags/v0.2.6.zip --priority 30
+specify preset add --from https://github.com/hindermath/spec-kit-preset-isaqb-architecture-governance/archive/refs/tags/v0.2.7.zip --priority 30
 specify preset info isaqb-architecture-governance
 ```
 
@@ -181,6 +189,10 @@ specify preset info isaqb-architecture-governance
 ```
 
 ### Empfohlene Kombination / Recommended Composition
+
+Diese Auswahl zeigt ein Beispiel. Prüfe die für dein Projekt festgelegten Presets.
+
+This is an example selection. Check the presets chosen for your project.
 
 | Priority | Preset |
 |---:|---|
@@ -643,3 +655,19 @@ reviews, remote or provider actions; decisions remain project-specific evidence.
 ## Lizenz / License
 
 MIT. Siehe / See [LICENSE](LICENSE).
+
+## Einsatz und Feldtests / Practical use and field testing
+
+- **Praktischer Einsatz** — [Show-CommandTui400][practice-1] und [absdd-image-sandbox][practice-2] führen v0.2.6 als aktiviert.
+- **Feldtest** — [Szenario A][practice-field] (`Partial`) mit C# auf macOS 27.2, .NET SDK 11.0.100, `LocalImplementation`. Der Bericht nennt Architekturprüfungen für einzelne Features.
+- **Kontinuierliche Verbesserung** — Die Review-Zahlen lassen die Qualitätsszenarien offen. Künftig sollte ein Szenario mit messbarem Ergebnis belegt werden.
+- **Aussagegrenzen** — Die Register belegen die Installation. Szenario A nennt keine getestete Preset-Version. Die iSAQB-spezifische Wirkung wurde nicht separat geprüft.
+
+- **Practical use** — [Show-CommandTui400][practice-1] and [absdd-image-sandbox][practice-2] list v0.2.6 as enabled.
+- **Field testing** — [Scenario A][practice-field] (`Partial`) with C# on macOS 27.2, .NET SDK 11.0.100, `LocalImplementation`. The record includes feature-level architecture reviews.
+- **Continuous improvement** — Review counts leave quality scenarios unclear. A follow-up should record one scenario with a measurable outcome.
+- **Evidence boundaries** — The registries establish installation. Scenario A does not identify the tested preset version. The iSAQB-specific behavior was not evaluated separately.
+
+[practice-1]: https://github.com/hindermath/Show-CommandTui400/blob/23ea9610ebe285dbbf437d86482b57db2714759b/.specify/presets/.registry
+[practice-2]: https://github.com/hindermath/absdd-image-sandbox/blob/6b9d216d52f3e45bab8395c3b4827d6807e79c5e/.specify/presets/.registry
+[practice-field]: https://github.com/hindermath/home-baseline/blob/13e2a2aea8d8a602f99ba8fcbbebb72129aa4f6b/docs/runbooks/preset-e2e/evidence/scenario-a-mac-b-csharp.md#evidence-scoped-reviews

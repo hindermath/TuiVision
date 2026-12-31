@@ -1,32 +1,38 @@
 # Secure Development Assurance Governance
 
-<!-- current-package: 0.1.11 -->
+<!-- current-package: 0.1.13 -->
 
-Paketkennung: **v0.1.11**. [Vorbereitung und Veröffentlichungsgrenze](docs/release-0.1.11-validation.md). Die Release-Seite und der externe Archivnachweis belegen die Veröffentlichung, nicht dieser Vorbereitungsstand. Frühere Versionsnachweise unten bleiben historisch.
+[Anleitung auf Deutsch](docs/user-guide.md) · [English overview](README.EN.md) · [English guide](docs/user-guide.EN.md)
 
-<span lang="en">Package identity: v0.1.11. The release page and external archive evidence prove publication, not this preparation snapshot. Earlier version records below remain historical.</span>
+Prüfe, ob die Belege zur sicheren Entwicklung noch zum Projektstand passen.
 
-[Release-Abschluss und Verbesserungsprofil / Publication closeout and improvement profile](docs/release-0.1.7-validation.md).
+<a id="preset-start"></a>
 
-Der unten verlinkte Basispaket-Nachweis bleibt historisch; dieses Paket nimmt die Quellenkorrekturen als neue Version auf.
+## Einstieg / Getting started
 
-<span lang="en">The linked base-package evidence remains historical; this package includes the source corrections as a new version.</span>
+**v0.1.13** · Spec Kit `>=0.8.3` · Priorität / Priority **15**
 
-**Leserpfad / Reader path:** [Deutsch: Einstieg, Begriffe und Fehlerhilfe](docs/user-guide.md) · [English: start, terms and troubleshooting](docs/user-guide.EN.md).
+1. Öffne den Hauptordner deines Spec-Kit-Projekts mit `.specify`. Prüfe den Pfad mit `Get-Location` in PowerShell 7 oder `pwd` in Bash.
+2. Prüfe mit `specify preset list`, was bereits installiert ist. Wenn das Preset aufgelistet ist, vergleiche die Ausgabe von `specify preset info secure-development-assurance-governance` mit der [Paketbeschreibung](preset.yml). Prüfe zuerst `security-governance` ab 0.6.1.
+3. Fehlt das Preset, prüfe die Voraussetzungen und das freigegebene Archiv vor der [Installation](#preset-install). Ist es vorhanden, beginne mit dem [Beispiel](docs/user-guide.md#example).
 
-Historisches Basispaket **v0.1.7**. Der [Release-Stand](https://github.com/hindermath/spec-kit-preset-secure-development-assurance-governance/releases) wird getrennt geprüft; ein Commit auf main ist noch keine Veröffentlichung oder Installation.
+[Veröffentlichung](https://github.com/hindermath/spec-kit-preset-secure-development-assurance-governance/releases) · [Versionshinweise v0.1.13](docs/release-0.1.13-validation.md) · [Früherer Nachweis v0.1.7](docs/release-0.1.7-validation.md)
 
-*Historical base package v0.1.7. The release page records actual publication separately; a main-branch commit is not publication or installation.*
+Installiere v0.1.13 erst, wenn die Version und ihr geprüftes Archiv auf der Release-Seite verfügbar sind.
 
+Install v0.1.13 only once the release page lists this version and its verified archive.
 
-Patch **0.1.7** ergänzt den fehlenden stabilen Command-zu-Rolle-Vertrag.
-Validatoren, vier Gates und menschliche Entscheidungsrechte bleiben unverändert.
-[Release-Nachweis / Release evidence](docs/release-0.1.7-validation.md).
+**English**
 
-*Patch 0.1.7 adds the missing stable command-to-role contract. Validators, the four
-gates and human decision authority remain unchanged.*
+Check whether evidence of secure development still matches the project. Start in the project folder containing `.specify`. Check `specify preset list` before installing. Check for `security-governance` 0.6.1 or later first. [Follow the English instructions](README.EN.md) or [try the example](docs/user-guide.EN.md#example).
 
-Paketversion / Package version: `v0.1.11`
+## Technische Referenz / Technical reference
+
+Versionsangaben zu früheren Änderungen gelten für den jeweils genannten Stand. Das Paket und die installierte Version können voneinander abweichen.
+
+Earlier changes apply to the versions named there. Your installation may differ from this package.
+
+Paketversion / Package version: `v0.1.13`
 
 Status: Veröffentlichung über die Release-Seite prüfen / verify publication on the release page
 
@@ -249,6 +255,10 @@ stable contract: no new dynamic selection, schema 3 or live-chat model switching
 
 ### Empfohlene Reihenfolge
 
+Diese Auswahl zeigt ein Beispiel. Prüfe die für dein Projekt festgelegten Presets.
+
+This is an example selection. Check the presets chosen for your project.
+
 | Priorität | Preset | Rolle |
 |---:|---|---|
 | 10 | [security-governance](https://github.com/hindermath/spec-kit-preset-security-governance) | Sichere Entwicklung und Secure SDLC |
@@ -267,21 +277,25 @@ preset between them without granting execution or approval authority.*
 
 ## 5. Installation / Installation
 
-### Veröffentlichtes Tag-ZIP
+<a id="preset-install"></a>
+
+### Tag-ZIP nach Freigabe / Tag archive after publication
+
+Prüfe vor der Installation das veröffentlichte Archiv für v0.1.13.
+
+Check the published archive for v0.1.13 before installing.
 
 ~~~bash
-specify preset add --from https://github.com/hindermath/spec-kit-preset-secure-development-assurance-governance/archive/refs/tags/v0.1.11.zip --priority 15
+specify preset add --from https://github.com/hindermath/spec-kit-preset-secure-development-assurance-governance/archive/refs/tags/v0.1.13.zip --priority 15
 
 specify preset info secure-development-assurance-governance
 specify preset resolve secure-development-evidence-contract
 specify check
 ~~~
 
-Der v0.1.7-Befehl gilt erst nach gesonderter Veröffentlichung. Bis dahin ist
-dies ein Release-Kandidat, kein bereits verfügbares Tag-ZIP.
+Die lokale Installation ist eine Alternative für die Entwicklung.
 
-*The v0.1.7 command applies only after separate publication. Until then this
-is a release candidate, not an available tag archive.*
+The local option below is an alternative for development.
 
 ### Lokaler Entwicklungs-Checkout
 
@@ -484,6 +498,34 @@ Projekt außerhalb des Presets regeln.
 *Every gate records owner, reviewer, review time, due date, residual risk, and
 reevaluation trigger. The validator checks completeness and expiry but does
 not invent organizational authority.*
+
+## Vor der ersten Änderung / Before the first change
+
+Prüfe vor der ersten Änderung im gewählten Kontext das Gate `baseline`.
+Nach erfolgreicher Prüfung des gebundenen Manifests meldet das Inventar
+fehlende Dateien, abweichende Versionen und fehlerhafte Bindungen je Pfad.
+Ein Beispiel sind eine fehlende Checkliste und ein geändertes Projektdokument
+im selben Lauf. Die Prüfung endet dann mit Code 2. Bei ungültigem Manifest
+stoppt sie vor dem Lesen der referenzierten Dateien.
+
+Die Projektintegration pflegt die Quellen und Bindungen. Der Validator
+ändert sie nicht. Zusätzliche mitgeltende Dokumente im Manifest benötigen
+eine eigene Bindung. Dateien außerhalb des Inventars bleiben unberührt.
+Prüfe nach einer autorisierten Korrektur erneut. Ein gültiges Inventar
+ersetzt weder die Prüfung des Gate-Ergebnisses noch `delta`,
+`image-impact`, `closure` oder eine menschliche Entscheidung.
+
+Review `baseline` in the selected context before the first change.
+After verifying the bound manifest, the inventory reports missing files,
+version drift and binding errors by path. For example, a missing checklist
+and a changed project document are reported in the same run with exit code 2.
+An invalid manifest stops the check before it reads the referenced files.
+
+The project integration maintains sources and bindings. The validator leaves
+both intact. Extra related documents in the manifest need their own binding.
+Files outside the inventory remain untouched. Recheck after an authorized
+correction. A valid inventory still requires checking the gate outcome.
+Evaluate `delta`, `image-impact`, `closure` and human decisions separately.
 
 <a id="assurance-section-10"></a>
 
@@ -953,7 +995,6 @@ Each risk requires `scope`, `rationale`, and a valid, unexpired `reviewDue`.
 For `ReadyWithAcceptedRisks`, `assessmentIds` must bind every open or
 unfulfilled required assessment to an accepted risk.
 
-
 `v0.1.2` korrigiert SDA-FT-003 an der gemeinsamen Risiko-Pruefgrenze fuer
 Status und alle vier Gate-Reviews. `acceptedRisks.id` muss in beiden Shells
 ein einzelner Text mit mindestens einem Nicht-Leerzeichen sein. Fehlende,
@@ -1053,3 +1094,21 @@ erfolgreicher Felderprobung und einem getrennten ausdrücklichen Auftrag.
 *Version 0.1.0 is the first public field-evaluation release. Public repository
 availability does not imply inclusion in the GitHub Spec Kit Community
 Catalog.*
+
+## Einsatz und Feldtests / Practical use and field testing
+
+- **Praktischer Einsatz** — [TinyCalc][practice-1] und [absdd-image-sandbox][practice-2] führen v0.1.11 als aktiviert.
+- **Feldtest** — [Szenario A][practice-field] (`Partial`) mit C# auf macOS 27.2, .NET SDK 11.0.100, `LocalImplementation`. Die Prüfspur erfasst unter anderem die Herkunft von Werkzeugen.
+- **Kontinuierliche Verbesserung** — Nach fehlenden Basisdateien sieht das Runbook eine Vollständigkeitsprüfung vor dem ersten Feature vor. [Gegenproben im Runbook][practice-next-de]
+- **Aussagegrenzen** — Die Register belegen die Installation. Szenario A nennt keine getestete Preset-Version. Eine vollständige externe Prüfung steht aus.
+
+- **Practical use** — [TinyCalc][practice-1] and [absdd-image-sandbox][practice-2] list v0.1.11 as enabled.
+- **Field testing** — [Scenario A][practice-field] (`Partial`) with C# on macOS 27.2, .NET SDK 11.0.100, `LocalImplementation`. The review trail covers tool provenance among other checks.
+- **Continuous improvement** — After baseline files were missing, the runbook calls for a completeness check before the first feature. [Runbook follow-up checks][practice-next-en]
+- **Evidence boundaries** — The registries establish installation. Scenario A does not identify the tested preset version. Full external assurance remains open.
+
+[practice-1]: https://github.com/hindermath/TinyCalc/blob/ccdd4c7e485866bc1f71e9214739cac19cf354e2/.specify/presets/.registry
+[practice-2]: https://github.com/hindermath/absdd-image-sandbox/blob/6b9d216d52f3e45bab8395c3b4827d6807e79c5e/.specify/presets/.registry
+[practice-field]: https://github.com/hindermath/home-baseline/blob/13e2a2aea8d8a602f99ba8fcbbebb72129aa4f6b/docs/runbooks/preset-e2e/evidence/scenario-a-mac-b-csharp.md#evidence-scoped-reviews
+[practice-next-de]: https://github.com/hindermath/home-baseline/blob/aee99015dae1104203b55abf166aa67f89993fd1/docs/runbooks/preset-e2e/README.md#gegenproben-aus-dem-gemeinsamen-ac-lauf
+[practice-next-en]: https://github.com/hindermath/home-baseline/blob/aee99015dae1104203b55abf166aa67f89993fd1/docs/runbooks/preset-e2e/README.md#follow-up-checks-from-the-joint-ac-run

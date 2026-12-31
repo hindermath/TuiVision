@@ -1,6 +1,6 @@
 # Dokumentationsabschluss / Documentation closeout: v0.1.6
 
-<!-- current-package: 0.2.9 -->
+<!-- current-package: 0.3.2 -->
 
 ## Veröffentlichungsabschluss / Publication closeout
 

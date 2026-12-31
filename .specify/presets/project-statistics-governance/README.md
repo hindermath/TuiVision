@@ -1,30 +1,36 @@
 # Project Statistics Governance
 
-<!-- current-package: 0.1.5 -->
+<!-- current-package: 0.1.8 -->
 
-Paketkennung: **v0.1.5**. [Vorbereitung und Veröffentlichungsgrenze](docs/release-0.1.5-validation.md). Die Release-Seite und der externe Archivnachweis belegen die Veröffentlichung, nicht dieser Vorbereitungsstand. Frühere Versionsnachweise unten bleiben historisch.
+[Anleitung auf Deutsch](docs/user-guide.md) · [English overview](README.EN.md) · [English guide](docs/user-guide.EN.md)
 
-<span lang="en">Package identity: v0.1.5. The release page and external archive evidence prove publication, not this preparation snapshot. Earlier version records below remain historical.</span>
+Erkläre Projektzahlen anhand der Dateien und des geprüften Git-Stands.
 
-[Release-Abschluss und Verbesserungsprofil / Publication closeout and improvement profile](docs/release-0.1.2-validation.md).
+<a id="preset-start"></a>
 
-Der unten verlinkte Basispaket-Nachweis bleibt historisch; dieses Paket nimmt die Quellenkorrekturen als neue Version auf.
+## Einstieg / Getting started
 
-<span lang="en">The linked base-package evidence remains historical; this package includes the source corrections as a new version.</span>
+**v0.1.8** · Spec Kit `>=0.12.8` · Priorität / Priority **90**
 
-**Leserpfad / Reader path:** [Deutsch: Einstieg, Begriffe und Fehlerhilfe](docs/user-guide.md) · [English: start, terms and troubleshooting](docs/user-guide.EN.md).
+1. Öffne den Hauptordner deines Spec-Kit-Projekts mit `.specify`. Prüfe den Pfad mit `Get-Location` in PowerShell 7 oder `pwd` in Bash.
+2. Prüfe mit `specify preset list`, was bereits installiert ist. Wenn das Preset aufgelistet ist, vergleiche die Ausgabe von `specify preset info project-statistics-governance` mit der [Paketbeschreibung](preset.yml). Lies vor der Installation die [Anleitung zur Prüfung der Archivsumme](#verify-archive).
+3. Fehlt das Preset, prüfe die Voraussetzungen und das freigegebene Archiv vor der [Installation](#preset-install). Ist es vorhanden, beginne mit dem [Beispiel](docs/user-guide.md#example).
 
-Historisches Basispaket **v0.1.2**. Der [Release-Stand](https://github.com/hindermath/spec-kit-preset-project-statistics-governance/releases) wird getrennt geprüft; ein Commit auf main ist noch keine Veröffentlichung oder Installation.
+[Veröffentlichung](https://github.com/hindermath/spec-kit-preset-project-statistics-governance/releases) · [Versionshinweise v0.1.8](docs/release-0.1.8-validation.md) · [Früherer Nachweis v0.1.2](docs/release-0.1.2-validation.md)
 
-*Historical base package v0.1.2. The release page records actual publication separately; a main-branch commit is not publication or installation.*
+Installiere v0.1.8 erst, wenn die Version und ihr geprüftes Archiv auf der Release-Seite verfügbar sind.
 
+Install v0.1.8 only once the release page lists this version and its verified archive.
 
-Patch **0.1.2** liefert die verbesserte zweisprachige Einstiegs- und
-Kompositionsdokumentation. Verhalten und Berechtigungsgrenzen bleiben erhalten.
-[Release-Nachweis / Release record](docs/release-0.1.2-validation.md).
+**English**
 
-*Patch 0.1.2 packages the improved bilingual getting-started and composition
-guide. Behavior and authority boundaries remain unchanged.*
+Explain project figures using the files and the Git revision checked. Start in the project folder containing `.specify`. Check `specify preset list` before installing. Read the archive checksum instructions in the technical reference before installing. [Follow the English instructions](README.EN.md) or [try the example](docs/user-guide.EN.md#example).
+
+## Technische Referenz / Technical reference
+
+Versionsangaben zu früheren Änderungen gelten für den jeweils genannten Stand. Das Paket und die installierte Version können voneinander abweichen.
+
+Earlier changes apply to the versions named there. Your installation may differ from this package.
 
 **Reproduzierbare Projekttransparenz fuer Git und Spec Kit.**
 **Reproducible project transparency for Git and Spec Kit.**
@@ -38,14 +44,17 @@ This optional MIT preset makes text inventory, artifact mix and visible Git
 activity traceable. Results bind Git sources, configuration and tool version.
 It does not measure quality, learner or individual performance, or AI time savings.
 
-**Paketstand / Package version:** `v0.1.5`. Der Feldtest von v0.1.0 bleibt historische Evidence. Die [Release-Notes zu v0.1.5](https://github.com/hindermath/spec-kit-preset-project-statistics-governance/releases/tag/v0.1.5) enthalten die SHA-256-Prüfsumme für das zugehörige Quellarchiv.
+Die [optionale Laufstatistik](templates/project-statistics-contract.md#optionale-feature-läufe--optional-feature-runs)
+zählt gestartete, ausgeführte und abgeschlossene Features getrennt von Git.
+Die Befehle erheben diese Zahlen nicht automatisch. Der Feldtest von v0.1.0
+bleibt historisch. Prüfe vor der Installation die SHA-256 des Quellarchivs
+in den [Release-Notes zu v0.1.8](https://github.com/hindermath/spec-kit-preset-project-statistics-governance/releases).
 
-*The v0.1.0 field test remains historical evidence. The v0.1.5 release notes record the SHA-256 digest for the corresponding source archive.*
-
-*This documentation patch corrects download/checksum guidance. The v0.1.0 field
-test remains historical evidence, not acceptance of each later ZIP. After
-publication, the linked release notes identify this exact source archive and
-its SHA-256. While a release is not published, no new archive/hash is claimed.*
+*The [optional run statistics](templates/project-statistics-contract.md#optionale-feature-läufe--optional-feature-runs)
+count started, executed and completed features separately from Git. Commands
+do not collect these counts automatically. The v0.1.0 field test remains
+historical. Check the source archive SHA-256 in the v0.1.8 release notes
+before installing.*
 
 ## Inhalt und Leserpfade / Contents and reader paths
 
@@ -71,6 +80,7 @@ results -> troubleshooting. **Developers:** also read configuration, methodology
 and tests. **Maintainers/reviewers:** use the delivery guide and release evidence.
 
 <a id="purpose"></a>
+
 ## Zweck und Grenzen / Purpose and limits
 
 Die Statistik beantwortet: Welche getrackten Textartefakte enthaelt eine
@@ -96,6 +106,7 @@ default and remain assumptions when enabled. Never derive rankings, grades,
 security approval, product acceptance or certification from these statistics.
 
 <a id="prerequisites"></a>
+
 ## Voraussetzungen / Prerequisites
 
 | Voraussetzung / requirement | Bedeutung / meaning |
@@ -137,19 +148,22 @@ Learners may use other Git hosts. Download/installation needs network access;
 measurement performs no fetch or automatic tool installation.
 
 <a id="installation"></a>
+
 ## Installation und Pruefsumme / Installation and checksum
+
+<a id="verify-archive"></a>
 
 ### Paket zuerst pruefen / Verify the package first
 
-Lies zuerst die Release-Notes von **v0.1.5**. Kopiere ausschließlich den dort
-für die exakte `archive/refs/tags/v0.1.5.zip`-URL angegebenen SHA-256 in das
+Lies zuerst die Release-Notes von **v0.1.8**. Kopiere ausschließlich den dort
+für die exakte `archive/refs/tags/v0.1.8.zip`-URL angegebenen SHA-256 in das
 folgende Beispiel. Fehlt der Nachweis, stoppe und frage die Betreuung.
 Ein ZIP kann seine eigene endgültige Prüfsumme nicht in seiner README enthalten:
 Eine Änderung der README würde das ZIP und damit dessen Hash wieder verändern.
 Die Release-Notes sind deshalb der getrennte Prüfsummennachweis.
 
-*Read the v0.1.5 release notes first. Copy only the SHA-256 bound there to the
-exact archive/refs/tags/v0.1.5.zip URL into the example. Missing evidence means
+*Read the v0.1.8 release notes first. Copy only the SHA-256 bound there to the
+exact archive/refs/tags/v0.1.8.zip URL into the example. Missing evidence means
 stop and ask the maintainer. Embedding a ZIP's own final hash in its README
 would change that ZIP again; release notes provide the separate hash record.*
 
@@ -163,12 +177,12 @@ if ! printf '%s' "$expected_sha256" | LC_ALL=C grep -Eq '^[0-9a-fA-F]{64}$'; the
   printf 'STOP: SHA-256 aus den Release-Notes eintragen / enter SHA-256 from release notes\n' >&2
   exit 2
 fi
-curl --fail --location --output "$statistics_download_dir/v0.1.5.zip" \
-  https://github.com/hindermath/spec-kit-preset-project-statistics-governance/archive/refs/tags/v0.1.5.zip
+curl --fail --location --output "$statistics_download_dir/v0.1.8.zip" \
+  https://github.com/hindermath/spec-kit-preset-project-statistics-governance/archive/refs/tags/v0.1.8.zip
 if command -v shasum >/dev/null 2>&1; then
-  actual_sha256=$(shasum -a 256 "$statistics_download_dir/v0.1.5.zip" | cut -d ' ' -f 1)
+  actual_sha256=$(shasum -a 256 "$statistics_download_dir/v0.1.8.zip" | cut -d ' ' -f 1)
 else
-  actual_sha256=$(sha256sum "$statistics_download_dir/v0.1.5.zip" | cut -d ' ' -f 1)
+  actual_sha256=$(sha256sum "$statistics_download_dir/v0.1.8.zip" | cut -d ' ' -f 1)
 fi
 if [ "$(printf '%s' "$actual_sha256" | tr 'A-F' 'a-f')" != "$(printf '%s' "$expected_sha256" | tr 'A-F' 'a-f')" ]; then
   printf 'STOP: Prüfsumme abweichend / checksum mismatch\n' >&2
@@ -183,8 +197,8 @@ $StatisticsDownloadDir = Join-Path ([IO.Path]::GetTempPath()) ('statistics-downl
 $null = New-Item -ItemType Directory -Path $StatisticsDownloadDir
 $ExpectedSha256 = 'REPLACE_WITH_SOURCE_ARCHIVE_SHA256_FROM_RELEASE_NOTES'
 if ($ExpectedSha256 -notmatch '^[0-9a-fA-F]{64}$') { throw 'STOP: SHA-256 aus den Release-Notes eintragen / enter SHA-256 from release notes' }
-$StatisticsZip = Join-Path $StatisticsDownloadDir 'v0.1.5.zip'
-Invoke-WebRequest -Uri 'https://github.com/hindermath/spec-kit-preset-project-statistics-governance/archive/refs/tags/v0.1.5.zip' -OutFile $StatisticsZip
+$StatisticsZip = Join-Path $StatisticsDownloadDir 'v0.1.8.zip'
+Invoke-WebRequest -Uri 'https://github.com/hindermath/spec-kit-preset-project-statistics-governance/archive/refs/tags/v0.1.8.zip' -OutFile $StatisticsZip
 $ActualSha256 = (Get-FileHash -LiteralPath $StatisticsZip -Algorithm SHA256).Hash
 if ($ActualSha256 -ine $ExpectedSha256) { throw 'STOP: Prüfsumme abweichend / checksum mismatch' }
 ```
@@ -201,12 +215,14 @@ automatically; uploaded assets such as SHA256SUMS are not assumed. An asset
 hash does not automatically identify the source archive. HTTPS or a tag name
 alone does not replace hash verification.
 
+<a id="preset-install"></a>
+
 ### In das Zielprojekt installieren / Install into the target project
 
 Im bereits initialisierten Spec-Kit-Zielprojekt / in the initialized target:
 
 ```text
-specify preset add --from https://github.com/hindermath/spec-kit-preset-project-statistics-governance/archive/refs/tags/v0.1.5.zip --priority 90
+specify preset add --from https://github.com/hindermath/spec-kit-preset-project-statistics-governance/archive/refs/tags/v0.1.8.zip --priority 90
 specify preset list
 specify preset info project-statistics-governance
 specify preset resolve project-statistics-contract
@@ -260,6 +276,7 @@ surfaces. Priority 90 does not schedule measurement or replace clean Git state
 and write authority.*
 
 <a id="workflow"></a>
+
 ## Erster vollstaendiger Ablauf / First complete workflow
 
 Alle Beispiele laufen vom Git-Root eines freigegebenen Zielprojekts aus und
@@ -376,6 +393,7 @@ output-only commits should not make their own measurement stale. Push, PR,
 review and merge remain separate project-governed steps.
 
 <a id="configuration"></a>
+
 ## Konfiguration / Configuration
 
 Die Initialisierung verwendet diese Struktur. `repositoryName` fuer das eigene
@@ -436,6 +454,7 @@ report and snapshot share a directory. Serialize writes and keep pilot and
 canonical statistics separate.
 
 <a id="results"></a>
+
 ## Ergebnisse verstehen / Understanding results
 
 | Datei / file | Aufgabe / role |
@@ -487,6 +506,7 @@ with an existing commit and valid date. Cutoff limits activity, **not** inventor
 reconstruction at that date. Status replays the stored snapshot binding.
 
 <a id="maintenance"></a>
+
 ## Wiederkehrende Pflege / Recurring maintenance
 
 Nach Feature-Abschluss zuerst die freigegebenen Quellaenderungen liefern,
@@ -509,6 +529,7 @@ calls do not depend on that UI. Installation grants no commit, push, merge
 or administrative authority.
 
 <a id="troubleshooting"></a>
+
 ## Fehlerhilfe / Troubleshooting
 
 Exitcode direkt nach dem Prozess lesen: Bash `echo "$?"`, PowerShell
@@ -542,6 +563,7 @@ Include versions, OS, sanitized command, exit code and source revision in
 reports. Do not publish tokens, private contents or sensitive repository paths.
 
 <a id="lifecycle"></a>
+
 ## Disable, Remove und Neuinstallation / Preset lifecycle
 
 Nur mit Projektfreigabe und erhaltenen verfassten Berichten verwenden.
@@ -567,6 +589,7 @@ vanish. Reinstall with the verified command without reinitializing existing
 contexts. Review registry, command surfaces and Git diff after each action.
 
 <a id="development"></a>
+
 ## Entwicklung und Tests / Development and tests
 
 Dieses eigenstaendige Repository ist Produktquelle; installierte Kopien sind
@@ -602,6 +625,7 @@ Unix-only cases are not counted as Windows evidence. Tests do not grant human
 acceptance.
 
 <a id="references"></a>
+
 ## Nachweise und Vertiefung / Evidence and references
 
 - [Messmethodik / Methodology](docs/methodology.md)
@@ -624,3 +648,20 @@ The current README explains regular release approval. The unchanged tag ZIP
 retains historical pre-release documentation, not a new package version.
 Catalog submission, more installations and legacy migration require separate
 decisions; publication performs no rollout.
+
+## Einsatz und Feldtests / Practical use and field testing
+
+- **Praktischer Einsatz** — [TuiVision][practice-1] und [Agent Operations Cockpit][practice-2] führen v0.1.4 als aktiviert.
+- **Feldtest** — [Szenario A][practice-field] (`Partial`) mit C# auf macOS 27.2, .NET SDK 11.0.100, `LocalImplementation`. Die Statistik wurde nur in der Vorschau geprüft. [Separater Feldtest][practice-history] für v0.1.0 in drei Repositories mit PowerShell 7 auf macOS und Linux abgenommen.
+- **Kontinuierliche Verbesserung** — Die Vorschau lässt die Reproduzierbarkeit offen. Die nächste Prüfung sollte die Ausgabe am selben Commit wiederholen.
+- **Aussagegrenzen** — Die Register belegen die Installation. Szenario A nennt keine getestete Preset-Version. Hier wurde keine neue, an einen Commit gebundene Statistik erzeugt.
+
+- **Practical use** — [TuiVision][practice-1] and [Agent Operations Cockpit][practice-2] list v0.1.4 as enabled.
+- **Field testing** — [Scenario A][practice-field] (`Partial`) with C# on macOS 27.2, .NET SDK 11.0.100, `LocalImplementation`. Only the statistics preview was checked. [Separate field test][practice-history] accepted for v0.1.0 in three repositories using PowerShell 7 on macOS and Linux.
+- **Continuous improvement** — Preview leaves reproducibility open. Repeat the next measurement at the same commit.
+- **Evidence boundaries** — The registries establish installation. Scenario A does not identify the tested preset version. This run did not produce new commit-bound statistics.
+
+[practice-1]: https://github.com/hindermath/TuiVision/blob/756eedb00bfc99cc9907bf55cd0a74c7bca60ffb/.specify/presets/.registry
+[practice-2]: https://github.com/hindermath/agent-operations-cockpit/blob/1d5d9e73a3ab9d1b3fa81858389ed20185b56e47/.specify/presets/.registry
+[practice-field]: https://github.com/hindermath/home-baseline/blob/13e2a2aea8d8a602f99ba8fcbbebb72129aa4f6b/docs/runbooks/preset-e2e/evidence/scenario-a-mac-b-csharp.md#evidence-coverage-limits
+[practice-history]: https://github.com/hindermath/spec-kit-preset-project-statistics-governance/blob/fff66ccbeb90b01d3dc4318e43b66055eb447799/docs/field-tests/v0.1.0/report.md#entscheidung-und-umfang--decision-and-scope

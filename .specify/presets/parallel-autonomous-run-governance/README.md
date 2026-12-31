@@ -1,10 +1,50 @@
 # Parallel Autonomous Run Governance
 
-<!-- current-package: 0.2.13 -->
+[Anleitung auf Deutsch](docs/user-guide.md) · [English overview](README.EN.md) · [English guide](docs/user-guide.EN.md)
 
-Paketkennung: **v0.2.13**. [Vorbereitung und Veröffentlichungsgrenze](docs/release-0.2.13-validation.md). Die Release-Seite und der externe Archivnachweis belegen die Veröffentlichung, nicht dieser Vorbereitungsstand. Frühere Versionsnachweise unten bleiben historisch.
+Koordiniere unabhängige Arbeiten und prüfe vor dem Zusammenführen, ob sie zusammenpassen.
 
-<span lang="en">Package identity: v0.2.13. The release page and external archive evidence prove publication, not this preparation snapshot. Earlier version records below remain historical.</span>
+<a id="preset-start"></a>
+
+## Einstieg / Getting started
+
+**v0.5.1** · Spec Kit `>=0.8.3` · Priorität / Priority **80**
+
+1. Öffne den Hauptordner deines Spec-Kit-Projekts mit `.specify`. Prüfe den Pfad mit `Get-Location` in PowerShell 7 oder `pwd` in Bash.
+2. Prüfe mit `specify preset list`, was bereits installiert ist. Wenn das Preset aufgelistet ist, vergleiche die Ausgabe von `specify preset info parallel-autonomous-run-governance` mit der [Paketbeschreibung](preset.yml). Jedes Arbeitsprojekt braucht Autonomous Run ab 0.7.0. Prüfe die [Voraussetzungen](docs/getting-started.md).
+3. Fehlt das Preset, prüfe die Voraussetzungen und das freigegebene Archiv vor der [Installation](#preset-install). Ist es vorhanden, beginne mit dem [Beispiel](docs/user-guide.md#example).
+
+[Veröffentlichung](https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance/releases) · [Versionshinweise v0.5.1](docs/release-0.5.1-validation.md) · [Früherer Nachweis v0.2.8](docs/release-0.2.8-validation.md)
+
+Installiere v0.5.1 erst, wenn die Version und ihr geprüftes Archiv auf der Release-Seite verfügbar sind.
+
+Install v0.5.1 only once the release page lists this version and its verified archive.
+
+**English**
+
+Coordinate independent tasks and check that their results fit together before combining them. Start in the project folder containing `.specify`. Check `specify preset list` before installing. Each worker project needs Autonomous Run 0.7.1 or later. Check the [prerequisites](docs/getting-started.md). [Follow the English instructions](README.EN.md) or [try the example](docs/user-guide.EN.md#example).
+
+## Technische Referenz / Technical reference
+
+Versionsangaben zu früheren Änderungen gelten für den jeweils genannten Stand. Das Paket und die installierte Version können voneinander abweichen.
+
+Earlier changes apply to the versions named there. Your installation may differ from this package.
+
+DE: Ab 0.4.0 je Worker oder Serienschritt `documentationWrites` angeben und [Dokumentationsnachweise prüfen](docs/documentation-impact.md).
+
+EN: From 0.4.0 declare `documentationWrites` per worker or series step and [verify documentation evidence](docs/documentation-impact.md).
+
+Ab 0.3.0 kann ein Worker mehrere Aufträge nacheinander im selben Arbeitsordner bearbeiten. [Serien einrichten und fortsetzen](docs/worker-series.md).
+
+From 0.3.0 a worker can process ordered requests in the same worktree. [Configure and resume a series](docs/worker-series.md).
+
+[Optionale Laufstatistik / Optional run statistics](templates/parallel-autonomous-evidence-template.md#optionale-laufstatistik--optional-run-statistics)
+
+<!-- current-package: 0.5.1 -->
+
+Paketkennung: **v0.5.1**. [Vorbereitung und Veröffentlichungsgrenze](docs/release-0.5.1-validation.md). Die Release-Seite und der externe Archivnachweis belegen die Veröffentlichung, nicht dieser Vorbereitungsstand. Frühere Versionsnachweise unten bleiben historisch.
+
+<span lang="en">Package identity: v0.5.1. The release page and external archive evidence prove publication, not this preparation snapshot. Earlier version records below remain historical.</span>
 
 [Release-Abschluss und Verbesserungsprofil / Publication closeout and improvement profile](docs/release-0.2.8-validation.md).
 
@@ -28,13 +68,17 @@ guide. Behavior and authority boundaries remain unchanged.*
 
 Permission-bounded coordination for several isolated autonomous Spec Kit runs.
 
-Version `0.2.9` | Priority `80` | Spec Kit `>=0.8.3`
+Version `0.5.1` | Priority `80` | Spec Kit `>=0.8.3`
+
+Das aktuelle Beispiel verbindet Autonomous Run 0.7.1 mit Parallel Autonomous Run 0.5.1. Frühere Versionspaare belegen nur den damaligen Stand.
+
+The current example pairs Autonomous Run 0.7.1 with Parallel Autonomous Run 0.5.1.
 
 Historical note: version 0.2.6 aligned its installation examples with
-Autonomous Run Governance 0.3.6. The current documentation candidate uses
+Autonomous Run Governance 0.3.6. The historical documentation example uses
 Autonomous 0.4.6 with Parallel 0.2.8, not a newly claimed live field test.
-Campaign, authority, and model-routing.json contracts are unchanged.
-Required worker preset: `autonomous-run-governance >=0.2.2`
+Version 0.3.0 adds optional local series. Authority and model routing remain unchanged.
+Required worker preset: `autonomous-run-governance >=0.7.0`
 
 Schema 1.2 optionally binds worker scheduling to a current campaign intake
 review. Older schemas and `required: false` retain the prior behavior.
@@ -128,20 +172,24 @@ performs declared consolidation and closeout.
 Fuer regulaere Kampagnen gilt:
 
 - Preset 7 ist in **jedem** Worker-Repository installiert und aktiviert.
-- Mindestversion ist `autonomous-run-governance >=0.2.2`.
+- Mindestversion ist `autonomous-run-governance >=0.7.0`.
 - Der Standardmanifestwert ist `requireAutonomousPreset: true`.
 - Fehlende, deaktivierte oder zu alte Installationen stoppen den Preflight,
   bevor ein Worker startet.
 - `requireAutonomousPreset: false` ist nur fuer interne isolierte
   Test-Fixtures vorgesehen und kein unterstuetzter Produktionsmodus.
 
+<a id="preset-install"></a>
+
 ### In fuenf Minuten vorbereiten
 
-1. Preset 7, danach Preset 8 installieren:
+1. Nach Freigabe des Archivs Preset 7, danach Preset 8 installieren.
 
    ```bash
-   specify preset add --from https://github.com/hindermath/spec-kit-preset-autonomous-run-governance/archive/refs/tags/v0.4.12.zip --priority 70
-   specify preset add --from https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance/archive/refs/tags/v0.2.13.zip --priority 80
+   # Je Arbeitsprojekt / In each worker project
+   specify preset add --from https://github.com/hindermath/spec-kit-preset-autonomous-run-governance/archive/refs/tags/v0.7.0.zip --priority 70
+   # Im Koordinatorprojekt / In the coordinator project
+   specify preset add --from https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance/archive/refs/tags/v0.5.1.zip --priority 80
    ```
 
 2. Beide Presets pruefen:
@@ -197,7 +245,7 @@ commit, push, merge, bypass, secret, or provider authority.
 For regular campaigns:
 
 - Preset 7 is installed and enabled in **every** worker repository.
-- The minimum is `autonomous-run-governance >=0.2.2`.
+- The minimum is `autonomous-run-governance >=0.7.0`.
 - The default manifest sets `requireAutonomousPreset: true`.
 - Missing, disabled, or outdated installations fail preflight before any
   worker starts.
@@ -244,3 +292,56 @@ templates, and run coordinator action `Validate` before explicitly delegating
 ## License
 
 MIT
+
+## Optionale Feature-Prüfung / Optional feature gate
+
+Falls das vertrauenswürdige Projektprofil `security-scan-governance` aktiviert,
+vor der Implementierung `speckit.security-scan-status` aufrufen. Bei fehlendem
+Preset anhalten. Nach den Funktionstests jedes Features, auch bei
+`LocalImplementation`, den aktuellen Stand über `speckit.security-scan` erfassen.
+Den Befehl `speckit.security-scan-review` als Pflichtprüfung mit den Tokens
+`Test-FeatureEvidence` und `review` deklarieren. Nur ein aktuelles `Pass`
+erlaubt Abschluss und abhängige Übergabe. Ergebnis außerhalb des Prüfumfangs
+unveränderlich ablegen und über `handoffPath` und `handoffSha256` referenzieren.
+Vor Fortsetzung Vorgänger, Prüfsumme, Gültigkeit und Ausgangsstand prüfen.
+Bei Änderungen und vor dem Merge den gemeinsamen PR-Stand neu bewerten.
+Kein Admin-Bypass für technische Befunde. Ohne aktiviertes Profil bleiben
+bestehende Regeln unverändert.
+Bei ausstehenden Nachweisen nur abhängige Worker pausieren. Unabhängige
+Serien dürfen fortfahren. Übergreifende Integritäts- und Sicherheitsstopps
+bleiben verbindlich. Im Worker-Beleg die Prüfsumme mitführen und bei
+Konsolidierung das Gesamtergebnis erneut prüfen.
+
+When the trusted project profile enables `security-scan-governance`, run
+`speckit.security-scan-status` before implementation. Stop if the preset is
+missing. After functional tests for every feature, including
+`LocalImplementation`, request the current subject via `speckit.security-scan`.
+Declare `speckit.security-scan-review` as a required gate with command tokens
+`Test-FeatureEvidence` and `review`. Only a current `Pass` permits completion
+and dependent handoff. Store the immutable review outside the subject and
+reference it through `handoffPath` and `handoffSha256`. On resume check
+predecessor, digest, expiry and starting state. Reassess the combined PR
+head after changes and before merge. No admin bypass for technical findings.
+Existing rules remain unchanged without this profile.
+Pause descendants for pending receipts. Independent series may continue.
+Campaign-wide integrity and security stops still apply. Carry the digest
+in worker evidence and check the combined result at consolidation.
+
+## Einsatz und Feldtests / Practical use and field testing
+
+- **Praktischer Einsatz** — [Show-CommandTui400][practice-1] und [absdd-image-sandbox][practice-2] führen v0.2.13 als aktiviert.
+- **Feldtest** — [Szenario A][practice-field] (`NotCovered`) mit C# auf macOS 27.2, .NET SDK 11.0.100, `LocalImplementation`. Die Einzelserie prüfte keine Kampagnensteuerung. [Frühere Kampagne][practice-history] mit v0.1.2 auf macOS 26.5.2. Alle 24 Worker in sechs Sprachen erreichten `ReadyForMerge`.
+- **Kontinuierliche Verbesserung** — Zwei gleichzeitige Einzelserien reichen dafür nicht aus. Das Runbook trennt die Kampagnenprüfung deshalb ab. [Gegenproben im Runbook][practice-next-de]
+- **Aussagegrenzen** — Die Register belegen die Installation. Szenario A nennt keine getestete Preset-Version. Der frühere Versuch belegt höchstens drei gleichzeitige Worker.
+
+- **Practical use** — [Show-CommandTui400][practice-1] and [absdd-image-sandbox][practice-2] list v0.2.13 as enabled.
+- **Field testing** — [Scenario A][practice-field] (`NotCovered`) with C# on macOS 27.2, .NET SDK 11.0.100, `LocalImplementation`. The single series did not exercise campaign control. [Earlier campaign][practice-history] with v0.1.2 on macOS 26.5.2. All 24 workers across six languages reached `ReadyForMerge`.
+- **Continuous improvement** — Two concurrent series cannot establish campaign control. The runbook gives it a separate check. [Runbook follow-up checks][practice-next-en]
+- **Evidence boundaries** — The registries establish installation. Scenario A does not identify the tested preset version. The earlier campaign demonstrated at most three concurrent workers.
+
+[practice-1]: https://github.com/hindermath/Show-CommandTui400/blob/23ea9610ebe285dbbf437d86482b57db2714759b/.specify/presets/.registry
+[practice-2]: https://github.com/hindermath/absdd-image-sandbox/blob/6b9d216d52f3e45bab8395c3b4827d6807e79c5e/.specify/presets/.registry
+[practice-field]: https://github.com/hindermath/home-baseline/blob/13e2a2aea8d8a602f99ba8fcbbebb72129aa4f6b/docs/runbooks/preset-e2e/evidence/scenario-a-mac-b-csharp.md#evidence-coverage-limits
+[practice-history]: https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance/blob/b8c68196fdbbdd5efb571d3cb29326b5ab218541/docs/field-evidence/secure-casetracker-native-field-2026-07-18.md#ergebnis--result
+[practice-next-de]: https://github.com/hindermath/home-baseline/blob/aee99015dae1104203b55abf166aa67f89993fd1/docs/runbooks/preset-e2e/README.md#gegenproben-aus-dem-gemeinsamen-ac-lauf
+[practice-next-en]: https://github.com/hindermath/home-baseline/blob/aee99015dae1104203b55abf166aa67f89993fd1/docs/runbooks/preset-e2e/README.md#follow-up-checks-from-the-joint-ac-run

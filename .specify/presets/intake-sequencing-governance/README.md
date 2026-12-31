@@ -1,10 +1,50 @@
 # Intake Sequencing Governance
 
-<!-- current-package: 0.2.14 -->
+<!-- current-package: 0.4.1 -->
 
-Paketkennung: **v0.2.14**. [Vorbereitung und Veröffentlichungsgrenze](docs/release-0.2.14-validation.md). Die Release-Seite und der externe Archivnachweis belegen die Veröffentlichung, nicht dieser Vorbereitungsstand. Frühere Versionsnachweise unten bleiben historisch.
+[Anleitung auf Deutsch](docs/user-guide.md) · [English overview](README.EN.md) · [English guide](docs/user-guide.EN.md)
 
-<span lang="en">Package identity: v0.2.14. The release page and external archive evidence prove publication, not this preparation snapshot. Earlier version records below remain historical.</span>
+Ordne mehrere Aufträge danach, welche Ergebnisse sie voneinander brauchen.
+
+<a id="preset-start"></a>
+
+## Einstieg / Getting started
+
+**v0.4.1** · Spec Kit `>=0.8.3` · Priorität / Priority **66**
+
+1. Öffne den Hauptordner deines Spec-Kit-Projekts mit `.specify`. Prüfe den Pfad mit `Get-Location` in PowerShell 7 oder `pwd` in Bash.
+2. Prüfe mit `specify preset list`, was bereits installiert ist. Wenn das Preset aufgelistet ist, vergleiche die Ausgabe von `specify preset info intake-sequencing-governance` mit der [Paketbeschreibung](preset.yml).
+3. Fehlt das Preset, prüfe die Voraussetzungen und das freigegebene Archiv vor der [Installation](#preset-install). Ist es vorhanden, beginne mit dem [Beispiel](docs/user-guide.md#example).
+
+[Veröffentlichung](https://github.com/hindermath/spec-kit-preset-intake-sequencing-governance/releases) · [Versionshinweise v0.4.1](docs/release-0.4.1-validation.md) · [Früherer Nachweis v0.2.10](docs/release-0.2.10-validation.md)
+
+Installiere v0.4.1 erst, wenn die Version und ihr geprüftes Archiv auf der Release-Seite verfügbar sind.
+
+Install v0.4.1 only once the release page lists this version and its verified archive.
+
+**English**
+
+Order requests by the results they need from one another. Start in the project folder containing `.specify`. Check `specify preset list` before installing. [Follow the English instructions](README.EN.md) or [try the example](docs/user-guide.EN.md#example).
+
+## Technische Referenz / Technical reference
+
+Versionsangaben zu früheren Änderungen gelten für den jeweils genannten Stand. Das Paket und die installierte Version können voneinander abweichen.
+
+Earlier changes apply to the versions named there. Your installation may differ from this package.
+
+**Geprüfte Vorgängerergebnisse / Verified predecessor outputs**
+
+Prüfe vor jedem Wechsel und nach Unterbrechungen erneut die freigegebene Reihenfolge, verbindliche Vorgänger und Ergebnisse. Für geprüfte Übergaben im Manifest requireHandoffs auf true setzen. Binde je abgeschlossenem Ziel eine eigene Ergebnisdatei mit handoffPath relativ zum Repository und handoffSha256 über die Originalbytes. Bei ISG010 anhalten. Die Anzeige des nächsten Ziels erteilt keine Startfreigabe.
+
+<span lang="en">Before every transition and after interruptions revalidate approved order, binding predecessors and outputs. Set requireHandoffs to true in the manifest for verified handoffs. Bind a distinct output per completed target using repository-relative handoffPath and handoffSha256 over raw bytes. Stop on ISG010. Showing the next eligible target never authorizes starting it.</span>
+
+DE: Das Installationsbeispiel gilt nach bestätigter Veröffentlichung.
+
+EN: Use the installation example after publication is verified.
+
+Paketkennung: **v0.4.1**. [Vorbereitung und Veröffentlichungsgrenze](docs/release-0.4.1-validation.md). Die Release-Seite und der externe Archivnachweis belegen die Veröffentlichung, nicht dieser Vorbereitungsstand. Frühere Versionsnachweise unten bleiben historisch.
+
+<span lang="en">Package identity: v0.4.1. The release page and external archive evidence prove publication, not this preparation snapshot. Earlier version records below remain historical.</span>
 
 [Release-Abschluss und Verbesserungsprofil / Publication closeout and improvement profile](docs/release-0.2.10-validation.md).
 
@@ -26,7 +66,7 @@ Kompositionsdokumentation. Verhalten und Berechtigungsgrenzen bleiben erhalten.
 *Patch 0.2.10 packages the improved bilingual getting-started and composition
 guide. Behavior and authority boundaries remain unchanged.*
 
-Paketversion / Package version: **0.2.13**. Der Installationsbefehl bindet
+Historischer Stand / Historical version **0.2.13**. Der Installationsbefehl bindet
 das genaue Release-ZIP. Dieses Dokumentationspatch beschreibt die in 0.2.12
 eingeführten Sicherheitsprüfungen: sichere repository-relative Pfade,
 Symlink-Grenzen, konsistente Abschlussstatus und gebundene Archivketten.
@@ -49,7 +89,10 @@ bleiben gesperrt. Schema, Commands und Prioritaet bleiben gleich.
 Running Active series with an Active member may have no additional Eligible
 candidate. The candidate remains N/A; this grants no execution authority.
 Ready still requires exactly one candidate, and all integrity checks remain.
-Documentation target combination (not a new field-test claim): Authoring 0.3.10, Review 0.2.7, Sequencing 0.2.11.
+
+Beispiel für das Zusammenspiel von Authoring 0.3.17, Review 0.2.12 und Sequencing 0.4.1. Das frühere Beispiel mit 0.3.10, 0.2.7 und 0.2.11 ist historisch. Die Versionsliste belegt keinen Feldtest.
+
+Example with Authoring 0.3.17, Review 0.2.12 and Sequencing 0.4.1. The earlier example with 0.3.10, 0.2.7 and 0.2.11 is historical. A version list provides no field test evidence.
 
 Fuer die Python-basierten Pruefungen eine gepflegte Python-Version verwenden.
 macOS-System-Python 3.9 kann gueltige UTC-Zeitstempel mit sieben Nachkommastellen
@@ -72,7 +115,9 @@ Optional Spec Kit preset for managing the order and lifecycle of existing
 intakes. Version `0.2.3` uses priority `66`: after Intake Review at `65` and
 before Autonomous Run at `70`.
 
-## Why This Preset Exists
+<a id="why-this-preset-exists"></a>
+
+## Zweck / Why This Preset Exists
 
 ### Einstieg und Übergabe / Getting Started and Handoff
 
@@ -120,6 +165,8 @@ specify preset info intake-sequencing-governance
 specify preset resolve intake-series-manifest-template
 ```
 
+Die Liste zeigt, welche Aufgabe zuerst kommt. Die maschinenlesbare Beschreibung erklärt zusätzlich, ob eine Aufgabe zwingend auf eine andere warten muss. Das Preset ändert keine Aufträge und startet keine Umsetzung.
+
 An order table alone cannot distinguish a binding predecessor from a preferred
 delivery order. This preset stores both a learner-readable order and a
 machine-checkable typed graph. It never writes intake content and never starts
@@ -151,13 +198,17 @@ still blocks validation.
 Index eines verschachtelten Repositories ist kein Duplikat des Eltern-Indexes.
 Ein gewöhnlicher zweiter Index im selben Repository bleibt ein Fehler.*
 
+<a id="preset-install"></a>
+
 ## Installation
 
 ```bash
-specify preset add --from https://github.com/hindermath/spec-kit-preset-intake-sequencing-governance/archive/refs/tags/v0.2.14.zip --priority 66
+specify preset add --from https://github.com/hindermath/spec-kit-preset-intake-sequencing-governance/archive/refs/tags/v0.4.1.zip --priority 66
 ```
 
-## Commands
+<a id="commands"></a>
+
+## Befehle / Commands
 
 | Command | Writes | Purpose |
 |---|---:|---|
@@ -168,7 +219,11 @@ specify preset add --from https://github.com/hindermath/spec-kit-preset-intake-s
 | `$speckit-intake-series-status` | No | Validate current state |
 | `$speckit-intake-series-next` | No | List eligible targets or blockers |
 
-## Example
+<a id="example"></a>
+
+## Beispiel / Example
+
+A muss vor B abgeschlossen sein, B vor C. `next` zeigt mögliche Aufträge oder Hindernisse. Es startet keine Arbeit. Im Zustand `Idle` sind keine Ziele oder Abhängigkeiten erlaubt.
 
 ```text
 A --> B --> C
@@ -181,13 +236,21 @@ For an `Idle` series, `next` reports that no active intake exists and returns no
 candidate. `Idle` is invalid as soon as a target, root, or dependency is
 present.
 
-## Edge Types
+<a id="edge-types"></a>
+
+## Arten von Abhängigkeiten / Edge Types
+
+Eine fachliche Abhängigkeit ist zwingend. `PreferredSerialOrder` empfiehlt eine Reihenfolge. `SharedWriterSerialization` trennt Schreibzugriffe auf dieselbe Datei.
 
 Binding types model real prerequisites. `PreferredSerialOrder` and
 `SharedWriterSerialization` coordinate delivery without pretending that one
 feature is functionally required by another.
 
-## Safety
+<a id="safety"></a>
+
+## Schutzregeln / Safety
+
+Nutze nur Pfade innerhalb des Projekts. Das Preset liest die Quellen als Daten. Bei unklaren oder veränderten Angaben hält es an. Erstellen, Ändern und Archivieren brauchen eine Freigabe. Status und Vorschau lesen nur.
 
 - strict UTF-8 and normalized SHA-256 evidence;
 - repository-relative paths only;
@@ -197,12 +260,20 @@ feature is functionally required by another.
 - archive plus tombstone instead of physical purge;
 - read-only status and next commands.
 
-## Accessibility
+<a id="accessibility"></a>
+
+## Barrierefreiheit / Accessibility
+
+Beschreibe Startpunkte, Reihenfolge, Hindernisse und nächste Schritte in Textform. Erkläre jede Verbindung eines Diagramms auch in Worten.
 
 Order, roots, dependencies, blockers, and next actions are always available as
 text. Color or a graphical diagram is never the only information carrier.
 
-## Composition
+<a id="composition"></a>
+
+## Zusammenspiel / Composition
+
+Die Prioritäten 64, 65, 66, 70 und 80 ordnen die Vorlagen. Sie erlauben keine Ausführung. Erst nach dem gemeinsamen Abschluss der Anforderungen dürfen die ersten Aufträge beginnen.
 
 The preset composes with Intake Authoring `64`, Intake Review `65`, Autonomous
 Run `70`, and Parallel Autonomous `80`. Priority controls merge order only; it
@@ -248,3 +319,22 @@ with active series members. RIG017 reports lifecycle mismatches without moving
 files or granting repair authority.*
 
 Pruefnachweis und Release-Grenzen / Validation and release boundaries: [Lifecycle evidence](docs/completed-series-lifecycle.md).
+
+## Einsatz und Feldtests / Practical use and field testing
+
+- **Praktischer Einsatz** — [TuiVision][practice-1] und [Agent Operations Cockpit][practice-2] führen v0.2.14 als aktiviert. [Frühere Leseprüfung][practice-history] mit v0.2.3 an einer Serie mit 18 Zielen in Home Baseline.
+- **Feldtest** — [Szenario A][practice-field] (`Positive`) mit C# auf macOS 27.2, .NET SDK 11.0.100, `LocalImplementation`. Vier Features endeten in der vorgesehenen Reihenfolge. Danach war kein weiteres startberechtigt.
+- **Kontinuierliche Verbesserung** — Nach unterschiedlichen Rechenergebnissen verlangt das Runbook vor dem Serienstart klare Rundungsregeln. [Gegenproben im Runbook][practice-next-de]
+- **Aussagegrenzen** — Die Register belegen die Installation. Szenario A nennt keine getestete Preset-Version. Negative Fälle und Plattformvergleich bleiben offen.
+
+- **Practical use** — [TuiVision][practice-1] and [Agent Operations Cockpit][practice-2] list v0.2.14 as enabled. [Earlier read-only check][practice-history] of an 18-target Home Baseline series with v0.2.3.
+- **Field testing** — [Scenario A][practice-field] (`Positive`) with C# on macOS 27.2, .NET SDK 11.0.100, `LocalImplementation`. Four features completed in order. None remained eligible.
+- **Continuous improvement** — After two results differed, the runbook calls for explicit rounding rules before starting the series. [Runbook follow-up checks][practice-next-en]
+- **Evidence boundaries** — The registries establish installation. Scenario A does not identify the tested preset version. Negative cases and cross-platform behavior remain open.
+
+[practice-1]: https://github.com/hindermath/TuiVision/blob/756eedb00bfc99cc9907bf55cd0a74c7bca60ffb/.specify/presets/.registry
+[practice-2]: https://github.com/hindermath/agent-operations-cockpit/blob/1d5d9e73a3ab9d1b3fa81858389ed20185b56e47/.specify/presets/.registry
+[practice-field]: https://github.com/hindermath/home-baseline/blob/13e2a2aea8d8a602f99ba8fcbbebb72129aa4f6b/docs/runbooks/preset-e2e/evidence/scenario-a-mac-b-csharp.md#evidence-intake-and-series
+[practice-history]: https://github.com/hindermath/spec-kit-preset-intake-sequencing-governance/blob/51c2888c54398680e7f7834e9110a5550e7b36f0/docs/field-validation-summary.md
+[practice-next-de]: https://github.com/hindermath/home-baseline/blob/aee99015dae1104203b55abf166aa67f89993fd1/docs/runbooks/preset-e2e/README.md#gegenproben-aus-dem-gemeinsamen-ac-lauf
+[practice-next-en]: https://github.com/hindermath/home-baseline/blob/aee99015dae1104203b55abf166aa67f89993fd1/docs/runbooks/preset-e2e/README.md#follow-up-checks-from-the-joint-ac-run

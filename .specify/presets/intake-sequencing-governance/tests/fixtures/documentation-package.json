@@ -1,13 +1,13 @@
 {
   "id": "intake-sequencing-governance",
-  "version": "0.2.14",
+  "version": "0.4.1",
   "priority": 66,
   "readers": [
     "docs/user-guide.md",
     "docs/user-guide.EN.md",
     "docs/documentation-closeout.md"
   ],
-  "sourceBaseCommit": "0165082b3146ca2bd6834303129e802e83daa78d",
+  "sourceBaseCommit": "edbd7c8c767bea6b9b26703efafdca8ee0a82af2",
   "preserveHistoricalEvidence": true,
   "publicationEvidenceVersion": "0.2.10"
 }

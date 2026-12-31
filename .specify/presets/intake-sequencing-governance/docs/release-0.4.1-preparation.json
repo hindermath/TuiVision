@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "presetId": "intake-sequencing-governance",
+  "packageVersion": "0.4.1",
+  "historicalPublicationVersion": "0.2.10",
+  "candidate_status": "Prepared",
+  "release_status": "NotEstablishedAtPreparation",
+  "sourceCommit": "edbd7c8c767bea6b9b26703efafdca8ee0a82af2",
+  "previousReleaseVersion": "0.4.0",
+  "externalPublicationEvidence": "https://github.com/hindermath/spec-kit-preset-intake-sequencing-governance/releases/tag/v0.4.1",
+  "runtimeChanged": true,
+  "generatorSchemaChanged": false,
+  "changeKind": "ReceiptGeneratorVersion",
+  "authorizationReference": "Maintainer request for coordinated patch PRs and MergeAndSync. Publication is separate.",
+  "preparedAt": "2026-12-30T18:13:01.925265+00:00",
+  "commandsChanged": false,
+  "authorizationScope": "MergeAndSync",
+  "metadataCorrectionApproved": true
+}

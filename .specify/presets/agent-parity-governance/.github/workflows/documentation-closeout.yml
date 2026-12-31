@@ -17,7 +17,16 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           fetch-depth: 0
+          persist-credentials: false
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Documentation parity and runtime example (offline)
+        shell: pwsh
+        run: |
+          $python = if ($IsWindows) { 'python' } else { 'python3' }
+          & $python -B tests/test-documentation-parity.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $python -B scripts/check-documentation-parity.py tests/fixtures/parity/surfaces.json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Reader paths and documentation negatives (offline)
         shell: pwsh
         run: |

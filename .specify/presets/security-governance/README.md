@@ -1,32 +1,38 @@
-# Security Governance Preset
+# Security Governance
 
-<!-- current-package: 0.7.5 -->
+<!-- current-package: 0.7.7 -->
 
-Paketkennung: **v0.7.5**. [Vorbereitung und Veröffentlichungsgrenze](docs/release-0.7.5-validation.md). Die Release-Seite und der externe Archivnachweis belegen die Veröffentlichung, nicht dieser Vorbereitungsstand. Frühere Versionsnachweise unten bleiben historisch.
+[Anleitung auf Deutsch](docs/user-guide.md) · [English overview](README.EN.md) · [English guide](docs/user-guide.EN.md)
 
-<span lang="en">Package identity: v0.7.5. The release page and external archive evidence prove publication, not this preparation snapshot. Earlier version records below remain historical.</span>
+Kläre, welche Sicherheitsregeln für dein Projekt gelten.
 
-[Release-Abschluss und Verbesserungsprofil / Publication closeout and improvement profile](docs/release-0.7.3-validation.md).
+<a id="preset-start"></a>
 
-Der unten verlinkte Basispaket-Nachweis bleibt historisch; dieses Paket nimmt die Quellenkorrekturen als neue Version auf.
+## Einstieg / Getting started
 
-<span lang="en">The linked base-package evidence remains historical; this package includes the source corrections as a new version.</span>
+**v0.7.7** · Spec Kit `>=0.8.0` · Priorität / Priority **10**
 
-**Leserpfad / Reader path:** [Deutsch: Einstieg, Begriffe und Fehlerhilfe](docs/user-guide.md) · [English: start, terms and troubleshooting](docs/user-guide.EN.md).
+1. Öffne den Hauptordner deines Spec-Kit-Projekts mit `.specify`. Prüfe den Pfad mit `Get-Location` in PowerShell 7 oder `pwd` in Bash.
+2. Prüfe mit `specify preset list`, was bereits installiert ist. Wenn das Preset aufgelistet ist, vergleiche die Ausgabe von `specify preset info security-governance` mit der [Paketbeschreibung](preset.yml).
+3. Fehlt das Preset, prüfe die Voraussetzungen und das freigegebene Archiv vor der [Installation](#preset-install). Ist es vorhanden, beginne mit dem [Beispiel](docs/user-guide.md#example).
 
-Historisches Basispaket **v0.7.3**. Der [Release-Stand](https://github.com/hindermath/spec-kit-preset-security-governance/releases) wird getrennt geprüft; ein Commit auf main ist noch keine Veröffentlichung oder Installation.
+[Veröffentlichung](https://github.com/hindermath/spec-kit-preset-security-governance/releases) · [Versionshinweise v0.7.7](docs/release-0.7.7-validation.md) · [Früherer Nachweis v0.7.3](docs/release-0.7.3-validation.md)
 
-*Historical base package v0.7.3. The release page records actual publication separately; a main-branch commit is not publication or installation.*
+Installiere v0.7.7 erst, wenn die Version und ihr geprüftes Archiv auf der Release-Seite verfügbar sind.
 
+Install v0.7.7 only once the release page lists this version and its verified archive.
 
-Patch **0.7.3** liefert die verbesserte zweisprachige Einstiegs- und
-Kompositionsdokumentation. Verhalten und Berechtigungsgrenzen bleiben erhalten.
-[Release-Nachweis / Release record](docs/release-0.7.3-validation.md).
+**English**
 
-*Patch 0.7.3 packages the improved bilingual getting-started and composition
-guide. Behavior and authority boundaries remain unchanged.*
+Find out which security rules apply to your project. Start in the project folder containing `.specify`. Check `specify preset list` before installing. [Follow the English instructions](README.EN.md) or [try the example](docs/user-guide.EN.md#example).
 
-Version: `0.7.4`
+## Technische Referenz / Technical reference
+
+Versionsangaben zu früheren Änderungen gelten für den jeweils genannten Stand. Das Paket und die installierte Version können voneinander abweichen.
+
+Earlier changes apply to the versions named there. Your installation may differ from this package.
+
+Version: `0.7.7`
 Status: Veröffentlichung über die Release-Seite prüfen / verify publication on the release page
 Priority: `10`
 Requires: Spec-Kit `>=0.8.0` (uses the `wrap` and `append` composition
@@ -185,19 +191,16 @@ role.*
 
 ## Installation / Installation
 
-### Veröffentlichter Tag / Published Tag
+<a id="preset-install"></a>
 
-v0.7.1 bindet den Installationsbefehl direkt auswertbar auf einer Zeile an
-das aktuelle Tag-ZIP. Der regulatorische Inhalt bleibt gegenueber v0.7.0
-unveraendert. Historische Tags und Archive bleiben unveraendert;
-Release- und Integrationsnachweise sind getrennt. Siehe
-[Patch-Nachweis](docs/release-0.7.1-validation.md).
-*v0.7.1 binds the one-line installation command to its exact tag archive.
-Regulatory content is unchanged from v0.7.0. Historical tags and archives
-remain immutable; release and consumer integration evidence remain separate.*
+### Tag-ZIP nach Freigabe / Tag archive after publication
+
+Prüfe das veröffentlichte Archiv für v0.7.7 vor der Installation. Der [frühere Nachweis für v0.7.1](docs/release-0.7.1-validation.md) gilt nur für die damalige Version.
+
+Check the published archive for v0.7.7 before installing. The earlier record covers v0.7.1 only.
 
 ```bash
-specify preset add --from https://github.com/hindermath/spec-kit-preset-security-governance/archive/refs/tags/v0.7.5.zip --priority 10
+specify preset add --from https://github.com/hindermath/spec-kit-preset-security-governance/archive/refs/tags/v0.7.7.zip --priority 10
 specify preset info security-governance
 ```
 
@@ -301,6 +304,19 @@ be referenced from planning artifacts.
   `regulatory-applicability-template`.
 - Training/reference projects require separately justified decisions for
   product, development tooling and operating organisation; no blanket N/A.
+
+## Werkzeugprüfung / Tool review
+
+Dokumentiere bei externen Werkzeugen den Hauptprozess und seine
+Hilfsprogramme im `security-checklist-template`. Vergleiche Profil,
+Verbindungen und Nebenwirkungen mit dem freigegebenen Umfang. Verwende
+pro Versuch eine eigene `toolRunId`. Ein ungeklärter Hilfsprozess bleibt
+auch bei erfolgreicher Wiederholung `Open`. Übertrage keine Ausnahme.
+
+Use `security-checklist-template` to record external tools and their
+helpers. Compare profiles, connections and side effects with the approved
+scope. Give each attempt its own `toolRunId`. An unresolved helper stays
+`Open` even after a successful retry. Never carry exceptions forward.
 
 ## Prüfung / Verification
 
@@ -411,3 +427,19 @@ EN: v0.7.0 adds four portable records and precise CRA screening without
 changing existing commands or granting compliance approval.
 
 [Quellen, Grenzen und Tests / Sources, boundaries and tests](docs/regulatory-evidence-contract.md).
+
+## Einsatz und Feldtests / Practical use and field testing
+
+- **Praktischer Einsatz** — [TuiVision][practice-1] und [Agent Operations Cockpit][practice-2] führen v0.7.5 als aktiviert.
+- **Feldtest** — [Szenario A][practice-field] (`Partial`) mit C# auf macOS 27.2, .NET SDK 11.0.100, `LocalImplementation`. Der Bericht nennt lokale Sicherheitsprüfungen für einzelne Features.
+- **Kontinuierliche Verbesserung** — Offene externe Prüfpunkte sollten im Folgebericht einzeln mit Ergebnis oder Restfrage erscheinen.
+- **Aussagegrenzen** — Die Register belegen die Installation. Szenario A nennt keine getestete Preset-Version. Eine Sicherheitszertifizierung oder vollständige Abnahme ist damit nicht belegt.
+
+- **Practical use** — [TuiVision][practice-1] and [Agent Operations Cockpit][practice-2] list v0.7.5 as enabled.
+- **Field testing** — [Scenario A][practice-field] (`Partial`) with C# on macOS 27.2, .NET SDK 11.0.100, `LocalImplementation`. The report records local security reviews for individual features.
+- **Continuous improvement** — External follow-ups remain open. The next report should list each result or remaining question.
+- **Evidence boundaries** — The registries establish installation. Scenario A does not identify the tested preset version. Security certification and full acceptance remain unverified.
+
+[practice-1]: https://github.com/hindermath/TuiVision/blob/756eedb00bfc99cc9907bf55cd0a74c7bca60ffb/.specify/presets/.registry
+[practice-2]: https://github.com/hindermath/agent-operations-cockpit/blob/1d5d9e73a3ab9d1b3fa81858389ed20185b56e47/.specify/presets/.registry
+[practice-field]: https://github.com/hindermath/home-baseline/blob/13e2a2aea8d8a602f99ba8fcbbebb72129aa4f6b/docs/runbooks/preset-e2e/evidence/scenario-a-mac-b-csharp.md#evidence-scoped-reviews

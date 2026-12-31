@@ -1,4 +1,4 @@
-.TH CONSTITUTION-GOVERNANCE 1 "2026-12-24" "v0.1.6" "Constitution Governance"
+.TH CONSTITUTION-GOVERNANCE 1 "2026-12-27" "v0.2.2" "Constitution Governance"
 .SH NAME
 constitution-governance \- create, review, update and inspect a bound constitution pair
 .SH SYNOPSIS
@@ -9,6 +9,7 @@ constitution-governance \- create, review, update and inspect a bound constituti
 .B --context
 .I JSON_PATH
 .RI [ --level0-root " ABSOLUTE_PATH" ]
+.RI [ --local-registered ]
 .RI [ --workspace-root " ABSOLUTE_PATH" ]
 .RI [ --candidate " MARKDOWN_PATH" ]
 .RI [ --apply " --approved-sha256 HASH --approved-preview-sha256 HASH" ]
@@ -55,3 +56,8 @@ only on the POSIX release runner.
 is written to standard output.
 .SH SEE ALSO
 README.md, SECURITY.md, docs/threat-model.md
+.SH LOCAL REGISTRATION
+DE: Nur fuer Level 1/2 ohne Remotes. --local-registered bestaetigt LocalRegistered,
+repositoryId und registryCommit. Ziel und Level-1-Eltern brauchen eindeutige lokale Zeilen.
+EN: Only for levels 1/2 without remotes. --local-registered confirms LocalRegistered,
+repositoryId and registryCommit. Target and Level 1 parent need unique local rows.

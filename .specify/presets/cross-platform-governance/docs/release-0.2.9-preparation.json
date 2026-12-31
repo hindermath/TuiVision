@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "presetId": "cross-platform-governance",
+  "packageVersion": "0.2.9",
+  "historicalPublicationVersion": "0.2.4",
+  "candidate_status": "Prepared",
+  "release_status": "NotEstablishedAtPreparation",
+  "sourceCommit": "e13706cf757fe54ee202273422a52e09c11cf45b",
+  "previousReleaseVersion": "0.2.8",
+  "externalPublicationEvidence": "https://github.com/hindermath/spec-kit-preset-cross-platform-governance/releases/tag/v0.2.9",
+  "runtimeChanged": false,
+  "generatorSchemaChanged": false,
+  "changeKind": "DocumentationPatch",
+  "authorizationReference": "Maintainer request for coordinated patch PRs and MergeAndSync. Publication is separate.",
+  "preparedAt": "2026-12-30T18:13:01.925265+00:00",
+  "commandsChanged": false,
+  "authorizationScope": "MergeAndSync"
+}

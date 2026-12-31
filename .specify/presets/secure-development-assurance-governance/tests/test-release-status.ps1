@@ -102,16 +102,21 @@ $id = [regex]::Match($manifest, '(?m)^  id: "([^"]+)"').Groups[1].Value
 $packageVersion = [regex]::Match($manifest, '(?m)^  version: "([^"]+)"').Groups[1].Value
 $fixture = Get-Content (Join-Path $PSScriptRoot 'fixtures/documentation-package.json') -Raw | ConvertFrom-Json
 $version = $fixture.publicationEvidenceVersion
-$expectedMetadataCorrection = $id -cin @('intake-authoring-governance', 'intake-sequencing-governance')
-if ($packageVersion -ceq '0.1.9') { $expectedMetadataCorrection = $true }
-if ($packageVersion -ceq '0.1.10') { $expectedMetadataCorrection = $false }
+# Nur Änderungen an der Skriptlaufzeit setzen runtimeChanged.
+# Only executable validator changes set runtimeChanged.
+$expectedRuntimeChange = $packageVersion -cin @('0.1.9', '0.1.12')
 Assert-ReleaseStatus ($fixture.version -ceq $packageVersion -and [version]$version -lt [version]$packageVersion) 'explicit earlier publication record, not current-package publication'
 $preparation = Get-Content (Join-Path $root "docs/release-$packageVersion-preparation.json") -Raw | ConvertFrom-Json
+Assert-ReleaseStatus ($packageVersion -ceq '0.1.13' -and
+    $preparation.previousReleaseVersion -ceq '0.1.12' -and
+    $preparation.changeKind -ceq 'DocumentationPatch' -and
+    $preparation.authorizationScope -ceq 'MergeAndSync' -and
+    $preparation.commandsChanged -is [bool] -and -not $preparation.commandsChanged) 'documentation patch and previous release'
 Assert-ReleaseStatus ($preparation.presetId -ceq $id -and $preparation.packageVersion -ceq $packageVersion -and
     $preparation.historicalPublicationVersion -ceq $version -and $preparation.candidate_status -ceq 'Prepared' -and
-    $preparation.release_status -ceq 'NotEstablishedAtPreparation' -and $preparation.runtimeChanged -eq $expectedMetadataCorrection -and
+    $preparation.release_status -ceq 'NotEstablishedAtPreparation' -and $preparation.runtimeChanged -eq $expectedRuntimeChange -and
     -not $preparation.generatorSchemaChanged) 'preparation is separate from actual publication'
-Assert-ReleaseStatus (Test-ReleasePreparation $preparation $id $packageVersion $version $expectedMetadataCorrection) 'strict preparation binding'
+Assert-ReleaseStatus (Test-ReleasePreparation $preparation $id $packageVersion $version $expectedRuntimeChange) 'strict preparation binding'
 foreach ($mutate in @(
     { param($x) $x.packageVersion = '99.99.99' },
     { param($x) $x.historicalPublicationVersion = '99.99.99' },
@@ -125,7 +130,7 @@ foreach ($mutate in @(
 )) {
     $copy = $preparation | ConvertTo-Json | ConvertFrom-Json
     & $mutate $copy
-    Assert-ReleaseStatus (-not (Test-ReleasePreparation $copy $id $packageVersion $version $expectedMetadataCorrection)) 'false preparation/publication fixture rejected'
+    Assert-ReleaseStatus (-not (Test-ReleasePreparation $copy $id $packageVersion $version $expectedRuntimeChange)) 'false preparation/publication fixture rejected'
 }
 $sourceCommit = @(& git -C $root rev-parse --verify "$($preparation.sourceCommit)^{commit}" 2>$null)
 Assert-ReleaseStatus ($LASTEXITCODE -eq 0 -and $sourceCommit.Count -eq 1 -and

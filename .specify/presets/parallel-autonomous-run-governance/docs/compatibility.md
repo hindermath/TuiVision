@@ -1,10 +1,18 @@
 # Versionierung und Kompatibilitaet / Versioning and Compatibility
 
-<!-- current-package: 0.2.13 -->
+DE: Ab 0.4.0 je Worker oder Serienschritt `documentationWrites` angeben und [Dokumentationsnachweise prüfen](documentation-impact.md).
 
-DE: Dokumentations-Zielpaar: Autonomous 0.4.7 und Parallel 0.2.9; Mindestversionen und historische Feldtests unten bleiben unverändert. Die neue Paketvorbereitung steht im versionsgebundenen Nachweis.
+EN: From 0.4.0 declare `documentationWrites` per worker or series step and [verify documentation evidence](documentation-impact.md).
 
-EN: Documentation target pair: Autonomous 0.4.7 and Parallel 0.2.9; minimum versions and historical field tests below remain unchanged. See the version-bound preparation record for the new package.
+Ab 0.3.0 kann ein Worker mehrere Aufträge nacheinander im selben Arbeitsordner bearbeiten. [Serien einrichten und fortsetzen](worker-series.md).
+
+From 0.3.0 a worker can process ordered requests in the same worktree. [Configure and resume a series](worker-series.md).
+
+<!-- current-package: 0.5.1 -->
+
+DE: Parallel 0.5.1 benötigt Autonomous ab 0.7.0, Zustand und Worker-Ergebnis 1.2 und geplante Dokumentpfade. Alte Ergebnisse bleiben historische Nachweise. Für neue Aufträge das Manifest ergänzen und neu validieren.
+
+EN: Parallel 0.5.1 requires Autonomous 0.7.0 or later, Autonomous state and worker result 1.2 and planned documentation paths. Old results remain historical evidence. Update and validate the manifest before starting a new campaign.
 
 DE: Paket 0.2.8 ist inzwischen regulär veröffentlicht; [historischer Release-Abschluss](release-0.2.8-validation.md). Die unten datierten Tabellen bewahren den historischen Prüfstand vor Veröffentlichung. Mindestversion, Beispielkombination und tatsächlich geprüfte Kombination bleiben getrennt; dieser Nachlauf behauptet keinen neuen Kombinationstest.
 
@@ -28,9 +36,9 @@ EN: Package 0.2.8 is now a regular published release; see the linked closeout. T
 ### Preset-7-Abhaengigkeit
 
 Regulaere Kampagnen benoetigen
-`autonomous-run-governance >=0.2.2` in jedem Worker-Repository. Der bisher
+`autonomous-run-governance >=0.7.0` in jedem Worker-Repository. Der bisher
 dokumentierte historische Prüfstand nennt Autonomous `v0.3.6` mit Parallel
-`v0.2.6`. Die neue Dokumentations-Zielkombination ist Autonomous `v0.4.6`
+`v0.2.6`. Das historische Beispiel nennt Autonomous `v0.4.6`
 mit Parallel `v0.2.8`. Das behauptet keinen neuen Live-Kampagnentest;
 tatsächliche Fixture-/Plattformnachweise stehen getrennt im PR.
 
@@ -85,9 +93,9 @@ Schema 1.0/1.1 und Kampagnen ohne aktive Pflicht bleiben kompatibel.
 
 ### Preset 7 dependency
 
-Regular campaigns require `autonomous-run-governance >=0.2.2` in every worker
+Regular campaigns require `autonomous-run-governance >=0.7.0` in every worker
 repository. The previously documented historical pair is Autonomous `v0.3.6`
-with Parallel `v0.2.6`. The new documentation target is Autonomous `v0.4.6`
+with Parallel `v0.2.6`. The historical example uses Autonomous `v0.4.6`
 with Parallel `v0.2.8`, not a newly claimed live campaign. Actual fixture/platform
 evidence is recorded separately in the PR.
 

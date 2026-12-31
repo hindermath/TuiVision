@@ -1,5 +1,35 @@
 # Model Routing Governance
 
+[Anleitung auf Deutsch](docs/user-guide.md) · [English overview](README.EN.md) · [English guide](docs/user-guide.EN.md)
+
+Kläre, welche Aufgabe ein Modell übernehmen soll und ob der Zugriff geprüft ist.
+
+<a id="preset-start"></a>
+
+## Einstieg / Getting started
+
+**v0.3.2** · Spec Kit `>=0.8.3` · Priorität / Priority **61**
+
+1. Öffne den Hauptordner deines Spec-Kit-Projekts mit `.specify`. Prüfe den Pfad mit `Get-Location` in PowerShell 7 oder `pwd` in Bash.
+2. Prüfe mit `specify preset list`, was bereits installiert ist. Wenn das Preset aufgelistet ist, vergleiche die Ausgabe von `specify preset info model-routing-governance` mit der [Paketbeschreibung](preset.yml).
+3. Fehlt das Preset, prüfe die Voraussetzungen und das freigegebene Archiv vor der [Installation](#preset-install). Ist es vorhanden, beginne mit dem [Beispiel](docs/user-guide.md#example).
+
+[Release-Ziel v0.3.2](https://github.com/hindermath/spec-kit-preset-model-routing-governance/releases/tag/v0.3.2) · [Versionshinweise v0.3.2](docs/release-0.3.2-validation.md) · [Früherer Nachweis v0.1.6](docs/release-0.1.6-validation.md)
+
+Installiere v0.3.2 erst, wenn die Version und ihr geprüftes Archiv auf der Release-Seite verfügbar sind.
+
+Install v0.3.2 only once the release page lists this version and its verified archive.
+
+**English**
+
+Find out which task a model should handle and whether access has been checked. Start in the project folder containing `.specify`. Check `specify preset list` before installing. [Follow the English instructions](README.EN.md) or [try the example](docs/user-guide.EN.md#example).
+
+## Technische Referenz / Technical reference
+
+Versionsangaben zu früheren Änderungen gelten für den jeweils genannten Stand. Das Paket und die installierte Version können voneinander abweichen.
+
+Earlier changes apply to the versions named there. Your installation may differ from this package.
+
 [CI-Exitcodes / CI exit codes](docs/ci-exit-code-integrity.md)
 
 [Normale Runner-Ausfuehrung / Production runner integration](docs/execution-integration.md)
@@ -10,17 +40,27 @@
 
 [Lesende Fast-Profile / Read-only fast-profile compatibility](docs/fast-read-only-compatibility.md)
 
-<!-- current-package: 0.2.9 -->
+<!-- current-package: 0.3.2 -->
 
-Paketkennung: **v0.2.9**. Dieses Dokument beschreibt das versionierte Paket.
+**Konfiguration und Zugriffsnachweis / Configuration and access evidence**
+
+Unterscheide im Feld accessEvidence Profil, Rollenbindung, Anmeldung und tatsächlichen Zugriff. Status und Aktualisierung stellen keine Modellanfrage. NotChecked belegt keinen Zugriff. Prüfe bei Bedarf nur mit gesonderter Freigabe die konkrete Rolle und das Modell im aktuellen Kontext. Halte bei abweichender Bindung, verweigertem Zugriff oder nicht erreichbarem Dienst an und dokumentiere die Ursache ohne Zugangsdaten.
+
+<span lang="en">Read accessEvidence separately for profile, role binding, authentication and modelAccess. Status and refresh send no model request. NotChecked proves no access. If needed, use a separately authorized live preflight for the specific role, model and current context. Stop on changed binding, denied access or unavailable service and record the reason without credentials.</span>
+
+DE: Das Installationsbeispiel gilt nach bestätigter Veröffentlichung.
+
+EN: Use the installation example after publication is verified.
+
+Paketkennung: **v0.3.2**. Dieses Dokument beschreibt das versionierte Paket.
 Den tatsächlichen Veröffentlichungsstatus belegt die
-[GitHub-Release-Seite](https://github.com/hindermath/spec-kit-preset-model-routing-governance/releases/tag/v0.2.9).
-Der [Patch-Nachweis](docs/release-0.2.9-validation.md) beschreibt die
-Korrektur des Veröffentlichungslinks; ein Quellcommit allein belegt keine Veröffentlichung.
+[GitHub-Release-Seite](https://github.com/hindermath/spec-kit-preset-model-routing-governance/releases).
+Der [Versionsnachweis](docs/release-0.3.2-validation.md) beschreibt die
+Trennung von Profil und Zugriff. Die Veröffentlichung ist separat zu prüfen.
 
-*Package identity: v0.2.9. This document describes the versioned package.
-The GitHub release page records actual publication. The patch record explains
-the publication-link correction; a source commit alone does not prove publication.*
+*Package identity: v0.3.2. This document describes the versioned package.
+The GitHub release page records actual publication. The version record explains
+local access evidence. Verify publication separately.*
 
 **Leserpfad / Reader path:** [Deutsch](docs/user-guide.md) · [English](docs/user-guide.EN.md).
 
@@ -194,6 +234,8 @@ Codex and Antigravity remain unchanged. No provider switch happens silently.
 The second command in the invocation block refreshes, for example, a local
 Codex binding only after explicit authorization.
 
+<a id="preset-install"></a>
+
 ## Installation
 
 DE: Installation des versionierten Pakets; vorhandene Voraussetzungen zuerst prüfen.
@@ -201,7 +243,25 @@ DE: Installation des versionierten Pakets; vorhandene Voraussetzungen zuerst pr�
 EN: Install the versioned package after checking its prerequisites.
 
 ```bash
-specify preset add --from https://github.com/hindermath/spec-kit-preset-model-routing-governance/archive/refs/tags/v0.2.9.zip --priority 61
+specify preset add --from https://github.com/hindermath/spec-kit-preset-model-routing-governance/archive/refs/tags/v0.3.2.zip --priority 61
 ```
 
 License: MIT.
+
+## Einsatz und Feldtests / Practical use and field testing
+
+- **Praktischer Einsatz** — [TinyCalc][practice-1] und [Show-CommandTui400][practice-2] führen v0.2.9 als aktiviert.
+- **Feldtest** — [Szenario A][practice-field] (`Partial`) mit C# auf macOS 27.2, .NET SDK 11.0.100, `LocalImplementation`. Der Runner speicherte das Ergebnis der lesenden Analyse beim erneuten Versuch.
+- **Kontinuierliche Verbesserung** — Nach unvollständiger Befehlserzeugung soll vor dem Start auch die Erreichbarkeit der Modelle geprüft werden. [Gegenproben im Runbook][practice-next-de]
+- **Aussagegrenzen** — Die Register belegen die Installation. Szenario A nennt keine getestete Preset-Version. Die vollständige Zuordnung aller Modelle bleibt offen.
+
+- **Practical use** — [TinyCalc][practice-1] and [Show-CommandTui400][practice-2] list v0.2.9 as enabled.
+- **Field testing** — [Scenario A][practice-field] (`Partial`) with C# on macOS 27.2, .NET SDK 11.0.100, `LocalImplementation`. The runner saved the read-only analysis result on retry.
+- **Continuous improvement** — After incomplete command generation, preflight should also check model availability. [Runbook follow-up checks][practice-next-en]
+- **Evidence boundaries** — The registries establish installation. Scenario A does not identify the tested preset version. The full model routing matrix remains open.
+
+[practice-1]: https://github.com/hindermath/TinyCalc/blob/ccdd4c7e485866bc1f71e9214739cac19cf354e2/.specify/presets/.registry
+[practice-2]: https://github.com/hindermath/Show-CommandTui400/blob/23ea9610ebe285dbbf437d86482b57db2714759b/.specify/presets/.registry
+[practice-field]: https://github.com/hindermath/home-baseline/blob/13e2a2aea8d8a602f99ba8fcbbebb72129aa4f6b/docs/runbooks/preset-e2e/evidence/scenario-a-mac-b-csharp.md#evidence-model-phase
+[practice-next-de]: https://github.com/hindermath/home-baseline/blob/aee99015dae1104203b55abf166aa67f89993fd1/docs/runbooks/preset-e2e/README.md#gegenproben-aus-dem-gemeinsamen-ac-lauf
+[practice-next-en]: https://github.com/hindermath/home-baseline/blob/aee99015dae1104203b55abf166aa67f89993fd1/docs/runbooks/preset-e2e/README.md#follow-up-checks-from-the-joint-ac-run

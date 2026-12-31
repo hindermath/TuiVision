@@ -22,6 +22,8 @@
       "baseRef": "origin/main",
       "baseWorkerId": null,
       "branch": "parallel/campaign/worker-01",
+      "requiredDocumentationWrites": ["README.md"],
+      "documentationWrites": ["README.md"],
       "featureInput": "path/to/intake.md",
       "routingRole": null,
       "runnerProfile": null,

@@ -67,15 +67,38 @@ try {
         $afterProfile = Get-Content $config -Raw | ConvertFrom-Json -AsHashtable
         $beforeProfile.Remove('generatedAt'); $afterProfile.Remove('generatedAt')
         Assert-Adapter (($beforeProfile | ConvertTo-Json -Depth 30 -Compress) -ceq ($afterProfile | ConvertTo-Json -Depth 30 -Compress)) "$family profile changed."
+        # Account for the one additive field, then compare every legacy property.
+        $expectedAccess = [ordered]@{
+            profile = 'Aligned'
+            authentication = 'NotChecked'
+            roleBinding = 'Aligned'
+            modelAccess = 'NotChecked'
+        }
+        Assert-Adapter (($after.result.accessEvidence | ConvertTo-Json -Compress) -ceq
+            ($expectedAccess | ConvertTo-Json -Compress)) "$family local access evidence changed."
+        $after.result.Remove('accessEvidence')
         Assert-Adapter ($before.code -eq $after.code -and ($before.result | ConvertTo-Json -Depth 30 -Compress) -ceq ($after.result | ConvertTo-Json -Depth 30 -Compress)) "$family refresh result changed."
         $before = Invoke-TestResolver $baseline $family Status $fixture $config
         $after = Invoke-TestResolver $resolver $family Status $fixture $config
+        Assert-Adapter (($after.result.accessEvidence | ConvertTo-Json -Compress) -ceq
+            ($expectedAccess | ConvertTo-Json -Compress)) "$family status access evidence changed."
+        $after.result.Remove('accessEvidence')
         Assert-Adapter ($before.code -eq $after.code -and ($before.result | ConvertTo-Json -Depth 30 -Compress) -ceq ($after.result | ConvertTo-Json -Depth 30 -Compress)) "$family status result changed."
+        $changed = $afterProfile
+        $changed.profiles[$($changed.profiles.Keys | Select-Object -First 1)].model = 'other-fixture'
+        $changed | ConvertTo-Json -Depth 30 | Set-Content $config
+        $drift = Invoke-TestResolver $resolver $family Status $fixture $config
+        Assert-Adapter ($drift.code -eq 2 -and $drift.result.accessEvidence.profile -ceq 'RefreshRequired' -and
+            $drift.result.accessEvidence.roleBinding -ceq 'Unverified' -and
+            $drift.result.accessEvidence.modelAccess -ceq 'NotChecked') "$family changed binding accepted."
         $data.models += $data.models[0].Clone()
         $fixture = Write-TestFixture $data
         $digest = (Get-FileHash $config).Hash
         $before = Invoke-TestResolver $baseline $family Refresh $fixture $config
         $after = Invoke-TestResolver $resolver $family Refresh $fixture $config
+        Assert-Adapter ($after.result.accessEvidence.profile -ceq 'Blocked' -and
+            $after.result.accessEvidence.roleBinding -ceq 'Unverified' -and
+            $after.result.accessEvidence.modelAccess -ceq 'NotChecked') "$family blocked profile claimed access."
         Assert-Adapter ($before.code -eq 3 -and $after.code -eq 3 -and $before.result.reason -ceq $after.result.reason) "$family ambiguity behavior changed."
         Assert-Adapter ((Get-FileHash $config).Hash -ceq $digest) "$family blocked refresh wrote profile."
     }

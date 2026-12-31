@@ -18,6 +18,10 @@ Usage:
 Actions:
   Validate, Start, Status, Stop, Resume, Consolidate
 
+Series (optional, schema 1.2, LocalImplementation):
+  DE: Ein Arbeitsordner je Serie. Details in docs/worker-series.md.
+  EN: One worktree per series. See docs/worker-series.md.
+
 Status output:
   -OutputFormat Json|Text
 

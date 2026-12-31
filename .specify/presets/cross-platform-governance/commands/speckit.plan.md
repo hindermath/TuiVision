@@ -8,6 +8,19 @@ Before continuing, apply the Cross-Platform Governance preset:
   pipefail`, `Set-StrictMode -Version Latest`, `-NoProfile`) and the
   parity-checklist artefact
 
+## Ausführungsumgebung / Execution environment
+
+DE: Belege pro Ziel den Host oder Gast, Betriebssystem, Architektur, Shell, Arbeitsordner,
+aufgelöste Build-Werkzeuge, aktive Laufzeit, tatsächliche Ausgabepfade und erforderliche
+Umgebungsvariablen ohne Geheimnisse. Prüfe das erzeugte Paket aus einem frischen
+Benutzerkontext. Vergleiche nach Wiederaufnahme die Bindung. Abweichungen vor Produkttests
+klären und betroffene Starts wiederholen.
+
+EN: For each target record host or guest, OS, architecture, shell, working directory,
+resolved build tools, active runtime, actual output paths and required environment variables
+without secrets. Launch the built package in a fresh user context. Compare bindings after
+resume. Resolve drift before product testing and repeat affected launches.
+
 {CORE_TEMPLATE}
 
 Audit-ready evidence requirement:

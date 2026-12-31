@@ -20,6 +20,10 @@
 .PARAMETER State
     Feature-lokaler autonomous-run-state.json.
 
+.PARAMETER BaseCommit
+    Ab Zustand 1.2 den unabhängig gesicherten Ausgangscommit angeben.
+    For state 1.2 provide the independently retained original commit.
+
 .PARAMETER RunnerConfig
     Lokale, nicht versionierte JSON-Datei mit Agent- und Modellprofilen.
 
@@ -41,14 +45,19 @@
 .PARAMETER OutputDirectory
     Lokaler, nicht versionierter Ergebnis- und Logbereich.
 
+.PARAMETER PreflightRetries
+    Nur für freigegebene, wiederholbare Vorprüfungen mit temporärem Exit 75 (0–3).
+    Authorized idempotent preflight only, temporary exit 75 (0–3).
+.PARAMETER RetryUntil
+    UTC-Frist für erneute Starts / UTC deadline for retry dispatch.
 .PARAMETER OutputFormat
     Json oder barrierearmer Text.
 
 .EXAMPLE
-    pwsh -NoProfile -File scripts/invoke-autonomous-model-phase.ps1 -Action Validate -State specs/025-feature/autonomous-run-state.json -RunnerConfig ~/.home-baseline/spec-kit/runner-profiles.local.json
+    pwsh -NoProfile -File scripts/invoke-autonomous-model-phase.ps1 -Action Validate -State specs/025-feature/autonomous-run-state.json -BaseCommit $Base -RunnerConfig ~/.home-baseline/spec-kit/runner-profiles.local.json
 
 .EXAMPLE
-    pwsh -NoProfile -File scripts/invoke-autonomous-model-phase.ps1 -Action Run -State specs/025-feature/autonomous-run-state.json -RunnerConfig ~/.home-baseline/spec-kit/runner-profiles.local.json -PhaseId plan-review -Prompt 'Review the accepted plan.'
+    pwsh -NoProfile -File scripts/invoke-autonomous-model-phase.ps1 -Action Run -State specs/025-feature/autonomous-run-state.json -BaseCommit $Base -RunnerConfig ~/.home-baseline/spec-kit/runner-profiles.local.json -PhaseId plan-review -Prompt 'Review the accepted plan.'
 #>
 [CmdletBinding(SupportsShouldProcess = $true)]
 param(
@@ -67,7 +76,10 @@ param(
     [string] $PromptFile = '',
     [string] $OutputDirectory = '',
     [ValidateSet('Json', 'Text')]
-    [string] $OutputFormat = 'Json'
+    [string] $OutputFormat = 'Json',
+    [ValidateRange(0,3)][int] $PreflightRetries = 0,
+    [DateTimeOffset] $RetryUntil = [DateTimeOffset]::MinValue,
+    [string] $BaseCommit = ''
 )
 
 Set-StrictMode -Version Latest
@@ -322,6 +334,9 @@ function Get-AMRRunnerProfile {
     Assert-AMRCondition ([string] $runnerProfileData.routingRole -eq [string] $Phase.routingRole) "Runner-Profil '$profileName' hat die falsche routingRole."
     Assert-AMRCondition (-not [string]::IsNullOrWhiteSpace([string] $runnerProfileData.agentFamily)) "agentFamily fehlt: $profileName"
     Assert-AMRCondition (-not [string]::IsNullOrWhiteSpace([string] $runnerProfileData.executable)) "executable fehlt: $profileName"
+    if ($runnerProfileData.ContainsKey('resultTransport')) {
+        Assert-AMRCondition ($runnerProfileData.resultTransport -ceq 'StdoutJson') 'Invalid resultTransport'
+    }
     Assert-AMRCondition ($runnerProfileData.arguments -is [object[]]) "arguments muss ein Array sein: $profileName"
     Assert-AMRCondition ([string] $Phase.routingRole -ne 'script-only') "script-only-Phase '$($Phase.phaseId)' muss direkt ohne Modellprozess ausgefuehrt werden."
     Assert-AMRCondition (-not [string]::IsNullOrWhiteSpace([string] $runnerProfileData.model)) "model fehlt fuer fail-closed Profil: $profileName"
@@ -442,7 +457,8 @@ function Invoke-AMRCommand {
         Pop-Location
     }
     if($exitCode -eq 0 -and $CommandProfile.ContainsKey('agentFamily') -and
-        [string]$CommandProfile.agentFamily -ceq 'Antigravity' -and [string]$CommandProfile.routingRole -ceq 'fast-mechanical'){
+        (($CommandProfile.ContainsKey('resultTransport') -and $CommandProfile.resultTransport -ceq 'StdoutJson') -or (
+        [string]$CommandProfile.agentFamily -ceq 'Antigravity' -and [string]$CommandProfile.routingRole -ceq 'fast-mechanical'))){
         # The host owns result persistence; a read-only model must never need
         # write_file permission merely to hand its structured phase result back.
         Write-AMRNativeReadOnlyResult -Output $output -Path ([string]$Values.outputFile)
@@ -480,6 +496,31 @@ function Set-AMRBlockedState {
     $StateData.updatedAt = $timestamp
 }
 
+function Get-AMRNextPhase {
+    param($Phases)
+    $done = @($Phases | Where-Object status -eq 'Completed' | ForEach-Object { $_.phaseId })
+    foreach ($candidate in $Phases) {
+        if ($candidate.status -notin @('Pending','NeedsRevalidation')) { continue }
+        if ($candidate.ContainsKey('dependsOn') -and
+            @($candidate.dependsOn | Where-Object { $_ -notin $done }).Count) { continue }
+        return $candidate
+    }
+}
+
+function Get-AMRProgress {
+    param($Run)
+    if ($Run.status -in @('PausedByUser','Completed','Blocked','Failed')) { return $Run.status }
+    if ($Run.status -in @('StopRequested','Interrupted')) { return $Run.status }
+    if ($Run['authorityRevalidationRequired']) { return 'AwaitingApproval' }
+    $states = @($Run.routing.phases | ForEach-Object { $_.status })
+    if ($states -contains 'Running') { return 'Running' }
+    if ($states -contains 'Failed') { return 'Failed' }
+    if ($states -contains 'Blocked') { return 'Blocked' }
+    if ($Run['stage'] -eq 'Review') { return 'AwaitingReview' }
+    if ($Run['stage'] -eq 'Validate') { return 'AwaitingEvidence' }
+    return 'Pending'
+}
+
 function Write-AMRStatus {
     param(
         [Parameter(Mandatory)][hashtable] $StateData,
@@ -491,6 +532,7 @@ function Write-AMRStatus {
         [ordered]@{
             runId = [string] $StateData.runId
             status = [string] $StateData.status
+            progress = Get-AMRProgress $StateData
             policy = [string] $routing.policy
             fallbackPolicy = [string] $routing.fallbackPolicy
             phases = @($routing.phases)
@@ -498,7 +540,7 @@ function Write-AMRStatus {
         return
     }
     Write-Output "Autonomous model routing: $($StateData.runId)"
-    Write-Output "Status: $($StateData.status)"
+    Write-Output "Status: $($StateData.status), progress: $(Get-AMRProgress $StateData)"
     Write-Output "Policy: $($routing.policy), fallback: $($routing.fallbackPolicy)"
     foreach ($phase in @($routing.phases)) {
         Write-Output "- $($phase.phaseId): $($phase.command), role=$($phase.routingRole), profile=$($phase.runnerProfile), status=$($phase.status)"
@@ -539,6 +581,11 @@ if (Test-Path -LiteralPath $executionPolicy -PathType Leaf) {
 $catalog = Get-AMRRoutingCatalog ([IO.Path]::GetFullPath($RoutingRoot))
 Assert-AMRPhaseContract $stateData $catalog
 
+$currentRun = $BaseCommit -or $stateData['schemaVersion'] -eq '1.2' -or $stateData.ContainsKey('documentationImpact')
+if ($currentRun) {
+    $null = & (Join-Path $PSScriptRoot 'validate-autonomous-run-state.ps1') -State $statePath -BaseCommit $BaseCommit
+}
+
 if ($Action -eq 'Status') {
     Write-AMRStatus $stateData $OutputFormat
     exit 0
@@ -547,6 +594,13 @@ if ($Action -eq 'Status') {
 Assert-AMRCondition (-not [string]::IsNullOrWhiteSpace($RunnerConfig)) 'RunnerConfig ist fuer Validate und Run erforderlich.'
 $runnerData = Read-AMRJson ([IO.Path]::GetFullPath($RunnerConfig))
 
+if (-not $currentRun -and $Action -in @('Validate','Run') -and @($stateData.routing.phases | Where-Object {
+        $_.status -ceq 'Completed' -and $_.ContainsKey('resultRawSha256') }).Count) {
+    $python = Get-Command python3 -ErrorAction SilentlyContinue
+    if ($null -eq $python) { $python = Get-Command python -ErrorAction Stop }
+    & $python.Source (Join-Path $PSScriptRoot 'autonomous-evidence-core.py') recheck --state $statePath
+    Assert-AMRCondition ($LASTEXITCODE -eq 0) 'Prior attempt failed revalidation'
+}
 if ($Action -eq 'Validate') {
     foreach ($phase in @($stateData.routing.phases)) {
         if ([string] $phase.routingRole -ne 'script-only') {
@@ -617,7 +671,13 @@ if ($taskManifest) {
     $taskInventorySha = [string] (($contractOutput -join "`n" | ConvertFrom-Json).taskInventorySha256)
 }
 $fullPrompt += "`nUse this exact attemptId in the phase-result JSON: $attemptId"
-if ('-HarnessArgumentsJson' -cin @($runnerProfileData.arguments) -or
+$inline = $phase.ContainsKey('payloadTransport')
+if ($inline) {
+    Assert-AMRCondition ($phase.payloadTransport -ceq 'InlineText') 'Invalid payloadTransport'
+    $fullPrompt += "`nReturn payloadText as UTF-8 text in the result. Do not write files. Use payloadPath=$expectedPayload and normalized payloadSha256."
+}
+if (($runnerProfileData.ContainsKey('resultTransport') -and $runnerProfileData.resultTransport -ceq 'StdoutJson') -or
+    '-HarnessArgumentsJson' -cin @($runnerProfileData.arguments) -or
     ([string]$runnerProfileData.agentFamily -ceq 'Antigravity' -and [string]$runnerProfileData.routingRole -ceq 'fast-mechanical')) {
     $fullPrompt += "`nReturn the phase-result JSON object on standard output; the configured result adapter owns writing the runner result file."
 } else {
@@ -663,9 +723,26 @@ $logStream = [IO.FileStream]::new($logFile, [IO.FileMode]::CreateNew,
     [IO.FileAccess]::Write, [IO.FileShare]::None)
 
 try {
+    $retryCount = 0
+    $initialHash = (Get-FileHash -LiteralPath $statePath).Hash
     $preflight = Invoke-AMRCommand $runnerProfileData.preflight $values $Worktree
+    while ($preflight.exitCode -eq 75 -and $retryCount -lt $PreflightRetries) {
+        $delay = 1 -shl $retryCount
+        if ([DateTimeOffset]::UtcNow.AddSeconds($delay) -ge $RetryUntil) { break }
+        Write-Verbose "Retrying preflight after transient exit 75 in $delay seconds."
+        Start-Sleep -Seconds $delay
+        if ([DateTimeOffset]::UtcNow -ge $RetryUntil) { break }
+        if ((Get-FileHash -LiteralPath $statePath).Hash -cne $initialHash) {
+            throw 'State changed during retry. Revalidate before resume.'
+        }
+        $retryCount++
+        $preflight = Invoke-AMRCommand $runnerProfileData.preflight $values $Worktree
+    }
+    if ($PreflightRetries -gt 0 -and (Get-FileHash -LiteralPath $statePath).Hash -cne $initialHash) {
+        throw 'State changed during retry. Revalidate before resume.'
+    }
     if ([int] $preflight.exitCode -ne 0) {
-        $reason = "Model preflight failed for profile '$profileName' with exit code $($preflight.exitCode)."
+        $reason = "Model preflight failed after $retryCount retries for profile '$profileName' with exit code $($preflight.exitCode)."
         Set-AMRBlockedState $stateData $phase $reason 'ModelRoutingPreflight'
         $phase.runnerProfile = $profileName
         $phase.agentFamily = [string] $runnerProfileData.agentFamily
@@ -719,13 +796,38 @@ try {
     }
 
     Assert-AMRCondition (Test-Path -LiteralPath $outputFile -PathType Leaf) "Phase '$PhaseId' produced no structured result."
+    $sourceRaw = (Get-FileHash -LiteralPath $outputFile -Algorithm SHA256).Hash.ToLowerInvariant()
+    $publish = ".specify/runtime/autonomous-routing/$($stateData.runId)/$PhaseId.$attemptId.result.json"
+    Assert-AMRCondition ([string]::Equals((Resolve-AMRPhysicalProgramPath $Worktree $Worktree), $script:TrustedRepositoryRoot, $stateComparison)) 'State and runner must use the same physical repository'
+    $localDirectory = Split-Path -Parent (Join-Path $repositoryRoot $publish)
+    Assert-AMROutputDirectoryBoundary $repositoryRoot $localDirectory
+    [void](New-Item -ItemType Directory -Path $localDirectory -Force)
+    Assert-AMROutputDirectoryBoundary $repositoryRoot $localDirectory
+    $phaseArgs = @{
+        Repo = $Worktree
+        Result = $outputFile
+        PhaseId = $PhaseId
+        AttemptId = $attemptId
+        ExitCode = [int]$execution.exitCode
+        ExpectedTasks = $expectedTasks
+        ExpectedPayload = $expectedPayload
+        TaskManifest = $taskManifest
+        TaskInventorySha = $taskInventorySha
+        InlinePayload = $inline
+    }
+    $validator = Join-Path $PSScriptRoot 'validate-autonomous-phase-result.ps1'
+    if ($inline) {
+        Assert-AMRCondition ($expectedPayload.StartsWith(".specify/runtime/autonomous-routing/$($stateData.runId)/", [StringComparison]::Ordinal)) 'Invalid inline payload directory'
+        $capture = @(& $validator @phaseArgs 2>&1)
+        Assert-AMRCondition ($LASTEXITCODE -eq 0) "Invalid read-only payload: $($capture -join ' ')"
+    }
+    $payloadRaw = (Get-FileHash -LiteralPath $values.payloadPath -Algorithm SHA256).Hash.ToLowerInvariant()
     # The locally configured postflight runs after the model and supplies the
     # gate decision; the model's gatesSatisfied flag cannot grant completion.
     $gate = Invoke-AMRCommand $runnerProfileData.postflight $values $Worktree
-    $validationOutput = @(& (Join-Path $PSScriptRoot 'validate-autonomous-phase-result.ps1') `
-        -Repo $Worktree -Result $outputFile -PhaseId $PhaseId -AttemptId $attemptId -ExitCode ([int] $execution.exitCode) `
-        -ExpectedTasks $expectedTasks -ExpectedPayload $expectedPayload -GateExitCode ([int] $gate.exitCode) `
-        -TaskManifest $taskManifest -TaskInventorySha $taskInventorySha 2>&1)
+    Assert-AMRCondition ((Get-FileHash -LiteralPath $outputFile).Hash.ToLowerInvariant() -ceq $sourceRaw) 'Phase result changed during postflight'
+    Assert-AMRCondition ((Get-FileHash -LiteralPath $values.payloadPath).Hash.ToLowerInvariant() -ceq $payloadRaw) 'Payload changed during postflight'
+    $validationOutput = @(& $validator @phaseArgs -GateExitCode ([int]$gate.exitCode) -PublishResult $publish 2>&1)
     $validationExitCode = if ($null -eq $LASTEXITCODE) { 0 } else { $LASTEXITCODE }
     if ($validationExitCode -ne 0) {
         $reason = "Phase '$PhaseId' semantic result validation failed: $($validationOutput -join ' ')"
@@ -739,11 +841,18 @@ try {
     $timestamp = [DateTime]::UtcNow.ToString('o')
     $phase.status = 'Completed'
     $phase.exitCode = 0
-    $phase.resultPath = [IO.Path]::GetRelativePath($repositoryRoot, $outputFile).Replace('\\', '/')
+    Assert-AMRCondition ($validation.rawSha256 -ceq $sourceRaw -and $validation.payloadRawSha256 -ceq $payloadRaw) 'Final output differs from approved content'
+    $phase.resultPath = $publish
+    $phase.resultRawSha256 = $sourceRaw
+    $phase.payloadRawSha256 = $payloadRaw
     $phase.resultSha256 = $resultHash
     $phase.updatedAt = $timestamp
-    $nextPhase = @($stateData.routing.phases | Where-Object { [string] $_.status -in @('Pending', 'NeedsRevalidation') }) | Select-Object -First 1
-    $stateData.nextExactAction = if ($null -eq $nextPhase) { 'Continue autonomous validation and closeout.' } else { "Run routing phase '$($nextPhase.phaseId)'." }
+    $nextPhase = Get-AMRNextPhase $stateData.routing.phases
+    $stateData.nextExactAction = if ($null -ne $nextPhase) {
+        "Run routing phase '$($nextPhase.phaseId)'."
+    } elseif (@($stateData.routing.phases | Where-Object status -ne 'Completed').Count) {
+        'Revalidate outstanding dependencies before continuing.'
+    } else { 'Continue autonomous validation and closeout.' }
     $stateData.lastOperation = [ordered]@{
         kind = "ModelRoutingPhase:$PhaseId"
         state = 'Completed'
@@ -755,6 +864,7 @@ try {
     [ordered]@{
         status = 'COMPLETED'
         phaseId = $PhaseId
+        preflightRetries = $retryCount
         command = [string] $phase.command
         routingRole = [string] $phase.routingRole
         runnerProfile = $profileName
@@ -765,6 +875,7 @@ try {
         resultSha256 = $resultHash
     } | ConvertTo-Json
 } catch {
+    if ($_.Exception.Message -like 'State changed during retry.*') { throw }
     if ([string] $phase.status -ne 'Blocked') {
         Set-AMRBlockedState $stateData $phase $_.Exception.Message "ModelRoutingPhase:$PhaseId"
         Write-AMRJsonAtomic $statePath $stateData
